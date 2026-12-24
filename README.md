@@ -1,13 +1,16 @@
 # Tambour
 
+![Tambour — Machine Embroidery Digitizing Studio for Mac, Windows, Linux & Web](site/public/og.png)
+
 **Cross-platform machine embroidery digitizing and stitchcraft studio in Rust, WebAssembly, and TypeScript.**
 
 Draw satin columns, shape directional tatami fills, compose true stitch-path typography, or auto-digitize raster/SVG artwork on woven fabric with live animated needle simulation. Export machine-ready Tajima `.DST`, Brother `.PES`, Janome `.JEF`, Melco `.EXP`, and Husqvarna `.VP3` files alongside printable PDF operator run sheets across macOS, Linux, Windows, and the browser.
 
-- **Web Studio & Showcase Gallery:** https://tambourstitch.com (Studio at https://tambourstitch.com/studio/, 18-piece Showcase Gallery at https://tambourstitch.com/gallery)
+- **Web Studio & Showcase Gallery:** https://tambourstitch.com (Studio at https://tambourstitch.com/studio, 18-piece Showcase Gallery at https://tambourstitch.com/gallery, Commercial Shop guide at https://tambourstitch.com/embroidery-shop-software)
 - **Free Tier:** Full interactive browser studio, all 18 built-in showcase templates, live 3D thread rendering, stitch simulator, density heatmap, 5-format binary viewer, and free machine export up to **5,000 stitches** inside a **100 × 100 mm (4×4")** hoop.
-- **Tambour Studio Perpetual (£149 one-time):** Offline Ed25519 `TMB1.` licence key unlocking unlimited stitches and hoop sizes, all 5 binary machine export formats, Raster/SVG Auto-Digitizer export, Multi-Hoop Splitting with alignment crosses, Printable PDF Operator Run Sheets, Desktop app, and batch CLI.
+- **Tambour Studio Perpetual (£149 one-time):** Offline Ed25519 `TMB1.` licence key unlocking unlimited stitches and hoop sizes, all 5 binary machine export formats, PNG/SVG Auto-Digitizer export, Multi-Hoop Splitting with alignment crosses, Printable PDF Operator Run Sheets, and native macOS/Linux/Windows CLI.
 - **Tambour Shop 5-Seat (£399 one-time):** Five-seat commercial licence for embroidery shops, merch studios, and classrooms.
+- **Partner Programme (30% commission):** https://partners.algd.store/?p=tambour
 
 ---
 
@@ -31,7 +34,7 @@ Measured from the release `tambour` binary (`tambour showcase --export-all`):
 
 | # | Slug | Title | Milestone | Stitches | Size (mm) | Color Stops | Est. Time (800 SPM) | Export Tier |
 |---:|---|---|---|---:|---:|---:|---:|---|
-| 1 | `espresso-cup` | Espresso Cup Patch | M1 | 1,825 | 74.4 × 74.3 | 4 | 4m 10s | Free 4×4 |
+| 1 | `espresso-cup` | Espresso Cup Patch | M1 | 1,509 | 74.4 × 74.3 | 4 | 3m 42s | Free 4×4 |
 | 2 | `varsity-monogram` | Varsity Monogram | M1 | 7,107 | 77.9 × 79.3 | 6 | 12m 28s | Studio |
 | 3 | `lavender-sprig` | Provençal Lavender Sprig | M1 | 2,272 | 41.3 × 81.9 | 5 | 6m 42s | Free 4×4 |
 | 4 | `atelier-crest` | Atelier Belfast Crest | M1 | 6,856 | 103.6 × 103.5 | 4 | 20m 11s | Studio |

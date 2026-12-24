@@ -157,21 +157,21 @@ pub fn check_gate(action: GatedAction, status: &LicenceStatus) -> TambourResult<
                 Ok(())
             } else {
                 Err(TambourError::LicenceRequired(format!(
-                    "This design has {stitch_count} stitches ({width_mm}x{height_mm} mm). Free export covers up to {FREE_TIER_MAX_STITCHES} stitches inside a 100x100 mm hoop. Enter a Tambour Studio key or buy a £149 perpetual licence."
+                    "This design has {stitch_count} stitches ({width_mm}x{height_mm} mm). Free export covers up to {FREE_TIER_MAX_STITCHES} stitches inside a 100x100 mm hoop. Activate a key or buy Tambour Studio (£149 once) at https://tambourstitch.com/buy/studio."
                 )))
             }
         }
         GatedAction::AutoDigitizeExport => Err(TambourError::LicenceRequired(
-            "Exporting auto-digitized artwork requires a Tambour Studio (£149) or Shop (£399) licence.".into(),
+            "Exporting auto-digitized artwork requires Tambour Studio (£149) or Shop (£399): https://tambourstitch.com/buy/studio".into(),
         )),
         GatedAction::MultiHoopSplit => Err(TambourError::LicenceRequired(
-            "Multi-hoop split export requires a Tambour Studio (£149) or Shop (£399) licence.".into(),
+            "Multi-hoop split export requires Tambour Studio (£149) or Shop (£399): https://tambourstitch.com/buy/studio".into(),
         )),
         GatedAction::PdfRunSheet => Err(TambourError::LicenceRequired(
-            "Printable PDF operator run sheets require a Tambour Studio (£149) or Shop (£399) licence.".into(),
+            "Printable PDF operator run sheets require Tambour Studio (£149) or Shop (£399): https://tambourstitch.com/buy/studio".into(),
         )),
         GatedAction::BatchCli => Err(TambourError::LicenceRequired(
-            "Batch CLI conversion requires a Tambour Studio (£149) or Shop (£399) licence.".into(),
+            "Batch CLI conversion requires Tambour Studio (£149) or Shop (£399): https://tambourstitch.com/buy/studio".into(),
         )),
     }
 }

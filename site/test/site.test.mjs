@@ -325,7 +325,7 @@ test('/claim renders Studio and Shop keys, respects STRIPE_API override, and han
   const htmlStudio = await resStudio.text();
   assert.match(htmlStudio, /TMB1\./);
   assert.match(htmlStudio, /Tambour Studio/);
-  assert.match(htmlStudio, /\/studio\/\?key=TMB1/);
+  assert.match(htmlStudio, /\/studio\?key=TMB1/);
   assert.match(htmlStudio, /tambour licence install/);
   assert.ok(recorded[0].url.startsWith('http://127.0.0.1:12111/v1/checkout/sessions/'));
   assert.equal(recorded[0].headers['Stripe-Context'], undefined);
@@ -505,8 +505,13 @@ test('Stylesheet, wrangler.jsonc, site.js beacon, and copy-lint.sh checks pass c
     ['gallery.html', '/gallery'],
     ['gallery-detail.html', '/gallery/espresso-cup'],
     ['hatch.html', '/hatch-alternative'],
+    ['embrilliance.html', '/embrilliance-alternative'],
+    ['pe-design.html', '/pe-design-alternative'],
     ['ink-stitch.html', '/ink-stitch-alternative'],
     ['mac.html', '/mac-embroidery-software'],
+    ['png-to-pes.html', '/png-to-pes'],
+    ['pes-dst-viewer.html', '/pes-dst-viewer'],
+    ['shop-software.html', '/embroidery-shop-software'],
     ['docs.html', '/docs'],
     ['getting-started.html', '/docs/getting-started'],
     ['resend.html', '/resend'],

@@ -258,14 +258,23 @@ export class StudioStore {
       // Ignore storage restrictions
     }
 
-    // Parse URL deep links (?showcase=<slug> and ?key=<TMB1...>)
+    // Parse URL deep links (?showcase=<slug>, ?key=<TMB1...>, ?tool=autodigitize)
     const params = new URLSearchParams(window.location.search);
     const requestedShowcase = params.get('showcase')?.trim() ?? '';
     const requestedKey = params.get('key')?.trim() ?? '';
+    const requestedTool = params.get('tool')?.trim() ?? '';
 
-    const initialSlug = requestedShowcase || 'espresso-cup';
-    this.doc = this.safeLoadShowcaseOrBlank(initialSlug);
+    if (requestedKey && !requestedShowcase && this.autosaveRecovery) {
+      // Preserve a returning buyer's in-progress project after Stripe checkout
+      this.doc = cloneDoc(this.autosaveRecovery.doc);
+      this.autosaveRecovery = null;
+    } else {
+      const initialSlug = requestedShowcase || 'espresso-cup';
+      this.doc = this.safeLoadShowcaseOrBlank(initialSlug);
+    }
     this.activeThreadId = this.doc.palette[0]?.id ?? 't_navy';
+    this.selectedObjectId = this.doc.objects[0]?.id ?? null;
+    this.overlay.selectedObjectId = this.selectedObjectId;
     this.plan = this.compileSafely(this.doc);
 
     if (requestedKey) {
@@ -278,9 +287,12 @@ export class StudioStore {
       if (res.licensed) {
         const tierName = res.tier === 'shop' ? 'Tambour Shop (5-Seat)' : 'Tambour Studio';
         this.showToast(`Activated ${tierName} licence for ${res.licensed_to}.`, 'success');
+        this.activeModal = 'export';
       } else {
         this.showToast(res.reason || 'Licence key could not be verified.', 'error');
       }
+    } else if (requestedTool === 'autodigitize') {
+      this.activeModal = 'autodigitize';
     }
 
     // Kick off non-blocking revocation list refresh and Tauri desktop licence check

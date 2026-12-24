@@ -21,12 +21,12 @@ pub(crate) fn espresso_cup() -> TambourDocument {
     );
 
     let mut light_satin = StitchParams::satin_default();
-    light_satin.density_mm = 0.46;
+    light_satin.density_mm = 0.50;
     light_satin.underlay = vec![UnderlayKind::CenterRun];
 
     let mut cup_fill = StitchParams::fill_default(12.0);
-    cup_fill.density_mm = 0.46;
-    cup_fill.stitch_length_mm = 3.6;
+    cup_fill.density_mm = 0.50;
+    cup_fill.stitch_length_mm = 3.8;
     cup_fill.underlay = vec![UnderlayKind::EdgeRun];
 
     let mut run_p = StitchParams::run_default();
@@ -49,17 +49,17 @@ pub(crate) fn espresso_cup() -> TambourDocument {
         0.5,
         run_p.clone(),
     ));
-    // Sculpted curved brass saucer
+    // Sculpted curved brass saucer (clear of cup bottom to prevent buildup)
     let saucer_pts = sample_quad(
-        Point::new(-23.0, -16.8),
-        Point::new(0.0, -21.8),
-        Point::new(23.0, -16.8),
+        Point::new(-23.0, -18.0),
+        Point::new(0.0, -23.0),
+        Point::new(23.0, -18.0),
         18,
     );
     let saucer_w: Vec<f64> = (0..saucer_pts.len())
         .map(|i| {
             let t = i as f64 / (saucer_pts.len() - 1) as f64;
-            2.1 + 2.4 * (PI * t).sin()
+            2.0 + 2.2 * (PI * t).sin()
         })
         .collect();
     doc.objects.push(satin_obj(
@@ -96,14 +96,14 @@ pub(crate) fn espresso_cup() -> TambourDocument {
     // --- Color Stop 2: Warm Ivory (ceramic cup body, handle, front rim, steam curls) ---
     let cup_outline = smooth_closed_path(
         &[
-            Point::new(-14.8, 2.2),
-            Point::new(0.0, 4.6),
-            Point::new(14.8, 2.2),
-            Point::new(13.8, -6.2),
-            Point::new(10.0, -14.2),
-            Point::new(0.0, -16.8),
-            Point::new(-10.0, -14.2),
-            Point::new(-13.8, -6.2),
+            Point::new(-14.2, 0.4),
+            Point::new(0.0, 1.4),
+            Point::new(14.2, 0.4),
+            Point::new(13.4, -6.2),
+            Point::new(9.8, -13.6),
+            Point::new(0.0, -15.6),
+            Point::new(-9.8, -13.6),
+            Point::new(-13.4, -6.2),
         ],
         5,
     );
@@ -116,18 +116,18 @@ pub(crate) fn espresso_cup() -> TambourDocument {
         FillPattern::TatamiStandard,
         cup_fill,
     ));
-    // Curved cup handle on right
+    // Curved cup handle on right (begins cleanly outside cup edge)
     let handle = sample_cubic(
-        Point::new(13.4, 0.4),
-        Point::new(23.5, 1.4),
-        Point::new(23.2, -11.2),
-        Point::new(11.6, -11.8),
+        Point::new(14.6, 0.0),
+        Point::new(23.5, 1.2),
+        Point::new(23.2, -11.0),
+        Point::new(12.8, -11.4),
         16,
     );
     let handle_w: Vec<f64> = (0..handle.len())
         .map(|i| {
             let t = i as f64 / (handle.len() - 1) as f64;
-            2.4 + 1.0 * (PI * t).sin()
+            2.2 + 0.9 * (PI * t).sin()
         })
         .collect();
     doc.objects.push(satin_obj(
@@ -137,35 +137,38 @@ pub(crate) fn espresso_cup() -> TambourDocument {
         tapered_satin_rail(&handle, &handle_w, true),
         light_satin.clone(),
     ));
-    // Crisp satin front lip across cup rim (sits atop cup body, so no underlay needed)
+    // Crisp satin front lip across cup rim (sits cleanly between cup body and coffee surface)
     let rim_lip = sample_quad(
-        Point::new(-14.2, 2.2),
-        Point::new(0.0, -0.6),
-        Point::new(14.2, 2.2),
+        Point::new(-13.0, 1.8),
+        Point::new(0.0, -0.4),
+        Point::new(13.0, 1.8),
         16,
     );
     let mut rim_satin = light_satin.clone();
-    rim_satin.density_mm = 0.55;
+    rim_satin.density_mm = 0.62;
     rim_satin.underlay.clear();
     doc.objects.push(satin_obj(
         "cup_rim",
         "Cup Rim Highlight",
         "t_ivory",
-        smooth_satin_rail(&rim_lip, 1.8),
+        smooth_satin_rail(&rim_lip, 1.5),
         rim_satin,
     ));
-    // Two graceful sinuous steam wisps rising above the cup
+    // Two graceful sinuous steam wisps rising above the cup (no underlay needed on delicate curls)
+    let mut steam_satin = light_satin.clone();
+    steam_satin.density_mm = 0.56;
+    steam_satin.underlay.clear();
     let steam_l = sample_cubic(
-        Point::new(-5.2, 8.2),
-        Point::new(-10.2, 13.5),
-        Point::new(-0.8, 19.2),
+        Point::new(-5.2, 8.6),
+        Point::new(-10.2, 13.8),
+        Point::new(-0.8, 19.4),
         Point::new(-5.5, 25.8),
         16,
     );
     let steam_w: Vec<f64> = (0..steam_l.len())
         .map(|i| {
             let t = i as f64 / (steam_l.len() - 1) as f64;
-            0.9 + 1.15 * (PI * t).sin()
+            1.0 + 1.1 * (PI * t).sin()
         })
         .collect();
     doc.objects.push(satin_obj(
@@ -173,12 +176,12 @@ pub(crate) fn espresso_cup() -> TambourDocument {
         "Steam Curl Left",
         "t_ivory",
         tapered_satin_rail(&steam_l, &steam_w, true),
-        light_satin.clone(),
+        steam_satin.clone(),
     ));
     let steam_r = sample_cubic(
-        Point::new(4.6, 8.8),
-        Point::new(9.8, 14.0),
-        Point::new(0.8, 20.2),
+        Point::new(4.6, 9.0),
+        Point::new(9.8, 14.2),
+        Point::new(0.8, 20.4),
         Point::new(5.8, 26.8),
         16,
     );
@@ -187,26 +190,26 @@ pub(crate) fn espresso_cup() -> TambourDocument {
         "Steam Curl Right",
         "t_ivory",
         tapered_satin_rail(&steam_r, &steam_w, true),
-        light_satin,
+        steam_satin,
     ));
 
     // --- Color Stop 3: Dark Espresso (rich coffee surface & saucer shadow) ---
     let mut coffee_fill = StitchParams::fill_default(0.0);
-    coffee_fill.density_mm = 0.44;
-    coffee_fill.underlay = vec![UnderlayKind::EdgeRun];
+    coffee_fill.density_mm = 0.58;
+    coffee_fill.underlay.clear();
     doc.objects.push(fill_obj(
         "espresso_surface",
         "Dark Espresso Surface",
         "t_espresso",
-        BezierPath::ellipse(Point::new(0.0, 2.6), 13.0, 3.0),
+        BezierPath::ellipse(Point::new(0.0, 3.6), 11.4, 2.5),
         Vec::new(),
         FillPattern::TatamiStandard,
         coffee_fill,
     ));
     let saucer_shadow = sample_quad(
-        Point::new(-13.5, -21.2),
-        Point::new(0.0, -23.0),
-        Point::new(13.5, -21.2),
+        Point::new(-13.5, -22.8),
+        Point::new(0.0, -24.6),
+        Point::new(13.5, -22.8),
         12,
     );
     doc.objects.push(run_obj(
@@ -220,13 +223,13 @@ pub(crate) fn espresso_cup() -> TambourDocument {
     ));
 
     // --- Color Stop 4: Honey Ochre (golden crema highlight arc) ---
-    let crema = sample_arc(Point::new(0.0, 2.6), 8.2, 1.5, 0.15 * PI, 0.85 * PI, 12);
+    let crema = sample_arc(Point::new(0.0, 3.8), 7.6, 1.3, 0.15 * PI, 0.85 * PI, 12);
     doc.objects.push(run_obj(
         "crema_swirl",
         "Golden Crema Highlight",
         "t_ochre",
         BezierPath::from_polyline(&crema, false),
-        RunStyle::TripleBean,
+        RunStyle::Single,
         0.8,
         run_p,
     ));

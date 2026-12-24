@@ -14,15 +14,15 @@ export interface ToolRailController {
   update(): void;
 }
 
-const TOOL_DEFS: Array<{ id: ToolId; key: string; label: string; icon: string }> = [
-  { id: 'select', key: 'V', label: 'Select & Transform', icon: ICONS.select },
-  { id: 'satin', key: 'S', label: 'Satin Column', icon: ICONS.satin },
-  { id: 'shape', key: 'F', label: 'Shape & Tatami Fill', icon: ICONS.shape },
-  { id: 'path', key: 'P', label: 'Bézier & Polygon Path', icon: ICONS.path },
-  { id: 'freehand', key: 'R', label: 'Freehand Running Stitch', icon: ICONS.freehand },
-  { id: 'text', key: 'T', label: 'Stitch Lettering', icon: ICONS.text },
-  { id: 'motif', key: 'M', label: 'Motif Stamp', icon: ICONS.motif },
-  { id: 'angle', key: 'A', label: 'Stitch Angle-Line', icon: ICONS.angle },
+const TOOL_DEFS: Array<{ id: ToolId; key: string; short: string; label: string; icon: string }> = [
+  { id: 'select', key: 'V', short: 'Select', label: 'Select & Transform', icon: ICONS.select },
+  { id: 'satin', key: 'S', short: 'Satin', label: 'Satin Column', icon: ICONS.satin },
+  { id: 'shape', key: 'F', short: 'Fill', label: 'Shape & Tatami Fill', icon: ICONS.shape },
+  { id: 'path', key: 'P', short: 'Path', label: 'Bézier & Polygon Path', icon: ICONS.path },
+  { id: 'freehand', key: 'R', short: 'Run', label: 'Freehand Running Stitch', icon: ICONS.freehand },
+  { id: 'text', key: 'T', short: 'Text', label: 'Stitch Lettering', icon: ICONS.text },
+  { id: 'motif', key: 'M', short: 'Motif', label: 'Motif Stamp', icon: ICONS.motif },
+  { id: 'angle', key: 'A', short: 'Angle', label: 'Stitch Angle-Line', icon: ICONS.angle },
 ];
 
 export function mountToolRail(
@@ -42,6 +42,7 @@ export function mountToolRail(
         aria-pressed="false"
       >
         ${t.icon}
+        <span class="tool-short" aria-hidden="true">${t.short}</span>
         <span class="tool-key" aria-hidden="true">${t.key}</span>
       </button>
     `,

@@ -25,7 +25,7 @@ import {
   findPaidSessionsByEmail,
 } from './stripe.js';
 
-const FROM = { email: 'licence@tambourstitch.com', name: 'Tambour' };
+const FROM = { email: 'licence@send.tambourstitch.com', name: 'Tambour' };
 const REPLY_TO = 'support@tambourstitch.com';
 
 const fallbackStore = new Map();
@@ -116,7 +116,7 @@ export function keyEmail(keys, origin = 'https://tambourstitch.com') {
         `${tierInfo.label} (${item.payload.seats} seat${item.payload.seats === 1 ? '' : 's'})`,
         item.key,
         `Licence ${item.payload.id}, issued ${formatIsoDate(item.payload.iat)}`,
-        `Activate in Web Studio: ${base}/studio/?key=${encodeURIComponent(item.key)}`,
+        `Activate in Web Studio: ${base}/studio?key=${encodeURIComponent(item.key)}`,
         `CLI install: tambour licence install "${item.key}"`,
         '',
       ];
@@ -135,7 +135,7 @@ ${keys
     const tierInfo = TIERS[item.payload.k] || TIERS.studio;
     return `<p style="margin-bottom:6px"><strong>${esc(tierInfo.label)}</strong> &middot; ${item.payload.seats} seat${item.payload.seats === 1 ? '' : 's'}</p>
 <pre style="white-space:pre-wrap;word-break:break-all;background:#1B1E23;color:#F5F0E6;padding:14px 16px;border-radius:6px;font-size:13px;border-left:4px solid #D49B42">${esc(item.key)}</pre>
-<p style="color:#554F45;font-size:13px;margin-top:4px">Licence ${esc(item.payload.id)}, issued ${esc(formatIsoDate(item.payload.iat))} &middot; <a href="${esc(base)}/studio/?key=${encodeURIComponent(item.key)}">Activate in Web Studio</a></p>`;
+<p style="color:#554F45;font-size:13px;margin-top:4px">Licence ${esc(item.payload.id)}, issued ${esc(formatIsoDate(item.payload.iat))} &middot; <a href="${esc(base)}/studio?key=${encodeURIComponent(item.key)}">Activate in Web Studio</a></p>`;
   })
   .join('')}
 <p>The key is verified offline on your own machine and works across macOS, Linux, Windows, the CLI, and Web Studio.</p>
@@ -275,7 +275,14 @@ export async function resend(email, ip, env, fetchFn = fetch) {
     }
   }
 
-  if (keys.length && env?.EMAIL) {
+  if (!env?.EMAIL) {
+    return {
+      ok: false,
+      message:
+        'Automatic key email is not active on this server yet. Write to support@tambourstitch.com with your Stripe receipt email and we will send your key straight back.',
+    };
+  }
+  if (keys.length) {
     await sendKeys(env, addr, keys);
   }
   return { ok: true, count: keys.length };

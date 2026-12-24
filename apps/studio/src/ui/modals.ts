@@ -386,12 +386,15 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
         : `
           <div class="gate-notice">
             <div>
-              This design has <strong>${formatNumber(m.total_stitches)} stitches</strong> (${m.width_mm.toFixed(1)} × ${m.height_mm.toFixed(1)} mm). Free export covers up to 5,000 stitches inside 100×100 mm. Enter a Tambour Studio key or buy a £149 perpetual licence to export.
+              This design has <strong>${formatNumber(m.total_stitches)} stitches</strong> (${m.width_mm.toFixed(1)} × ${m.height_mm.toFixed(1)} mm). Free export covers up to 5,000 stitches inside 100×100 mm. Unlock unlimited stitches, all hoop sizes, multi-hoop splitting, and PDF run sheets once — no subscription, 14-day full refund.
             </div>
-            <div class="inline-key-row">
-              <input id="export-inline-key" class="field-input field-input--mono" type="text" placeholder="TMB1...." aria-label="Tambour licence key" />
-              <button type="button" class="btn btn-primary btn-sm" id="export-activate-key">Activate Key</button>
-              <a class="btn btn-sm" href="/buy/studio">Buy Tambour Studio (£149)</a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <a class="btn btn-primary btn-sm" href="/buy/studio" target="_blank" rel="noopener">Unlock Studio — £149 (~$190) · 14-day refund</a>
+              <a class="btn btn-sm" href="/buy/shop" target="_blank" rel="noopener">Shop 5-Seat — £399</a>
+            </div>
+            <div class="inline-key-row" style="margin-top:8px;">
+              <input id="export-inline-key" class="field-input field-input--mono" type="text" placeholder="Already have a key? Paste TMB1...." aria-label="Tambour licence key" />
+              <button type="button" class="btn btn-sm" id="export-activate-key">Activate Key</button>
             </div>
           </div>
         `;
@@ -433,7 +436,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
                 <div class="export-card-ext">${f.title}</div>
                 <div class="export-card-desc">${f.desc}</div>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" data-exp-ext="${f.ext}">Download ${f.title}</button>
+              <button type="button" class="btn ${licensed || freeOk ? 'btn-primary' : ''} btn-sm" data-exp-ext="${f.ext}">${licensed || freeOk ? `Download ${f.title}` : `Unlock ${f.title} (Studio)`}</button>
             </div>
           `,
             )
@@ -479,7 +482,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
     wrapDialog(
       'Export & Production Files',
       bodyHtml,
-      `<a class="nav-link" href="/buy/studio">View Studio (£149) & Shop (£399) plans</a>
+      `<a class="nav-link" href="/#pricing" target="_blank" rel="noopener">Compare Studio (£149) &amp; Shop (£399) plans</a>
        <button type="button" class="btn btn-sm" id="exp-close-btn">Close</button>`,
     );
 
@@ -574,8 +577,9 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
             ? `<button type="button" class="btn btn-danger btn-sm" id="lic-remove-btn">Remove Key</button>`
             : ''
         }
-        <a class="btn btn-sm" href="/buy/studio">Buy Studio (£149)</a>
-        <a class="btn btn-sm" href="/resend">Resend Lost Key</a>
+        <a class="btn btn-sm" href="/buy/studio" target="_blank" rel="noopener">Buy Studio (£149)</a>
+        <a class="btn btn-sm" href="/buy/shop" target="_blank" rel="noopener">Buy Shop 5-Seat (£399)</a>
+        <a class="btn btn-sm" href="/resend" target="_blank" rel="noopener">Resend Lost Key</a>
       </div>
     `;
 

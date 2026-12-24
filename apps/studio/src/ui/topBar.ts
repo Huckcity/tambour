@@ -39,7 +39,7 @@ export function mountTopBar(
         <span class="metric-item metric-hide-md" id="metric-stops">0 stops</span>
         <span class="metric-sep metric-hide-md" aria-hidden="true">·</span>
         <span class="metric-item metric-hide-md" id="metric-time">0m 00s</span>
-        <span id="metric-tier-badge" class="tier-badge tier-badge--free">Free</span>
+        <button type="button" id="metric-tier-badge" class="tier-badge tier-badge--free" style="cursor:pointer;border:1px solid transparent">Free</button>
       </div>
     </div>
     <div class="header-right">
@@ -72,9 +72,9 @@ export function mountTopBar(
           ${ICONS.redo}
         </button>
       </div>
-      <button type="button" class="btn btn-sm" id="btn-licence" title="Manage Tambour Studio or Shop licence key">
+      <button type="button" class="btn btn-sm" id="btn-licence" title="Unlock Tambour Studio (£149) or manage licence key">
         ${ICONS.key}
-        <span class="btn-label-sm-hide">Licence</span>
+        <span class="btn-label-sm-hide" id="btn-licence-label">Unlock Studio</span>
       </button>
       <button type="button" class="btn btn-primary btn-sm" id="btn-export" title="Export machine stitch files and production sheets">
         ${ICONS.export}
@@ -91,7 +91,8 @@ export function mountTopBar(
   const dimsEl = headerEl.querySelector<HTMLElement>('#metric-dims')!;
   const stopsEl = headerEl.querySelector<HTMLElement>('#metric-stops')!;
   const timeEl = headerEl.querySelector<HTMLElement>('#metric-time')!;
-  const tierBadgeEl = headerEl.querySelector<HTMLElement>('#metric-tier-badge')!;
+  const tierBadgeEl = headerEl.querySelector<HTMLButtonElement>('#metric-tier-badge')!;
+  const licenceLabelEl = headerEl.querySelector<HTMLElement>('#btn-licence-label')!;
   const btnUndo = headerEl.querySelector<HTMLButtonElement>('#btn-undo')!;
   const btnRedo = headerEl.querySelector<HTMLButtonElement>('#btn-redo')!;
   const fileInput = headerEl.querySelector<HTMLInputElement>('#file-import-input')!;
@@ -118,6 +119,9 @@ export function mountTopBar(
   headerEl.querySelector('#btn-autodigitize')!.addEventListener('click', () => store.openModal('autodigitize'));
   btnUndo.addEventListener('click', () => store.undo());
   btnRedo.addEventListener('click', () => store.redo());
+  tierBadgeEl.addEventListener('click', () => {
+    store.openModal(store.licenceStatus.licensed ? 'licence' : 'export');
+  });
   headerEl.querySelector('#btn-licence')!.addEventListener('click', () => store.openModal('licence'));
   headerEl.querySelector('#btn-export')!.addEventListener('click', () => store.openModal('export'));
   headerEl.querySelector('#btn-mobile-inspector')!.addEventListener('click', () => store.toggleMobileInspector());
@@ -140,14 +144,17 @@ export function mountTopBar(
       tierBadgeEl.textContent = store.licenceStatus.tier === 'shop' ? 'Shop' : 'Studio';
       tierBadgeEl.className = 'tier-badge tier-badge--pro';
       tierBadgeEl.title = `Licensed to ${store.licenceStatus.licensed_to}`;
+      licenceLabelEl.textContent = store.licenceStatus.tier === 'shop' ? 'Shop Key' : 'Studio Key';
     } else if (store.isFreeExportEligible()) {
       tierBadgeEl.textContent = 'Free';
       tierBadgeEl.className = 'tier-badge tier-badge--free';
-      tierBadgeEl.title = 'Within free browser export limit (5,000 stitches, 100×100 mm)';
+      tierBadgeEl.title = 'Within free browser export limit (5,000 stitches, 100×100 mm). Click to export.';
+      licenceLabelEl.textContent = 'Unlock Studio';
     } else {
       tierBadgeEl.textContent = 'Pro Export';
       tierBadgeEl.className = 'tier-badge tier-badge--over';
-      tierBadgeEl.title = 'Exceeds free export limit (5,000 stitches or 100×100 mm). Studio licence required to export.';
+      tierBadgeEl.title = 'Exceeds free export limit (5,000 stitches or 100×100 mm). Click to unlock Studio (£149 once).';
+      licenceLabelEl.textContent = 'Unlock Studio';
     }
 
     btnUndo.disabled = store.undoStack.length === 0;

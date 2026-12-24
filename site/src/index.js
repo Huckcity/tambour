@@ -14,6 +14,11 @@ import {
   hatchAlternativePage,
   inkStitchAlternativePage,
   macEmbroideryPage,
+  pngToPesPage,
+  pesDstViewerPage,
+  embrillianceAlternativePage,
+  peDesignAlternativePage,
+  shopSoftwarePage,
   docsPage,
   gettingStartedPage,
   claimPage,
@@ -119,16 +124,19 @@ export async function handleRequest(request, env = {}, fetchFn = fetch) {
     const items = await loadGalleryItems(env, url.origin);
     const paths = [
       '/',
+      '/studio',
       '/gallery',
       ...items.map((i) => `/gallery/${i.slug}`),
+      '/png-to-pes',
+      '/pes-dst-viewer',
       '/hatch-alternative',
+      '/embrilliance-alternative',
+      '/pe-design-alternative',
       '/ink-stitch-alternative',
       '/mac-embroidery-software',
+      '/embroidery-shop-software',
       '/docs',
       '/docs/getting-started',
-      '/terms',
-      '/privacy',
-      '/refunds',
     ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
       .map((p) => `  <url><loc>${origin}${p}</loc></url>`)
@@ -176,10 +184,15 @@ export async function handleRequest(request, env = {}, fetchFn = fetch) {
     return galleryDetailPage(item, items, env);
   }
 
-  // Switcher & buyer guides
+  // Switcher, converter & buyer guides
   if (path === '/hatch-alternative') return hatchAlternativePage(env);
+  if (path === '/embrilliance-alternative') return embrillianceAlternativePage(env);
+  if (path === '/pe-design-alternative') return peDesignAlternativePage(env);
   if (path === '/ink-stitch-alternative') return inkStitchAlternativePage(env);
   if (path === '/mac-embroidery-software') return macEmbroideryPage(env);
+  if (path === '/png-to-pes') return pngToPesPage(env);
+  if (path === '/pes-dst-viewer') return pesDstViewerPage(env);
+  if (path === '/embroidery-shop-software') return shopSoftwarePage(env);
 
   // Documentation
   if (path === '/docs') return docsPage(env);

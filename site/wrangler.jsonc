@@ -34,6 +34,9 @@
   "kv_namespaces": [
     { "binding": "LICENCES", "id": "9672f0a92b2845d8a7a7182635bf577b" }
   ],
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["licence@send.tambourstitch.com"] }
+  ],
   "secrets_store_secrets": [
     { "binding": "STRIPE_KEY_STORE", "store_id": "326ef1c3d83948b19fab8818143b0e38", "secret_name": "ALGD_STRIPE_RESTRICTED" },
     { "binding": "LICENCE_SIGNING_KEY_STORE", "store_id": "326ef1c3d83948b19fab8818143b0e38", "secret_name": "TAMBOUR_LICENCE_SIGNING_KEY" },
