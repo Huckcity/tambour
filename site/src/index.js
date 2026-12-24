@@ -194,6 +194,11 @@ export async function handleRequest(request, env = {}, fetchFn = fetch) {
   if (path === '/pes-dst-viewer') return pesDstViewerPage(env);
   if (path === '/embroidery-shop-software') return shopSoftwarePage(env);
 
+  // Pricing lives on the landing page; people and crawlers still try /pricing.
+  if (path === '/pricing') {
+    return new Response(null, { status: 301, headers: { location: '/#pricing', 'cache-control': 'public, max-age=3600' } });
+  }
+
   // Documentation
   if (path === '/docs') return docsPage(env);
   if (path === '/docs/getting-started') return gettingStartedPage(env);
