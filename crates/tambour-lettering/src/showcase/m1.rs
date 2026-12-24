@@ -137,19 +137,22 @@ pub(crate) fn espresso_cup() -> TambourDocument {
         tapered_satin_rail(&handle, &handle_w, true),
         light_satin.clone(),
     ));
-    // Crisp satin front lip across cup rim
+    // Crisp satin front lip across cup rim (sits atop cup body, so no underlay needed)
     let rim_lip = sample_quad(
-        Point::new(-15.0, 2.2),
+        Point::new(-14.2, 2.2),
         Point::new(0.0, -0.6),
-        Point::new(15.0, 2.2),
+        Point::new(14.2, 2.2),
         16,
     );
+    let mut rim_satin = light_satin.clone();
+    rim_satin.density_mm = 0.55;
+    rim_satin.underlay.clear();
     doc.objects.push(satin_obj(
         "cup_rim",
         "Cup Rim Highlight",
         "t_ivory",
-        smooth_satin_rail(&rim_lip, 2.0),
-        light_satin.clone(),
+        smooth_satin_rail(&rim_lip, 1.8),
+        rim_satin,
     ));
     // Two graceful sinuous steam wisps rising above the cup
     let steam_l = sample_cubic(
