@@ -479,19 +479,28 @@ pub(crate) fn lavender_sprig() -> TambourDocument {
         (Point::new(0.0, -9.0), Point::new(-8.5, 6.5), 2.3, 1.4),
         (Point::new(0.5, -8.5), Point::new(9.5, 6.0), 2.3, -1.4),
     ];
+    let mut forest_leaves = Vec::new();
     for (idx, &(base, tip, w, bulge)) in leaves.iter().enumerate() {
-        let thread = if idx % 2 == 0 { "t_forest" } else { "t_sage" };
-        doc.objects.push(satin_obj(
+        let is_forest = idx % 2 == 0;
+        let obj = satin_obj(
             format!("leaf_{idx}"),
             format!("Lavender Leaf {}", idx + 1),
-            thread,
+            if is_forest { "t_forest" } else { "t_sage" },
             petal_rail(base, tip, w, bulge),
             StitchParams::satin_default(),
-        ));
+        );
+        if is_forest {
+            forest_leaves.push(obj);
+        } else {
+            doc.objects.push(obj);
+        }
     }
+    doc.objects.extend(forest_leaves);
 
-    // 2. 26 clustered angled satin florets (Deep Provençal Violet shadow + Provençal Lavender sunlit)
+    // 2. 26 clustered angled satin florets grouped cleanly by thread color (Violet shadow, then Lavender sunlit)
     let mut floret_idx = 0usize;
+    let mut violet_florets = Vec::new();
+    let mut lavender_florets = Vec::new();
     for (s_idx, (_tag, spine)) in stalks.iter().enumerate() {
         let cum = cumulative_lengths(spine);
         let total = *cum.last().unwrap_or(&1.0);
@@ -507,37 +516,46 @@ pub(crate) fn lavender_sprig() -> TambourDocument {
             let dir_l = tan.scale(0.68).add(perp.scale(0.73)).normalize();
             let dir_r = tan.scale(0.68).sub(perp.scale(0.73)).normalize();
 
-            let th_l = if (k + s_idx) % 2 == 0 {
-                "t_violet"
-            } else {
-                "t_lavender"
-            };
-            let th_r = if (k + s_idx) % 2 == 0 {
-                "t_lavender"
-            } else {
-                "t_violet"
-            };
-
-            doc.objects.push(satin_obj(
+            let left_violet = (k + s_idx) % 2 == 0;
+            let obj_l = satin_obj(
                 format!("floret_{floret_idx}"),
                 format!("Lavender Floret {}", floret_idx + 1),
-                th_l,
+                if left_violet {
+                    "t_violet"
+                } else {
+                    "t_lavender"
+                },
                 petal_rail(pos, pos.add(dir_l.scale(flen)), fw, 0.4),
                 StitchParams::satin_default(),
-            ));
+            );
+            if left_violet {
+                violet_florets.push(obj_l);
+            } else {
+                lavender_florets.push(obj_l);
+            }
             floret_idx += 1;
-            doc.objects.push(satin_obj(
+
+            let obj_r = satin_obj(
                 format!("floret_{floret_idx}"),
                 format!("Lavender Floret {}", floret_idx + 1),
-                th_r,
+                if left_violet {
+                    "t_lavender"
+                } else {
+                    "t_violet"
+                },
                 petal_rail(pos, pos.add(dir_r.scale(flen)), fw, -0.4),
                 StitchParams::satin_default(),
-            ));
+            );
+            if left_violet {
+                lavender_florets.push(obj_r);
+            } else {
+                violet_florets.push(obj_r);
+            }
             floret_idx += 1;
         }
         // Apical crowning bud at tip of each stalk
         let (tip_p, tip_t) = sample_polyline_at(spine, &cum, total);
-        doc.objects.push(satin_obj(
+        lavender_florets.push(satin_obj(
             format!("floret_tip_{s_idx}"),
             format!("Lavender Crown Bud {}", s_idx + 1),
             "t_lavender",
@@ -545,6 +563,8 @@ pub(crate) fn lavender_sprig() -> TambourDocument {
             StitchParams::satin_default(),
         ));
     }
+    doc.objects.extend(violet_florets);
+    doc.objects.extend(lavender_florets);
 
     // 3. Atelier Crimson tied satin ribbon bow at stem crossing (0, -21)
     let bow_l = sample_cubic(
@@ -783,7 +803,7 @@ pub(crate) fn mountain_badge() -> TambourDocument {
     let sun_r = 7.4;
 
     // 1. Alpine Sky upper dome with exact circular cutout hole for the golden sun
-    let sky_arc = sample_arc(Point::new(0.0, 0.0), r_inner, r_inner, -0.15, PI + 0.15, 36);
+    let sky_arc = sample_arc(Point::new(0.0, 0.0), r_inner, r_inner, -0.30, PI + 0.30, 38);
     let sky_outer = BezierPath::from_polyline(&sky_arc, true);
     let sun_hole = BezierPath::circle(sun_center, sun_r);
     doc.objects.push(fill_obj(
@@ -1634,6 +1654,8 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
         1.4,
         StitchParams::run_default(),
     ));
+    let mut sage_leaves = Vec::new();
+    let mut forest_leaves = Vec::new();
     for i in 0..18 {
         let a = 2.0 * PI * (i as f64) / 18.0 + 0.14;
         let base = Point::new(wreath_r * a.cos(), wreath_r * a.sin());
@@ -1641,17 +1663,27 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
         let rad = Point::new(a.cos(), a.sin());
         let tan = Point::new(-a.sin(), a.cos());
         let tip = base.add(tan.scale(6.8)).add(rad.scale(outward * 6.5));
-        let th = if i % 2 == 0 { "t_sage" } else { "t_forest" };
-        doc.objects.push(satin_obj(
+        let is_sage = i % 2 == 0;
+        let obj = satin_obj(
             format!("wreath_leaf_{i}"),
             format!("Wreath Botanical Leaf {}", i + 1),
-            th,
+            if is_sage { "t_sage" } else { "t_forest" },
             petal_rail(base, tip, 2.7, outward * 0.9),
             StitchParams::satin_default(),
-        ));
+        );
+        if is_sage {
+            sage_leaves.push(obj);
+        } else {
+            forest_leaves.push(obj);
+        }
     }
+    doc.objects.extend(sage_leaves);
+    doc.objects.extend(forest_leaves);
 
-    // 2. Six crimson meadow poppies evenly spaced around the wreath (0°, 60°, ..., 300°)
+    // 2. Six crimson meadow poppies grouped cleanly by color stop (crimson petals -> coral highlights -> charcoal centers)
+    let mut crimson_petals = Vec::new();
+    let mut coral_petals = Vec::new();
+    let mut poppy_centers = Vec::new();
     for i in 0..6 {
         let a = (i as f64) * PI / 3.0;
         let cx = (wreath_r + 1.5) * a.cos();
@@ -1660,20 +1692,21 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
             let pa = a + 2.0 * PI * (p as f64) / 5.0;
             let p_base = Point::new(cx + 1.5 * pa.cos(), cy + 1.5 * pa.sin());
             let p_tip = Point::new(cx + 9.2 * pa.cos(), cy + 9.2 * pa.sin());
-            let th = if (i + p) % 3 == 0 {
-                "t_coral"
-            } else {
-                "t_crimson"
-            };
-            doc.objects.push(satin_obj(
+            let is_coral = (i + p) % 3 == 0;
+            let obj = satin_obj(
                 format!("poppy_{i}_p{p}"),
                 format!("Poppy {} Petal {}", i + 1, p + 1),
-                th,
+                if is_coral { "t_coral" } else { "t_crimson" },
                 petal_rail(p_base, p_tip, 4.6, 0.4),
                 StitchParams::satin_default(),
-            ));
+            );
+            if is_coral {
+                coral_petals.push(obj);
+            } else {
+                crimson_petals.push(obj);
+            }
         }
-        doc.objects.push(satin_obj(
+        poppy_centers.push(satin_obj(
             format!("poppy_{i}_center"),
             format!("Poppy {} Stamen Center", i + 1),
             "t_charcoal",
@@ -1681,8 +1714,13 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
             StitchParams::satin_default(),
         ));
     }
+    doc.objects.extend(crimson_petals);
+    doc.objects.extend(coral_petals);
+    doc.objects.extend(poppy_centers);
 
-    // 3. Six warm-ivory chamomile daisies nestled between the poppies (30°, 90°, ..., 330°)
+    // 3. Six warm-ivory chamomile daisies grouped cleanly by color stop (ivory petals -> ochre centers)
+    let mut daisy_petals = Vec::new();
+    let mut daisy_centers = Vec::new();
     for i in 0..6 {
         let a = PI / 6.0 + (i as f64) * PI / 3.0;
         let cx = (wreath_r - 1.0) * a.cos();
@@ -1691,7 +1729,7 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
             let pa = a + 2.0 * PI * (p as f64) / 8.0;
             let p_base = Point::new(cx + 1.8 * pa.cos(), cy + 1.8 * pa.sin());
             let p_tip = Point::new(cx + 7.6 * pa.cos(), cy + 7.6 * pa.sin());
-            doc.objects.push(satin_obj(
+            daisy_petals.push(satin_obj(
                 format!("daisy_{i}_p{p}"),
                 format!("Chamomile {} Petal {}", i + 1, p + 1),
                 "t_ivory",
@@ -1699,7 +1737,7 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
                 StitchParams::satin_default(),
             ));
         }
-        doc.objects.push(satin_obj(
+        daisy_centers.push(satin_obj(
             format!("daisy_{i}_center"),
             format!("Chamomile {} Ochre Button", i + 1),
             "t_ochre",
@@ -1707,6 +1745,8 @@ pub(crate) fn wildflower_wreath() -> TambourDocument {
             StitchParams::satin_default(),
         ));
     }
+    doc.objects.extend(daisy_petals);
+    doc.objects.extend(daisy_centers);
 
     // 4. Six dainty lavender accent sprigs tucked around outer rim
     for i in 0..6 {
