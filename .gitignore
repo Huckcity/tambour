@@ -1,0 +1,17 @@
+/target
+/target-*
+/crates/*/target
+/apps/studio/node_modules
+/apps/studio/dist
+/apps/studio/src/wasm
+/apps/desktop/target
+/site/node_modules
+/site/.wrangler
+/journeys/node_modules
+/journeys/output
+/.worktrees
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
