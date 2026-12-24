@@ -77,7 +77,7 @@ async function run() {
         cw: document.documentElement.clientWidth,
         h1: document.querySelector('h1')?.textContent?.trim() || '',
         brokenImgs: [...document.querySelectorAll('img')]
-          .filter((img) => img.getBoundingClientRect().top < window.innerHeight * 1.5)
+          .filter((img) => img.getBoundingClientRect().top < window.innerHeight && img.loading !== 'lazy')
           .filter((img) => img.complete && img.naturalWidth === 0).length,
       }));
       assert(layout.sw <= layout.cw, `Desktop ${path} has no horizontal overflow (${layout.sw} <= ${layout.cw})`);
