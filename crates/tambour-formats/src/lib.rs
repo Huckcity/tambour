@@ -1,7 +1,35 @@
-//! Walking skeleton for `tambour-formats` (deepened by Stream B).
+//! Industrial binary machine embroidery codecs, SVG vector import/export,
+//! photorealistic 3D physical thread PNG renderer, and printable PDF operator run-sheet generator.
+//!
+//! Supported formats:
+//! - Tajima `.DST` (full binary read & write)
+//! - Brother / Babylock `.PES` v1–v6 & `.PEC` (full binary read & write)
+//! - Janome `.JEF` (full binary read & write)
+//! - Melco / Bernina `.EXP` (full binary read & write)
+//! - Husqvarna Viking / Pfaff `.VP3` (full binary read & write)
+//! - Scalable Vector Graphics `.SVG` (layered stitched export & full vector path import)
+//! - Photorealistic 3D Physical Thread `.PNG` software renderer
+//! - Printable PDF 1.4 Operator Production Run Sheet `.PDF`
 
-use tambour_model::*;
+pub mod common;
+pub mod dst;
+pub mod exp;
+pub mod jef;
+pub mod palettes;
+pub mod pdf_sheet;
+pub mod pes;
+pub mod render_png;
+pub mod svg;
+pub mod vp3;
 
+use tambour_model::{
+    CompiledPlan, FormatCodec, MachineFormat, ObjectGeometry, Point, StitchObject, StitchOp,
+    StitchParams, TambourDocument, TambourError, TambourResult,
+};
+
+use crate::common::{format_err, split_plan_into_color_blocks};
+
+/// Default implementation of [`tambour_model::FormatCodec`] backed by all codecs in this crate.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct DefaultFormatCodec;
 
@@ -28,116 +56,124 @@ impl FormatCodec for DefaultFormatCodec {
     }
 }
 
+/// Decode a machine embroidery binary file into a [`CompiledPlan`].
 pub fn decode_machine(format: MachineFormat, bytes: &[u8]) -> TambourResult<CompiledPlan> {
     if bytes.is_empty() {
-        return Err(TambourError::Format {
-            format: format.extension().into(),
-            message: "Empty file".into(),
-        });
+        return Err(format_err(format.extension(), "Empty file"));
     }
-    Ok(CompiledPlan::empty(
-        format!("Imported .{}", format.extension()),
-        HoopSpec::hoop_100x100(),
-        FabricType::RawLinen,
-    ))
+    match format {
+        MachineFormat::Dst => dst::decode_dst(bytes),
+        MachineFormat::Pes => pes::decode_pes(bytes),
+        MachineFormat::Jef => jef::decode_jef(bytes),
+        MachineFormat::Exp => exp::decode_exp(bytes),
+        MachineFormat::Vp3 => vp3::decode_vp3(bytes),
+        other => Err(TambourError::UnsupportedFormat(format!(
+            "Decoding .{} directly into CompiledPlan is not supported",
+            other.extension()
+        ))),
+    }
 }
 
+/// Encode a [`CompiledPlan`] into the requested machine binary, SVG, 3D preview PNG, PDF run sheet, or `.tmb` JSON.
 pub fn encode_machine(format: MachineFormat, plan: &CompiledPlan) -> TambourResult<Vec<u8>> {
     match format {
-        MachineFormat::Dst => {
-            let mut out = vec![b' '; 512];
-            let label = format!(
-                "LA:{:<16}\r",
-                plan.title.chars().take(16).collect::<String>()
-            );
-            out[..label.len().min(512)].copy_from_slice(&label.as_bytes()[..label.len().min(512)]);
-            out.extend_from_slice(&[0x00, 0x00, 0xF3]);
-            Ok(out)
-        }
+        MachineFormat::Dst => dst::encode_dst(plan),
+        MachineFormat::Pes => pes::encode_pes(plan),
+        MachineFormat::Jef => jef::encode_jef(plan),
+        MachineFormat::Exp => exp::encode_exp(plan),
+        MachineFormat::Vp3 => vp3::encode_vp3(plan),
         MachineFormat::Svg => Ok(export_svg(plan).into_bytes()),
-        MachineFormat::Png => render_preview_png(plan, 640, 640),
+        MachineFormat::Png => render_preview_png(plan, 800, 800),
         MachineFormat::Pdf => render_operator_pdf(plan),
-        _ => Ok(vec![0x00, 0x00, 0xF3]),
+        MachineFormat::Tmb => {
+            let doc = plan_to_document(plan);
+            let json = doc.to_json_pretty()?;
+            Ok(json.into_bytes())
+        }
     }
 }
 
+/// Convert a decoded or compiled [`CompiledPlan`] into an editable [`TambourDocument`],
+/// grouping continuous stitch runs per color stop with their corresponding threads.
 pub fn plan_to_document(plan: &CompiledPlan) -> TambourDocument {
     let mut doc = TambourDocument::new("imported", plan.title.clone());
     doc.hoop = plan.hoop.clone();
     doc.fabric = plan.fabric;
-    doc.palette = plan.palette.clone();
-    let pts: Vec<Point> = plan
-        .stitches
-        .iter()
-        .filter(|s| matches!(s.op, StitchOp::Normal))
-        .map(|s| s.point())
-        .collect();
-    if !pts.is_empty() {
-        doc.objects.push(StitchObject {
-            id: "imported_0".into(),
-            name: "Imported Stitches".into(),
-            thread_id: doc
-                .palette
-                .first()
-                .map_or_else(|| "t_navy".into(), |t| t.id.clone()),
-            visible: true,
-            locked: false,
-            group: None,
-            geometry: ObjectGeometry::RawStitches { points: pts },
-            params: StitchParams::default(),
-        });
+    doc.palette.clear();
+
+    let blocks = split_plan_into_color_blocks(plan);
+    let mut obj_idx = 0usize;
+
+    for (stop_i, block) in blocks.into_iter().enumerate() {
+        let thread_id = doc.ensure_thread(block.thread);
+
+        let mut run_pts: Vec<Point> = Vec::new();
+        for st in block.stitches {
+            match st.op {
+                StitchOp::Normal => run_pts.push(st.point()),
+                StitchOp::Jump | StitchOp::Trim | StitchOp::Stop => {
+                    if run_pts.len() >= 2 {
+                        obj_idx += 1;
+                        doc.objects.push(StitchObject {
+                            id: format!("imported_{obj_idx}"),
+                            name: format!("Stop {} Segment {obj_idx}", stop_i + 1),
+                            thread_id: thread_id.clone(),
+                            visible: true,
+                            locked: false,
+                            group: Some(format!("stop_{}", stop_i + 1)),
+                            geometry: ObjectGeometry::RawStitches {
+                                points: std::mem::take(&mut run_pts),
+                            },
+                            params: StitchParams::default(),
+                        });
+                    } else {
+                        run_pts.clear();
+                    }
+                }
+                StitchOp::ColorChange { .. } | StitchOp::End => {}
+            }
+        }
+        if !run_pts.is_empty() {
+            obj_idx += 1;
+            doc.objects.push(StitchObject {
+                id: format!("imported_{obj_idx}"),
+                name: format!("Stop {} Segment {obj_idx}", stop_i + 1),
+                thread_id,
+                visible: true,
+                locked: false,
+                group: Some(format!("stop_{}", stop_i + 1)),
+                geometry: ObjectGeometry::RawStitches { points: run_pts },
+                params: StitchParams::default(),
+            });
+        }
+    }
+
+    if doc.palette.is_empty() {
+        doc.palette = plan.palette.clone();
     }
     doc
 }
 
+/// Export a [`CompiledPlan`] as a layered, presentation-grade SVG document.
 pub fn export_svg(plan: &CompiledPlan) -> String {
-    let mut svg =
-        String::from("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-60 -60 120 120\">");
-    svg.push_str("<rect x=\"-60\" y=\"-60\" width=\"120\" height=\"120\" fill=\"#F5F0E6\"/>");
-    svg.push_str("<polyline fill=\"none\" stroke=\"#1B2A4A\" stroke-width=\"0.4\" points=\"");
-    for s in &plan.stitches {
-        if matches!(s.op, StitchOp::Normal) {
-            svg.push_str(&format!("{:.2},{:.2} ", s.x, -s.y));
-        }
-    }
-    svg.push_str("\"/></svg>");
-    svg
+    svg::export_svg(plan)
 }
 
-pub fn import_svg_paths(_svg: &str, _target_width_mm: f64) -> TambourResult<TambourDocument> {
-    Ok(TambourDocument::new("svg_import", "Imported SVG"))
+/// Import an SVG vector document and normalize it into a [`TambourDocument`] centered on `(0, 0)`.
+pub fn import_svg_paths(svg_str: &str, target_width_mm: f64) -> TambourResult<TambourDocument> {
+    svg::import_svg_paths(svg_str, target_width_mm)
 }
 
+/// Render a [`CompiledPlan`] as a photorealistic 3D stitched thread PNG image.
 pub fn render_preview_png(
-    _plan: &CompiledPlan,
+    plan: &CompiledPlan,
     width_px: u32,
     height_px: u32,
 ) -> TambourResult<Vec<u8>> {
-    let w = width_px.clamp(32, 4096);
-    let h = height_px.clamp(32, 4096);
-    let mut buf = Vec::new();
-    {
-        let mut enc = png::Encoder::new(&mut buf, w, h);
-        enc.set_color(png::ColorType::Rgba);
-        enc.set_depth(png::BitDepth::Eight);
-        let mut writer = enc.write_header().map_err(|e| TambourError::Format {
-            format: "png".into(),
-            message: e.to_string(),
-        })?;
-        let mut pixels = vec![0u8; (w * h * 4) as usize];
-        for px in pixels.as_chunks_mut::<4>().0 {
-            *px = [245, 240, 230, 255];
-        }
-        writer
-            .write_image_data(&pixels)
-            .map_err(|e| TambourError::Format {
-                format: "png".into(),
-                message: e.to_string(),
-            })?;
-    }
-    Ok(buf)
+    render_png::render_preview_png(plan, width_px, height_px)
 }
 
+/// Generate a printable PDF 1.4 Operator Production Run Sheet with embedded 3D stitched preview.
 pub fn render_operator_pdf(plan: &CompiledPlan) -> TambourResult<Vec<u8>> {
-    Ok(format!("%PDF-1.4\n% Tambour Run Sheet: {}\n%%EOF\n", plan.title).into_bytes())
+    pdf_sheet::render_operator_pdf(plan)
 }
