@@ -1073,6 +1073,21 @@ textarea.key-box {
   }
 }
 
+@media (max-width: 359px) {
+  .header-row {
+    gap: 0.4rem;
+  }
+  .header-row .brand {
+    font-size: 1.15rem;
+    gap: 0.4rem;
+  }
+  .header-row .btn,
+  .nav-menu summary {
+    font-size: 0.85rem;
+    padding-inline: 0.6rem;
+  }
+}
+
 @media (max-width: 680px) {
   .site-header {
     position: static;
