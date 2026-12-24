@@ -166,7 +166,14 @@ export function mountStageHud(
     zoomLabel.textContent = `${realPct}%`;
 
     const total = store.plan.stitches.length;
+    const displayTotal = store.plan.metrics.total_stitches;
     const current = store.overlay.simStitchLimit === null ? total : store.overlay.simStitchLimit;
+    const displayCurrent =
+      displayTotal === 0
+        ? 0
+        : store.overlay.simStitchLimit === null
+          ? displayTotal
+          : Math.min(displayTotal, Math.round((current / Math.max(1, total)) * displayTotal));
 
     playBtn.innerHTML = store.overlay.simPlaying ? ICONS.pause : ICONS.play;
     playBtn.setAttribute('aria-label', store.overlay.simPlaying ? 'Pause stitch-out' : 'Play stitch-out');
@@ -176,7 +183,7 @@ export function mountStageHud(
       scrubber.value = String(current);
     }
 
-    counterEl.textContent = `${formatNumber(current)} / ${formatNumber(total)}`;
+    counterEl.textContent = `${formatNumber(displayCurrent)} / ${formatNumber(displayTotal)}`;
     speedSelect.value = String(store.simSpeedSpm);
     resetBtn.hidden = store.overlay.simStitchLimit === null;
 

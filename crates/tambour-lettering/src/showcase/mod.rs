@@ -30,7 +30,7 @@ pub fn list_showcase() -> Vec<ShowcaseEntry> {
             "Botanical",
             "M1",
             "Three arched stem-stitch stalks crowned with 26 angled satin lavender florets tied in a crimson bow.",
-            false,
+            true,
         ),
         se(
             "atelier-crest",
@@ -54,7 +54,7 @@ pub fn list_showcase() -> Vec<ShowcaseEntry> {
             "Nature Patch",
             "M1",
             "Seven interlocking golden honeycomb cells topped with a detailed satin honeybee and delicate veined wings.",
-            false,
+            true,
         ),
         se(
             "koi-medallion",
@@ -94,7 +94,7 @@ pub fn list_showcase() -> Vec<ShowcaseEntry> {
             "Botanical",
             "M1",
             "Five-lobed sculpted maple leaf with alternating tatami grain angles across crimson, vermilion, and ochre.",
-            false,
+            true,
         ),
         se(
             "nautical-anchor",
@@ -102,7 +102,7 @@ pub fn list_showcase() -> Vec<ShowcaseEntry> {
             "Maritime",
             "M1",
             "Classic ivory maritime anchor wrapped in twisted gold-and-crimson rope satin with 5.5 mm Micro Run caption.",
-            false,
+            true,
         ),
         se(
             "celtic-knot-border",

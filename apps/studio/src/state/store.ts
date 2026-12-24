@@ -930,37 +930,43 @@ export class StudioStore {
       doc.palette[0];
     const navyThread = doc.palette[0];
 
+    const r = 38;
+    const k = r * 0.5523;
     const ringPath = {
       closed: true,
       segments: [
-        { type: 'move_to' as const, to: { x: 34, y: 0 } },
+        { type: 'move_to' as const, to: { x: r, y: 0 } },
         {
           type: 'cubic_to' as const,
-          ctrl1: { x: 34, y: 18.8 },
-          ctrl2: { x: 18.8, y: 34 },
-          to: { x: 0, y: 34 },
+          ctrl1: { x: r, y: k },
+          ctrl2: { x: k, y: r },
+          to: { x: 0, y: r },
         },
         {
           type: 'cubic_to' as const,
-          ctrl1: { x: -18.8, y: 34 },
-          ctrl2: { x: -34, y: 18.8 },
-          to: { x: -34, y: 0 },
+          ctrl1: { x: -k, y: r },
+          ctrl2: { x: -r, y: k },
+          to: { x: -r, y: 0 },
         },
         {
           type: 'cubic_to' as const,
-          ctrl1: { x: -34, y: -18.8 },
-          ctrl2: { x: -18.8, y: -34 },
-          to: { x: 0, y: -34 },
+          ctrl1: { x: -r, y: -k },
+          ctrl2: { x: -k, y: -r },
+          to: { x: 0, y: -r },
         },
         {
           type: 'cubic_to' as const,
-          ctrl1: { x: 18.8, y: -34 },
-          ctrl2: { x: 34, y: -18.8 },
-          to: { x: 34, y: 0 },
+          ctrl1: { x: k, y: -r },
+          ctrl2: { x: r, y: -k },
+          to: { x: r, y: 0 },
         },
         { type: 'close' as const },
       ],
     };
+
+    const ringParams = defaultStitchParams('satin');
+    ringParams.density_mm = 0.46;
+    ringParams.underlay = ['center_run'];
 
     const borderObj: StitchObject = {
       id: uid('obj'),
@@ -969,9 +975,17 @@ export class StudioStore {
       visible: true,
       locked: false,
       group: null,
-      geometry: { kind: 'run', path: ringPath, style: 'satin_border', width_mm: 2.8 },
-      params: defaultStitchParams('satin'),
+      geometry: { kind: 'run', path: ringPath, style: 'satin_border', width_mm: 2.6 },
+      params: ringParams,
     };
+
+    const textParams = defaultStitchParams('text');
+    textParams.density_mm = 0.48;
+    textParams.underlay = ['center_run'];
+    textParams.short_stitch_corners = true;
+
+    const charCount = Math.max(1, letters.length);
+    const fitHeight = charCount >= 5 ? 14 : charCount >= 4 ? 15.5 : 17.5;
 
     const textObj: StitchObject = {
       id: uid('obj'),
@@ -984,14 +998,14 @@ export class StudioStore {
         kind: 'text',
         text: letters,
         font_id: monogramFont?.id ?? 'crest_monogram',
-        height_mm: 24,
-        letter_spacing_mm: 2.0,
+        height_mm: fitHeight,
+        letter_spacing_mm: 1.4,
         envelope: { type: 'straight' },
         origin: { x: 0, y: 0 },
         rotation_deg: 0,
         stitch_mode: 'satin',
       },
-      params: defaultStitchParams('text'),
+      params: textParams,
     };
 
     doc.objects.push(borderObj, textObj);

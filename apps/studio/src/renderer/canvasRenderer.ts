@@ -17,7 +17,7 @@ import {
   drawStudioBackdropAndFabric,
 } from './hoopFrame';
 import { drawEditorOverlays, hitTestDocumentObject } from './overlays';
-import { drawNeedleSimulator, drawStitchesForMode } from './threadShader';
+import { drawDensityLegend, drawNeedleSimulator, drawStitchesForMode } from './threadShader';
 
 const MIN_PX_PER_MM = 0.4;
 const MAX_PX_PER_MM = 80;
@@ -191,6 +191,13 @@ export function createCanvasRenderer(canvas: HTMLCanvasElement): CanvasRendererA
     // Layer 8: Millimeter rulers along top & left canvas edges
     if (overlay.showRulers) {
       drawMillimeterRulers(ctx, cssWidth, cssHeight, camera);
+    }
+
+    // Layer 9: Top-most Density Heatmap legend (always clear of the wooden hoop & rulers)
+    if (mode === 'density') {
+      ctx.save();
+      drawDensityLegend(ctx, cssWidth, cssHeight, plan.metrics.max_density_per_mm2);
+      ctx.restore();
     }
   };
 

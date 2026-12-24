@@ -113,8 +113,8 @@ mod api {
             .map_err(|e| format!("Invalid CompiledPlan JSON: {e}"))?;
         let hoop: HoopSpec =
             serde_json::from_str(hoop_json).map_err(|e| format!("Invalid HoopSpec JSON: {e}"))?;
-        let tiles =
-            tambour_engine::split_multi_hoop(&plan, &hoop, overlap_mm).map_err(|e| e.to_string())?;
+        let tiles = tambour_engine::split_multi_hoop(&plan, &hoop, overlap_mm)
+            .map_err(|e| e.to_string())?;
         serde_json::to_string(&tiles).map_err(|e| format!("Failed to serialize HoopTiles: {e}"))
     }
 
@@ -252,7 +252,8 @@ mod api {
             .map_err(|e| format!("Failed to construct default auto-digitize options: {e}"))?;
         let overrides: serde_json::Value = serde_json::from_str(trimmed)
             .map_err(|e| format!("Invalid AutoDigitizeOptions JSON: {e}"))?;
-        if let (Some(base_map), Some(override_map)) = (base.as_object_mut(), overrides.as_object()) {
+        if let (Some(base_map), Some(override_map)) = (base.as_object_mut(), overrides.as_object())
+        {
             for (k, v) in override_map {
                 base_map.insert(k.clone(), v.clone());
             }

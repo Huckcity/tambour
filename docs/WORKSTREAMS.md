@@ -1,14 +1,14 @@
 # Tambour — Parallel Workstreams & Directory Ownership
 
-Each workstream owns strictly its listed paths. Only the orchestrator modifies `crates/tambour-model` (frozen contracts) and merges worktrees onto `main`.
+All Wave 1 and Wave 2 workstreams merged cleanly onto `main` with zero merge conflicts and clean worktree removal.
 
-| Stream | Branch / Worktree | Owned Directories | Scope & Deliverable | Unblocks Showcase | Status |
-|---|---|---|---|---|---|
-| Orchestrator | `main` | `docs/`, `Cargo.toml`, `crates/tambour-model/`, `.github/`, `journeys/` | Pick, Charter, Contracts, Spine, Integration, Visual Inspection, Stripe Sandbox E2E, Cold-User Pass, Publishing | All | Active |
-| Stream A (`engine`) | `ws/engine` | `crates/tambour-engine/` | Satin, Tatami, Wave/Contour/Ripple/Cross, Run/Bean/Motif, Underlay, Pull Comp, Lock Stitches, Optimizer, Density Analyzer, Multi-Hoop Splitter + tests | #1–#18 | Queued (Wave 1) |
-| Stream B (`formats`) | `ws/formats` | `crates/tambour-formats/` | Binary R/W codecs (`.DST`, `.PES`, `.JEF`, `.EXP`, `.VP3`), `.SVG` R/W, photorealistic software `.PNG` renderer, `.PDF` Operator Run Sheet + round-trip & fuzz tests | #1–#18 | Queued (Wave 1) |
-| Stream C (`autodigitize`) | `ws/autodigitize` | `crates/tambour-autodigitize/` | CIELAB thread quantization, noise cleanup, marching-squares contours + holes, Bézier fitting, Satin/Tatami/Run classification, SVG auto-digitizer + tests | #17 | Queued (Wave 1) |
-| Stream D (`lettering`) | `ws/lettering` | `crates/tambour-lettering/` | 6 true digitized stitch fonts, envelopes, 35+ motifs/frames, 6 thread brand catalogs, 18 handcrafted `.tmb` showcase projects + tests | #1–#18 | Queued (Wave 1) |
-| Stream E (`platform`) | `ws/platform` | `crates/tambour-licence/`, `crates/tambour-cli/`, `site/` | Offline Ed25519 `TMB1.` licence crate, full CLI, Cloudflare Worker storefront + Showcase Gallery + Stripe checkout/webhook + comparison & legal pages | All + Revenue | Queued (Wave 1) |
-| Stream F (`studio-render`) | `ws/studio-render` | `crates/tambour-wasm/`, `apps/studio/src/engine/`, `apps/studio/src/renderer/` | WASM bindings + 60fps 3-ply twisted thread Canvas2D renderer, fabric textures, hoops, needle simulator, wireframe/density/jump overlays | All Web/Desktop | Queued (Wave 2) |
-| Stream G (`studio-ui`) | `ws/studio-ui` | `apps/studio/` (except `engine/` & `renderer/`), `apps/desktop/` | Atelier creative studio UI, Bézier/Satin/Angle/Lettering/Motif tools, Auto-Digitize modal, Sequence & Color-Stop panel, Inspector & Fabric presets, Export/Licence UI, Undo/Autosave, Tauri v2 Desktop | All Web/Desktop | Queued (Wave 2) |
+| Stream | Branch / Worktree | Owned Directories | Scope & Deliverable | Status |
+|---|---|---|---|---|
+| Orchestrator | `main` | `docs/`, `Cargo.toml`, `crates/tambour-model/`, `.github/`, `journeys/`, `scripts/` | Pick, Charter, Contracts, Spine, Integration, Visual Polish, Stripe Sandbox E2E, 550k Fuzzing, Cold-User Pass, Publishing | Complete |
+| Stream A (`engine`) | `ws/engine` (merged) | `crates/tambour-engine/` | Satin, 7 Fill patterns + holes, 6 Run styles, 6 Underlays + locks, Optimizer, Density Analyzer, Multi-Hoop Splitter (29 tests) | Merged |
+| Stream B (`formats`) | `ws/formats` (merged) | `crates/tambour-formats/` | DST/PES/JEF/EXP/VP3 binary R/W codecs, SVG R/W, Kajiya-Kay 3D PNG renderer, binary PDF 1.4 Run Sheet (14 + fuzz tests) | Merged |
+| Stream C (`autodigitize`) | `ws/autodigitize` (merged) | `crates/tambour-autodigitize/` | CIELAB/CIEDE2000 k-means++, marching squares + holes, Schneider Bézier fitting, EDT+Zhang-Suen classifier, SVG auto-digitizer (14 tests) | Merged |
+| Stream D (`lettering`) | `ws/lettering` (merged) | `crates/tambour-lettering/` | 6 digitized stitch fonts, 6 envelopes, 38 motifs, 6 thread brand catalogs (288 colors), 18 handcrafted `.tmb` showcases (8 tests) | Merged |
+| Stream E (`platform`) | `ws/platform` (merged) | `crates/tambour-licence/`, `crates/tambour-cli/`, `site/` | Offline Ed25519 `TMB1.` licence crate (9 tests), full native CLI (4 tests), Cloudflare Worker storefront/gallery/Stripe/legal (8 tests) | Merged |
+| Stream F (`studio-render`) | `ws/studio-render` (merged) | `crates/tambour-wasm/`, `apps/studio/src/engine/`, `apps/studio/src/renderer/` | 19-function WASM bridge (5 tests) + 60fps 3-ply twisted thread Canvas2D renderer (4 view modes, simulator, overlays) | Merged |
+| Stream G (`studio-ui`) | `ws/studio-ui` (merged) | `apps/studio/` (UI/tools/state), `apps/desktop/` | Interactive Atelier Web Studio (8 tools, 4-tab inspector, 5 modals, undo/autosave/recovery) + Tauri v2 desktop wrapper | Merged |

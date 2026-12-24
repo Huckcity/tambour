@@ -114,13 +114,14 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
             (item) => `
           <article class="showcase-card">
             <div>
+              <img class="showcase-card-thumb" src="/gallery/${escapeHtml(item.slug)}.png" alt="${escapeHtml(item.title)} embroidery preview" loading="lazy" onerror="this.hidden=true" />
               <div class="showcase-card-top">
                 <h3 class="showcase-card-title">${escapeHtml(item.title)}</h3>
                 <span class="tier-badge ${item.free_tier ? 'tier-badge--pro' : 'tier-badge--free'}">
-                  ${item.free_tier ? 'Free' : 'Pro'}
+                  ${item.free_tier ? 'Free 4×4' : 'Studio'}
                 </span>
               </div>
-              <div class="showcase-card-meta">${escapeHtml(item.category)} · ${escapeHtml(item.slug)}</div>
+              <div class="showcase-card-meta">${escapeHtml(item.category)}</div>
               <p class="showcase-card-summary" style="margin-top:6px;">${escapeHtml(item.summary)}</p>
             </div>
             <button type="button" class="btn btn-primary btn-sm" data-open-slug="${escapeHtml(item.slug)}">
@@ -400,7 +401,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
       : '';
 
     const machineFormats = [
-      { ext: 'pes', title: '.PES', desc: 'Brother / Babylock (v6 + color table)' },
+      { ext: 'pes', title: '.PES', desc: 'Brother / Babylock (#PES0001 + color table)' },
       { ext: 'dst', title: '.DST', desc: 'Tajima / Commercial multi-needle' },
       { ext: 'jef', title: '.JEF', desc: 'Janome / Elna native stitch file' },
       { ext: 'exp', title: '.EXP', desc: 'Melco / Bernina industrial' },
@@ -413,9 +414,10 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
       { ext: 'png', title: '.PNG', desc: 'Photorealistic fabric & thread render' },
     ];
 
+    const stopN = store.plan.color_stops.length;
     const bodyHtml = `
       <div style="font-family:var(--font-mono); font-size:12px; color:var(--ink-muted);">
-        ${escapeHtml(store.doc.title)} · ${formatNumber(m.total_stitches)} stitches · ${m.width_mm.toFixed(1)} × ${m.height_mm.toFixed(1)} mm · ${store.plan.color_stops.length} color stops · ${formatTimeMinutes(m.estimated_minutes_800spm)} at 800 SPM
+        ${escapeHtml(store.doc.title)} · ${formatNumber(m.total_stitches)} stitches · ${m.width_mm.toFixed(1)} × ${m.height_mm.toFixed(1)} mm · ${stopN} ${stopN === 1 ? 'color stop' : 'color stops'} · ${formatTimeMinutes(m.estimated_minutes_800spm)} at 800 SPM
       </div>
       ${statusHtml}
       ${errorBanner}
@@ -467,7 +469,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
                 <div class="export-card-ext">.PDF Operator Run Sheet</div>
                 <div class="export-card-desc">Printable hoop placement, color-stop order, Madeira/Brother thread codes, stitch counts, and stabilizer notes. ${licensed ? '' : '(Studio / Shop licence)'}</div>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" data-exp-ext="pdf">Download .PDF</button>
+              <button type="button" class="btn ${licensed ? 'btn-primary' : ''} btn-sm" data-exp-ext="pdf">${licensed ? 'Download .PDF' : 'Download .PDF (Studio)'}</button>
             </div>
           </div>
         </div>
@@ -667,7 +669,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
     wrapDialog(
       target === 'selected' ? 'Assign Thread Spool to Selected Object' : 'Choose Active Thread Spool',
       bodyHtml,
-      `<span style="font-size:12px; color:var(--ink-muted);">Showing ${filtered.length} spools.</span>
+      `<span id="tp-count" style="font-size:12px; color:var(--ink-muted);">Showing ${filtered.length} of ${threads.length} spools.</span>
        <button type="button" class="btn btn-sm" id="tp-close-btn">Close</button>`,
     );
 
@@ -694,6 +696,10 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
                 t.hex.toLowerCase().includes(query),
             )
           : list;
+        const countEl = hostEl.querySelector<HTMLElement>('#tp-count');
+        if (countEl) {
+          countEl.textContent = `Showing ${next.length} of ${list.length} spools.`;
+        }
         const grid = hostEl.querySelector<HTMLElement>('#tp-grid');
         if (grid) {
           grid.innerHTML =

@@ -530,16 +530,14 @@ a:focus-visible {
 /* Active Tool Options Strip */
 .tool-options-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  min-height: 42px;
+  gap: 6px 10px;
+  min-height: 40px;
   padding: 5px 12px;
   background: var(--bg-panel);
   border-bottom: 1px dashed var(--border-seam);
-  overflow-x: auto;
-  overflow-y: hidden;
   flex-shrink: 0;
-  scrollbar-width: thin;
 }
 
 .opt-group {
@@ -656,23 +654,23 @@ a:focus-visible {
   cursor: default;
 }
 
-/* Floating Stage HUDs */
+/* Floating Stage HUDs (offset below the 22px millimeter rulers) */
 .stage-hud-top-left {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 28px;
+  left: 30px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   z-index: 6;
-  max-width: calc(100% - 190px);
+  max-width: calc(100% - 210px);
 }
 
 .stage-hud-top-right {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 28px;
+  right: 12px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1612,14 +1610,24 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* Toast Notification */
+/* Toast Notification (bottom-left of stage so it never obscures the right inspector) */
 .toast-container {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  left: 64px;
+  bottom: 72px;
   z-index: 200;
-  max-width: min(440px, calc(100vw - 32px));
+  max-width: min(440px, calc(100vw - 88px));
   pointer-events: none;
+}
+
+.showcase-card-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--bg-stage);
+  border: 1px solid var(--border-seam);
+  margin-bottom: 8px;
 }
 
 .toast {
@@ -1650,7 +1658,7 @@ a:focus-visible {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1180px) {
+@media (max-width: 1380px) {
   .metrics-pill .metric-hide-md {
     display: none;
   }

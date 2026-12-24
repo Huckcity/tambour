@@ -240,6 +240,9 @@ pub fn thread_to_janome_jef_id(thread: &ThreadColor) -> u32 {
 /// Parse `#RRGGBB` or `#RGB` hex color into `(r, g, b)`.
 pub fn parse_hex_rgb(hex: &str) -> Option<(u8, u8, u8)> {
     let s = hex.trim().trim_start_matches('#');
+    if !s.is_ascii() {
+        return None;
+    }
     match s.len() {
         3 => {
             let r = u8::from_str_radix(&s[0..1], 16).ok()?;

@@ -405,7 +405,7 @@ fn parse_transform(input: &str) -> Affine2D {
         while i < bytes.len() && bytes[i].is_ascii_alphabetic() {
             i += 1;
         }
-        let name = input[name_start..i].to_ascii_lowercase();
+        let name = input.get(name_start..i).unwrap_or("").to_ascii_lowercase();
         while i < bytes.len() && bytes[i].is_ascii_whitespace() {
             i += 1;
         }
@@ -418,7 +418,7 @@ fn parse_transform(input: &str) -> Affine2D {
         while i < bytes.len() && bytes[i] != b')' {
             i += 1;
         }
-        let args_str = &input[args_start..i];
+        let args_str = std::str::from_utf8(&bytes[args_start..i]).unwrap_or("");
         if i < bytes.len() {
             i += 1; // skip ')'
         }
@@ -1197,7 +1197,10 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
     let mut i = 0;
 
     while i < len && tokens.len() < 100_000 {
-        let Some(rel_lt) = svg[i..].find('<') else {
+        while i < len && !svg.is_char_boundary(i) {
+            i += 1;
+        }
+        let Some(rel_lt) = svg.get(i..).and_then(|s| s.find('<')) else {
             break;
         };
         i += rel_lt + 1;
@@ -1206,8 +1209,8 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
         }
 
         // Skip XML comments `<!-- ... -->`
-        if svg[i..].starts_with("!--") {
-            if let Some(end) = svg[i + 3..].find("-->") {
+        if svg.get(i..).is_some_and(|s| s.starts_with("!--")) {
+            if let Some(end) = svg.get(i + 3..).and_then(|s| s.find("-->")) {
                 i = i + 3 + end + 3;
             } else {
                 break;
@@ -1215,8 +1218,8 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
             continue;
         }
         // Skip CDATA `<![CDATA[ ... ]]>`
-        if svg[i..].starts_with("![CDATA[") {
-            if let Some(end) = svg[i + 8..].find("]]>") {
+        if svg.get(i..).is_some_and(|s| s.starts_with("![CDATA[")) {
+            if let Some(end) = svg.get(i + 8..).and_then(|s| s.find("]]>")) {
                 i = i + 8 + end + 3;
             } else {
                 break;
@@ -1225,7 +1228,7 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
         }
         // Skip processing instructions `<? ... ?>` or declarations `<! ... >`
         if matches!(bytes[i], b'?' | b'!') {
-            if let Some(end) = svg[i..].find('>') {
+            if let Some(end) = svg.get(i..).and_then(|s| s.find('>')) {
                 i += end + 1;
             } else {
                 break;
@@ -1240,13 +1243,13 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
             while i < len && !bytes[i].is_ascii_whitespace() && bytes[i] != b'>' {
                 i += 1;
             }
-            let raw_name = &svg[start..i];
+            let raw_name = std::str::from_utf8(&bytes[start..i]).unwrap_or("");
             let name = raw_name
                 .rsplit(':')
                 .next()
                 .unwrap_or(raw_name)
                 .to_ascii_lowercase();
-            if let Some(gt) = svg[i..].find('>') {
+            if let Some(gt) = bytes[i..].iter().position(|&b| b == b'>') {
                 i += gt + 1;
             } else {
                 break;
@@ -1260,7 +1263,7 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
         while i < len && !bytes[i].is_ascii_whitespace() && bytes[i] != b'>' && bytes[i] != b'/' {
             i += 1;
         }
-        let raw_name = &svg[name_start..i];
+        let raw_name = std::str::from_utf8(&bytes[name_start..i]).unwrap_or("");
         let name = raw_name
             .rsplit(':')
             .next()
@@ -1299,7 +1302,9 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
             {
                 i += 1;
             }
-            let attr_name = svg[an_start..i].to_ascii_lowercase();
+            let attr_name = std::str::from_utf8(&bytes[an_start..i])
+                .unwrap_or("")
+                .to_ascii_lowercase();
             while i < len && bytes[i].is_ascii_whitespace() {
                 i += 1;
             }
@@ -1315,7 +1320,7 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
                     while i < len && bytes[i] != quote {
                         i += 1;
                     }
-                    let val = svg[val_start..i].to_string();
+                    let val = String::from_utf8_lossy(&bytes[val_start..i]).into_owned();
                     if i < len {
                         i += 1;
                     }
@@ -1325,7 +1330,10 @@ fn tokenize_svg(svg: &str) -> Vec<XmlToken> {
                     while i < len && !bytes[i].is_ascii_whitespace() && bytes[i] != b'>' {
                         i += 1;
                     }
-                    attrs.push((attr_name, svg[val_start..i].to_string()));
+                    attrs.push((
+                        attr_name,
+                        String::from_utf8_lossy(&bytes[val_start..i]).into_owned(),
+                    ));
                 }
             }
         }

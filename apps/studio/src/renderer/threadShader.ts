@@ -1008,13 +1008,10 @@ function drawDensityHeatmapOverlay(
     ctx.fillText(label, px + 5, py + pillH * 0.5 + 0.5);
   }
 
-  // Compact Atelier Density Legend pill in bottom-right corner
-  drawDensityLegend(ctx, cssW, cssH, plan.metrics.max_density_per_mm2);
-
   ctx.restore();
 }
 
-function drawDensityLegend(
+export function drawDensityLegend(
   ctx: CanvasRenderingContext2D,
   cssW: number,
   cssH: number,

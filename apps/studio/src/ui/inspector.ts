@@ -402,6 +402,17 @@ export function mountInspector(
             </div>
             <input id="insp-text-rot" class="range-input" type="range" min="-180" max="180" step="1" value="${g.rotation_deg}" />
           </div>
+          <div class="form-row">
+            <div class="form-label-row">
+              <label class="form-label" for="insp-density">Stitch Density</label>
+              <span class="form-value" data-readout="density">${sel.params.density_mm.toFixed(2)} mm</span>
+            </div>
+            <input id="insp-density" class="range-input" type="range" min="0.28" max="0.90" step="0.02" value="${sel.params.density_mm}" />
+          </div>
+          <label class="check-item" style="align-self:end;">
+            <input type="checkbox" id="insp-short-corners" ${sel.params.short_stitch_corners ? 'checked' : ''} />
+            <span>Short-stitch corners</span>
+          </label>
         `;
       } else if (g.kind === 'motif') {
         geomHtml = `

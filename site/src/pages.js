@@ -26,6 +26,12 @@ export const esc = (s) =>
 
 const fmtNum = (n) => Number(n || 0).toLocaleString('en-GB');
 const fmtMm = (w, h) => `${Number(w || 0).toFixed(0)} × ${Number(h || 0).toFixed(0)} mm`;
+const fmtHoopBadge = (id) => {
+  const s = String(id || '');
+  if (s === '150_round') return '150 mm Round';
+  if (/^\d+x\d+$/.test(s)) return `${s.replace('x', '×')} mm`;
+  return s.replace(/_/g, ' ');
+};
 
 function pageHeaders({ noindex = false, cacheSeconds = 300 } = {}) {
   const csp = [
@@ -302,7 +308,7 @@ export function landingPage(items, env = {}) {
           (item) => `<article class="gallery-card">
         <a class="gallery-thumb" href="/gallery/${esc(item.slug)}">
           ${renderArtworkPreview(item, 'card')}
-          <span class="hoop-badge">${esc(item.hoop_id)}</span>
+          <span class="hoop-badge">${esc(fmtHoopBadge(item.hoop_id))}</span>
           <span class="tier-badge">${item.free_tier ? 'Free 4×4' : 'Studio'}</span>
         </a>
         <div class="gallery-body">
@@ -585,7 +591,7 @@ export function galleryPage(items, env = {}) {
           (item) => `<article class="gallery-card" data-gallery-card data-category="${esc(item.category)}" data-free="${item.free_tier ? 'true' : 'false'}">
         <a class="gallery-thumb" href="/gallery/${esc(item.slug)}">
           ${renderArtworkPreview(item, 'card')}
-          <span class="hoop-badge">${esc(item.hoop_id)}</span>
+          <span class="hoop-badge">${esc(fmtHoopBadge(item.hoop_id))}</span>
           <span class="tier-badge">${item.free_tier ? 'Free 4×4' : 'Studio'}</span>
         </a>
         <div class="gallery-body">

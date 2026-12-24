@@ -43,6 +43,9 @@ export function mountTopBar(
       </div>
     </div>
     <div class="header-right">
+      <button type="button" class="btn btn-sm" id="btn-new-blank" title="Start a blank 100×100 mm hoop">
+        <span>New</span>
+      </button>
       <button type="button" class="btn btn-sm" id="btn-showcase" title="Browse all 18 showcase designs and starter templates">
         ${ICONS.showcase}
         <span>Showcase (${store.showcaseList.length || 18})</span>
@@ -102,6 +105,7 @@ export function mountTopBar(
     }
   });
 
+  headerEl.querySelector('#btn-new-blank')!.addEventListener('click', () => store.newBlankDocument());
   headerEl.querySelector('#btn-showcase')!.addEventListener('click', () => store.openModal('showcase'));
   headerEl.querySelector('#btn-import')!.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', () => {
