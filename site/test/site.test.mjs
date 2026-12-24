@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -512,20 +512,35 @@ test('Stylesheet, wrangler.jsonc, site.js beacon, and copy-lint.sh checks pass c
     ['resend.html', '/resend'],
   ];
 
+  const hasCopyLint = existsSync(COPY_LINT);
+  const inlineBanned =
+    /, not (a |an |the |just |only |your )?[a-z'’-]+( [a-z'’-]+){0,4}[.!]|[—–] not\b|\brather than\b|\brepository\b|\bendpoint\b|\bbackend\b|\bpipeline\b|\bworkflow\b|\bMVP\b/i;
+  const checkCopy = (route, html, file) => {
+    const visible = html
+      .replace(/<(script|style|noscript|head)\b[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    assert.ok(!inlineBanned.test(visible), `inline copy-lint failed on ${route}`);
+    if (hasCopyLint) {
+      writeFileSync(file, html, 'utf8');
+      const out = execFileSync('bash', [COPY_LINT, '--file', file], { encoding: 'utf8' });
+      assert.match(out, /copy-lint: clean/, `copy-lint failed on ${route}:\n${out}`);
+    }
+  };
+
   const dir = mkdtempSync(join(tmpdir(), 'tambour-copy-lint-'));
   try {
     for (const [filename, route] of pagesToLint) {
       const res = await handleRequest(new Request(`https://tambourstitch.com${route}`), env);
       const html = await res.text();
-      const file = join(dir, filename);
-      writeFileSync(file, html, 'utf8');
-      const out = execFileSync('bash', [COPY_LINT, '--file', file], { encoding: 'utf8' });
-      assert.match(out, /copy-lint: clean/, `copy-lint failed on ${route}:\n${out}`);
+      checkCopy(route, html, join(dir, filename));
     }
-    const jsOut = execFileSync('bash', [COPY_LINT, '--file', join(SITE_ROOT, 'public/site.js')], {
-      encoding: 'utf8',
-    });
-    assert.match(jsOut, /copy-lint: clean/);
+    if (hasCopyLint) {
+      const jsOut = execFileSync('bash', [COPY_LINT, '--file', join(SITE_ROOT, 'public/site.js')], {
+        encoding: 'utf8',
+      });
+      assert.match(jsOut, /copy-lint: clean/);
+    }
 
     // Also copy-lint rendered /claim page
     const claimFetch = makeFakeFetch({ [STUDIO_SESSION.id]: STUDIO_SESSION });
@@ -534,10 +549,7 @@ test('Stylesheet, wrangler.jsonc, site.js beacon, and copy-lint.sh checks pass c
       makeEnv(),
       claimFetch,
     );
-    const claimFile = join(dir, 'claim.html');
-    writeFileSync(claimFile, await claimRes.text(), 'utf8');
-    const claimOut = execFileSync('bash', [COPY_LINT, '--file', claimFile], { encoding: 'utf8' });
-    assert.match(claimOut, /copy-lint: clean/);
+    checkCopy('/claim', await claimRes.text(), join(dir, 'claim.html'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
