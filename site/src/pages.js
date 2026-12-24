@@ -171,8 +171,18 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
       ${navItem('/hatch-alternative', 'Compare', 'compare')}
       ${navItem('/docs', 'Docs', 'docs')}
       ${navItem('/#pricing', 'Pricing', 'pricing')}
-      <a class="btn btn-primary btn-small" href="/studio">Open Studio</a>
     </nav>
+    <a class="btn btn-primary btn-small" href="/studio">Open Studio</a>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu">
+        ${navItem('/gallery', 'Gallery', 'gallery')}
+        ${navItem('/png-to-pes', 'PNG to PES', 'png-to-pes')}
+        ${navItem('/hatch-alternative', 'Compare', 'compare')}
+        ${navItem('/docs', 'Docs', 'docs')}
+        ${navItem('/#pricing', 'Pricing', 'pricing')}
+      </nav>
+    </details>
   </div>
 </header>
 <main>

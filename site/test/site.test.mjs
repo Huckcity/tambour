@@ -609,3 +609,11 @@ test('www.tambourstitch.com redirects GET and HEAD to apex with 301, never redir
   const postRes = await handleRequest(new Request('https://www.tambourstitch.com/api/stripe', { method: 'POST', body: '{}' }), env);
   assert.notEqual(postRes.status, 301);
 });
+
+test('/pricing redirects to the landing page pricing section', async () => {
+  for (const path of ['/pricing', '/pricing/']) {
+    const res = await handleRequest(new Request(`https://tambourstitch.com${path}`), {});
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), '/#pricing');
+  }
+});
