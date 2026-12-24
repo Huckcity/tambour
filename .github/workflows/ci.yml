@@ -29,7 +29,7 @@ jobs:
       - name: Test
         run: cargo test --workspace
 
-  wasm-and-studio:
+  wasm-studio-and-site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,8 +37,12 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
-      - name: Check WASM target builds
-        run: cargo check -p tambour-wasm --target wasm32-unknown-unknown
+      - name: Install wasm-bindgen-cli matching crate version
+        run: |
+          VER=$(cargo metadata --format-version 1 --no-deps | python3 -c "import json,sys; d=json.load(sys.stdin); print([p['version'] for p in d['packages'] if p['name']=='wasm-bindgen'][0])" 2>/dev/null || echo "0.2.130")
+          cargo install --locked wasm-bindgen-cli --version "$VER" || cargo install wasm-bindgen-cli --version 0.2.130
+      - name: Build WASM bindings
+        run: bash apps/studio/scripts/build-wasm.sh
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -47,3 +51,6 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm run build
+      - name: Run Cloudflare Worker unit tests
+        working-directory: site
+        run: node --test test/*.test.mjs

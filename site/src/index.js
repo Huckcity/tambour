@@ -138,6 +138,11 @@ export async function handleRequest(request, env = {}, fetchFn = fetch) {
   if (path === '/studio' || path.startsWith('/studio/')) {
     return serveStudio(request, url, env);
   }
+  if (path.startsWith('/assets/') && env?.ASSETS && typeof env.ASSETS.fetch === 'function') {
+    const studioAssetUrl = new URL(`/studio${url.pathname}`, url);
+    const res = await env.ASSETS.fetch(new Request(studioAssetUrl, { method: request.method }));
+    if (res.status !== 404) return res;
+  }
 
   // Landing & Showcase Gallery
   if (path === '/') {

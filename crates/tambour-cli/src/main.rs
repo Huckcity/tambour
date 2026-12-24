@@ -1183,7 +1183,7 @@ fn cmd_showcase(
             "category": entry.category,
             "milestone": entry.milestone,
             "summary": entry.summary,
-            "free_tier": entry.free_tier,
+            "free_tier": !plan.metrics.exceeds_free_tier,
             "stitches": plan.metrics.total_stitches,
             "width_mm": round1(plan.metrics.width_mm),
             "height_mm": round1(plan.metrics.height_mm),

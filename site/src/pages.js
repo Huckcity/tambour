@@ -31,7 +31,7 @@ function pageHeaders({ noindex = false, cacheSeconds = 300 } = {}) {
   const csp = [
     "default-src 'self'",
     "img-src 'self' data:",
-    "style-src 'self' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "script-src 'self' https://static.cloudflareinsights.com",
     "connect-src 'self' https://lookout.adam-p-gibbons.workers.dev https://cloudflareinsights.com",

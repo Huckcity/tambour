@@ -1030,7 +1030,7 @@ function drawDensityLegend(
   const w = 312;
   const h = 44;
   const x = Math.max(32, cssW - w - 14);
-  const y = Math.max(30, cssH - h - 14);
+  const y = Math.max(58, cssH - h - 72);
 
   ctx.fillStyle = 'rgba(27, 30, 35, 0.92)';
   ctx.beginPath();
@@ -1368,36 +1368,7 @@ export function drawNeedleSimulator(
   ctx.lineWidth = 1.1;
   ctx.stroke();
 
-  // 5. Compact simulator HUD pill at bottom-left (above rulers)
-  const hudText = `STITCH ${normalCount.toLocaleString()} / ${plan.metrics.total_stitches.toLocaleString()}  ·  ${thread.code} ${thread.name}`;
-  ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace';
-  const tw = ctx.measureText(hudText).width;
-  const hx = 34;
-  const hy = cssH - 36;
-  const hw = tw + 30;
-  const hh = 24;
-
-  ctx.fillStyle = 'rgba(27, 30, 35, 0.92)';
-  ctx.beginPath();
-  ctx.roundRect(hx, hy, hw, hh, 5);
-  ctx.fill();
-  ctx.strokeStyle = '#D49B42';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(hx + 12, hy + hh * 0.5, 4.5, 0, Math.PI * 2);
-  ctx.fillStyle = `rgb(${thread.r}, ${thread.g}, ${thread.b})`;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(245, 240, 230, 0.6)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  ctx.fillStyle = '#F5F0E6';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(hudText, hx + 22, hy + hh * 0.5 + 0.5);
-
+  void normalCount;
   ctx.restore();
 }
 

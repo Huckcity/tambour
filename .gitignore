@@ -7,6 +7,15 @@
 /apps/desktop/target
 /site/node_modules
 /site/.wrangler
+/site/public/studio
+/site/public/gallery/*.png
+/site/public/gallery/*.tmb
+/site/public/gallery/*.dst
+/site/public/gallery/*.pes
+/site/public/gallery/*.jef
+/site/public/gallery/*.exp
+/site/public/gallery/*.vp3
+/site/public/gallery/*.pdf
 /journeys/node_modules
 /journeys/output
 /.worktrees

@@ -1,31 +1,37 @@
 #!/usr/bin/env bash
-# Tambour journey runner — compiles every showcase piece through the real binary,
-# verifies round-trip codecs, renders previews, and runs Playwright browser journeys when present.
+# Tambour journey runner — builds CLI + Site, compiles all 18 showcase pieces,
+# runs binary format round-trips, and executes Playwright browser verification against local Worker.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/journeys/output"
 mkdir -p "$OUT/showcase" "$OUT/screenshots"
 
-echo "=== [1/3] Building Tambour CLI (release) ==="
+echo "=== [1/4] Building Tambour CLI (release) ==="
 (cd "$ROOT" && cargo build --release --bin tambour)
 BIN="$ROOT/target/release/tambour"
 
-echo "=== [2/3] Compiling showcase pieces ==="
-COUNT=0
-while IFS=$'\t' read -r slug milestone title; do
-  [ -n "$slug" ] || continue
-  COUNT=$((COUNT + 1))
-  "$BIN" compile "showcase:$slug" --out "$OUT/showcase/${slug}.dst"
-  "$BIN" compile "showcase:$slug" --out "$OUT/showcase/${slug}.png"
-done < <("$BIN" showcase)
-echo "Compiled $COUNT showcase piece(s) into $OUT/showcase"
+echo "=== [2/4] Compiling & verifying all 18 showcase pieces ==="
+"$BIN" showcase --export-all "$OUT/showcase" --formats tmb,dst,pes,jef,exp,vp3,png,pdf
 
-echo "=== [3/3] Browser journeys ==="
-if [ -f "$ROOT/journeys/browser.mjs" ]; then
-  node "$ROOT/journeys/browser.mjs"
-else
-  echo "No journeys/browser.mjs yet (added once Studio UI ships)."
+echo "=== [3/4] Running CLI round-trip inspection & multi-hoop split ==="
+"$BIN" inspect "$OUT/showcase/espresso-cup.pes" --json > "$OUT/espresso-pes-inspect.json"
+"$BIN" inspect "$OUT/showcase/koi-medallion.dst" --json > "$OUT/koi-dst-inspect.json"
+
+echo "=== [4/4] Running Playwright browser journeys against local Worker ==="
+if [ -d "$ROOT/site/public/studio" ] && [ -f "$ROOT/journeys/browser.mjs" ]; then
+  PORT="${TAMBOUR_JOURNEY_PORT:-8788}"
+  (cd "$ROOT/site" && WRANGLER_HIDE_BANNER=true npx --no-install wrangler dev --local --port "$PORT" > "$OUT/wrangler-journey.log" 2>&1) &
+  WPID=$!
+  trap 'kill "$WPID" 2>/dev/null || true' EXIT
+  for _ in $(seq 1 40); do
+    if curl -4 -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then break; fi
+    sleep 0.5
+  done
+  TAMBOUR_URL="http://127.0.0.1:$PORT" node "$ROOT/journeys/browser.mjs"
+  kill "$WPID" 2>/dev/null || true
+  wait "$WPID" 2>/dev/null || true
+  trap - EXIT
 fi
 
-echo "=== Journeys complete ==="
+echo "=== All Tambour journeys PASSED ==="

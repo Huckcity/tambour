@@ -2,487 +2,1700 @@
   "count": 18,
   "items": [
     {
-      "slug": "espresso-cup",
-      "title": "Espresso Cup Patch",
       "category": "Starter Patch",
-      "milestone": "M1",
-      "summary": "A warm cafe espresso cup patch with steam curls for a denim apron pocket.",
-      "free_tier": true,
-      "placeholder": true,
-      "stitches": 3420,
-      "width_mm": 64.0,
-      "height_mm": 58.0,
-      "hoop_id": "100x100",
-      "hoop_name": "100 × 100 mm (4×4\")",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 911,
+          "thread_m": 3.32
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 723,
+          "thread_m": 2.22
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 170,
+          "thread_m": 0.52
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 21,
+          "thread_m": 0.05
+        }
+      ],
+      "estimated_minutes": 4.16,
+      "estimated_time": "4m 10s",
       "fabric": "indigo_denim",
       "fabric_name": "Indigo Denim",
-      "trim_count": 4,
-      "jump_count": 6,
-      "thread_m": 18.4,
-      "estimated_minutes": 4.9,
-      "estimated_time": "4m 54s",
-      "color_stops": [
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 1840, "thread_m": 9.8 },
-        { "code": "1129", "brand": "Madeira Rayon 40", "name": "Dark Espresso", "hex": "#3A271F", "stitches": 620, "thread_m": 3.1 },
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 960, "thread_m": 5.5 }
-      ],
-      "files": { "tmb": "espresso-cup.tmb", "png": "espresso-cup.png" }
+      "files": {
+        "dst": "espresso-cup.dst",
+        "exp": "espresso-cup.exp",
+        "jef": "espresso-cup.jef",
+        "pdf": "espresso-cup.pdf",
+        "pes": "espresso-cup.pes",
+        "png": "espresso-cup.png",
+        "tmb": "espresso-cup.tmb",
+        "vp3": "espresso-cup.vp3"
+      },
+      "free_tier": true,
+      "height_mm": 74.3,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 17,
+      "milestone": "M1",
+      "slug": "espresso-cup",
+      "stitches": 1825,
+      "summary": "A warm café espresso cup patch with brass saucer, crema highlight, and steam curls on indigo denim.",
+      "thread_m": 6.12,
+      "title": "Espresso Cup Patch",
+      "trim_count": 17,
+      "width_mm": 74.4
     },
     {
+      "category": "Monogram",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1043",
+          "hex": "#1B2A4A",
+          "name": "Midnight Navy",
+          "stitches": 3843,
+          "thread_m": 14.87
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 1108,
+          "thread_m": 2.94
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 973,
+          "thread_m": 3.97
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 232,
+          "thread_m": 0.58
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 782,
+          "thread_m": 2.62
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 169,
+          "thread_m": 0.23
+        }
+      ],
+      "estimated_minutes": 12.47,
+      "estimated_time": "12m 28s",
+      "fabric": "indigo_denim",
+      "fabric_name": "Indigo Denim",
+      "files": {
+        "dst": "varsity-monogram.dst",
+        "exp": "varsity-monogram.exp",
+        "jef": "varsity-monogram.jef",
+        "pdf": "varsity-monogram.pdf",
+        "pes": "varsity-monogram.pes",
+        "png": "varsity-monogram.png",
+        "tmb": "varsity-monogram.tmb",
+        "vp3": "varsity-monogram.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 79.3,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 35,
+      "milestone": "M1",
       "slug": "varsity-monogram",
+      "stitches": 7107,
+      "summary": "A bold 3-letter collegiate varsity monogram (A·G·B) in brass gold satin framed by a crimson-trimmed shield.",
+      "thread_m": 25.2,
       "title": "Varsity Monogram",
-      "category": "Typography",
-      "milestone": "M1",
-      "summary": "A bold three-letter collegiate varsity monogram in brass satin and navy outline on denim.",
-      "free_tier": true,
-      "placeholder": true,
-      "stitches": 4680,
-      "width_mm": 88.0,
-      "height_mm": 62.0,
-      "hoop_id": "100x100",
-      "hoop_name": "100 × 100 mm (4×4\")",
-      "fabric": "indigo_denim",
-      "fabric_name": "Indigo Denim",
-      "trim_count": 6,
-      "jump_count": 8,
-      "thread_m": 24.6,
-      "estimated_minutes": 6.4,
-      "estimated_time": "6m 24s",
-      "color_stops": [
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 3120, "thread_m": 16.8 },
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 1560, "thread_m": 7.8 }
-      ],
-      "files": { "tmb": "varsity-monogram.tmb", "png": "varsity-monogram.png" }
+      "trim_count": 35,
+      "width_mm": 77.9
     },
     {
-      "slug": "lavender-sprig",
-      "title": "Provencal Lavender Sprig",
       "category": "Botanical",
-      "milestone": "M1",
-      "summary": "A botanical lavender sprig combining angled satin florets and stem-stitch stalks on raw linen.",
-      "free_tier": true,
-      "placeholder": true,
-      "stitches": 3910,
-      "width_mm": 48.0,
-      "height_mm": 86.0,
-      "hoop_id": "100x100",
-      "hoop_name": "100 × 100 mm (4×4\")",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 623,
+          "thread_m": 1.48
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 265,
+          "thread_m": 0.61
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1033",
+          "hex": "#5B3E82",
+          "name": "Deep Provençal Violet",
+          "stitches": 428,
+          "thread_m": 0.81
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1112",
+          "hex": "#8466A8",
+          "name": "Provençal Lavender",
+          "stitches": 524,
+          "thread_m": 1.0
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 432,
+          "thread_m": 1.26
+        }
+      ],
+      "estimated_minutes": 6.71,
+      "estimated_time": "6m 42s",
       "fabric": "raw_linen",
       "fabric_name": "Raw Linen",
-      "trim_count": 5,
-      "jump_count": 9,
-      "thread_m": 19.2,
-      "estimated_minutes": 5.6,
-      "estimated_time": "5m 36s",
-      "color_stops": [
-        { "code": "1250", "brand": "Madeira Rayon 40", "name": "Botanical Sage", "hex": "#769470", "stitches": 1410, "thread_m": 6.9 },
-        { "code": "1112", "brand": "Madeira Rayon 40", "name": "Provencal Lavender", "hex": "#8466A8", "stitches": 1850, "thread_m": 9.1 },
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 650, "thread_m": 3.2 }
-      ],
-      "files": { "tmb": "lavender-sprig.tmb", "png": "lavender-sprig.png" }
+      "files": {
+        "dst": "lavender-sprig.dst",
+        "exp": "lavender-sprig.exp",
+        "jef": "lavender-sprig.jef",
+        "pdf": "lavender-sprig.pdf",
+        "pes": "lavender-sprig.pes",
+        "png": "lavender-sprig.png",
+        "tmb": "lavender-sprig.tmb",
+        "vp3": "lavender-sprig.vp3"
+      },
+      "free_tier": true,
+      "height_mm": 81.9,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 43,
+      "milestone": "M1",
+      "slug": "lavender-sprig",
+      "stitches": 2272,
+      "summary": "Three arched stem-stitch stalks crowned with 26 angled satin lavender florets tied in a crimson bow.",
+      "thread_m": 5.16,
+      "title": "Provençal Lavender Sprig",
+      "trim_count": 43,
+      "width_mm": 41.3
     },
     {
-      "slug": "atelier-crest",
-      "title": "Atelier Belfast Crest",
-      "category": "Badge & Patch",
-      "milestone": "M1",
-      "summary": "A circular studio crest with arched satin lettering, laurel sprays, and a merrowed ring.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 9420,
-      "width_mm": 112.0,
-      "height_mm": 112.0,
-      "hoop_id": "130x180",
-      "hoop_name": "130 × 180 mm (5×7\")",
-      "fabric": "cotton_twill",
-      "fabric_name": "Patch Twill",
-      "trim_count": 10,
-      "jump_count": 14,
-      "thread_m": 51.3,
-      "estimated_minutes": 12.8,
-      "estimated_time": "12m 48s",
+      "category": "Badge & Crest",
       "color_stops": [
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 4820, "thread_m": 26.2 },
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 3200, "thread_m": 17.5 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 1400, "thread_m": 7.6 }
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1043",
+          "hex": "#1B2A4A",
+          "name": "Midnight Navy",
+          "stitches": 4383,
+          "thread_m": 10.27
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 1451,
+          "thread_m": 3.15
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 986,
+          "thread_m": 1.8
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 36,
+          "thread_m": 0.08
+        }
       ],
-      "files": { "tmb": "atelier-crest.tmb", "png": "atelier-crest.png" }
-    },
-    {
-      "slug": "mountain-badge",
-      "title": "Alpine Trail Patch",
-      "category": "Badge & Patch",
-      "milestone": "M1",
-      "summary": "A layered mountain patch with tatami sky, wave snow peaks, satin pines, and a heavy satin border.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 11850,
-      "width_mm": 104.0,
-      "height_mm": 92.0,
-      "hoop_id": "130x180",
-      "hoop_name": "130 × 180 mm (5×7\")",
+      "estimated_minutes": 20.19,
+      "estimated_time": "20m 11s",
       "fabric": "duck_canvas",
       "fabric_name": "Duck Canvas",
-      "trim_count": 9,
-      "jump_count": 12,
-      "thread_m": 64.0,
-      "estimated_minutes": 16.1,
-      "estimated_time": "16m 06s",
-      "color_stops": [
-        { "code": "1011", "brand": "Madeira Rayon 40", "name": "Storm Slate", "hex": "#5E7286", "stitches": 4100, "thread_m": 22.1 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 2650, "thread_m": 14.2 },
-        { "code": "1370", "brand": "Madeira Rayon 40", "name": "Pine Forest", "hex": "#2E6F4E", "stitches": 2900, "thread_m": 15.8 },
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 2200, "thread_m": 11.9 }
-      ],
-      "files": { "tmb": "mountain-badge.tmb", "png": "mountain-badge.png" }
-    },
-    {
-      "slug": "honeybee-patch",
-      "title": "Honeybee Medallion",
-      "category": "Nature",
-      "milestone": "M1",
-      "summary": "A detailed honeybee resting over a geometric honeycomb lattice in ochre, espresso, and warm ivory.",
+      "files": {
+        "dst": "atelier-crest.dst",
+        "exp": "atelier-crest.exp",
+        "jef": "atelier-crest.jef",
+        "pdf": "atelier-crest.pdf",
+        "pes": "atelier-crest.pes",
+        "png": "atelier-crest.png",
+        "tmb": "atelier-crest.tmb",
+        "vp3": "atelier-crest.vp3"
+      },
       "free_tier": false,
-      "placeholder": true,
-      "stitches": 7640,
-      "width_mm": 86.0,
-      "height_mm": 86.0,
-      "hoop_id": "100x100",
-      "hoop_name": "100 × 100 mm (4×4\")",
-      "fabric": "raw_linen",
-      "fabric_name": "Raw Linen",
-      "trim_count": 8,
-      "jump_count": 11,
-      "thread_m": 39.4,
-      "estimated_minutes": 10.6,
-      "estimated_time": "10m 36s",
-      "color_stops": [
-        { "code": "1137", "brand": "Madeira Rayon 40", "name": "Honey Ochre", "hex": "#DB952B", "stitches": 3320, "thread_m": 17.1 },
-        { "code": "1129", "brand": "Madeira Rayon 40", "name": "Dark Espresso", "hex": "#3A271F", "stitches": 2480, "thread_m": 12.9 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 1840, "thread_m": 9.4 }
-      ],
-      "files": { "tmb": "honeybee-patch.tmb", "png": "honeybee-patch.png" }
-    },
-    {
-      "slug": "koi-medallion",
-      "title": "Koi Ripple Medallion",
-      "category": "Heirloom",
-      "milestone": "M1",
-      "summary": "A Japanese koi swimming through indigo ripple-stitched water currents framed inside a 150 mm hoop.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 13240,
-      "width_mm": 136.0,
-      "height_mm": 136.0,
-      "hoop_id": "150_round",
-      "hoop_name": "150 mm Round Tambour",
-      "fabric": "raw_linen",
-      "fabric_name": "Raw Linen",
-      "trim_count": 11,
-      "jump_count": 15,
-      "thread_m": 72.5,
-      "estimated_minutes": 17.8,
-      "estimated_time": "17m 48s",
-      "color_stops": [
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 5400, "thread_m": 29.8 },
-        { "code": "1039", "brand": "Madeira Rayon 40", "name": "Koi Vermilion", "hex": "#D64D32", "stitches": 4320, "thread_m": 23.6 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 2340, "thread_m": 12.8 },
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 1180, "thread_m": 6.3 }
-      ],
-      "files": { "tmb": "koi-medallion.tmb", "png": "koi-medallion.png" }
-    },
-    {
-      "slug": "art-deco-monogram",
-      "title": "Art Deco Diamond Monogram",
-      "category": "Typography",
-      "milestone": "M1",
-      "summary": "An interlocking diamond heirloom monogram pairing serif columns with brass satin filigree.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 6890,
-      "width_mm": 96.0,
-      "height_mm": 118.0,
+      "height_mm": 103.5,
       "hoop_id": "130x180",
       "hoop_name": "130 × 180 mm (5×7\")",
+      "jump_count": 163,
+      "milestone": "M1",
+      "slug": "atelier-crest",
+      "stitches": 6856,
+      "summary": "Circular heritage badge with arched Belfast Serif typography, paired laurel branches, and compass emblem.",
+      "thread_m": 15.3,
+      "title": "Atelier Belfast Crest",
+      "trim_count": 163,
+      "width_mm": 103.6
+    },
+    {
+      "category": "Landscape Patch",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1095",
+          "hex": "#6CA6CD",
+          "name": "Alpine Sky Blue",
+          "stitches": 2953,
+          "thread_m": 11.16
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1025",
+          "hex": "#F0B22A",
+          "name": "Marigold Gold",
+          "stitches": 228,
+          "thread_m": 0.64
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 1674,
+          "thread_m": 5.68
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1043",
+          "hex": "#1B2A4A",
+          "name": "Midnight Navy",
+          "stitches": 349,
+          "thread_m": 1.17
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 415,
+          "thread_m": 0.9
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 2828,
+          "thread_m": 7.88
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 280,
+          "thread_m": 0.8
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 991,
+          "thread_m": 4.51
+        }
+      ],
+      "estimated_minutes": 18.43,
+      "estimated_time": "18m 26s",
+      "fabric": "cotton_twill",
+      "fabric_name": "Patch Twill",
+      "files": {
+        "dst": "mountain-badge.dst",
+        "exp": "mountain-badge.exp",
+        "jef": "mountain-badge.jef",
+        "pdf": "mountain-badge.pdf",
+        "pes": "mountain-badge.pes",
+        "png": "mountain-badge.png",
+        "tmb": "mountain-badge.tmb",
+        "vp3": "mountain-badge.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 83.8,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 68,
+      "milestone": "M1",
+      "slug": "mountain-badge",
+      "stitches": 9718,
+      "summary": "Layered Alpine trail patch with hole-cut sky fill, golden sun, wave-stitched snow peaks, and satin pines.",
+      "thread_m": 32.75,
+      "title": "Alpine Mountain Badge",
+      "trim_count": 68,
+      "width_mm": 83.8
+    },
+    {
+      "category": "Nature Patch",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1025",
+          "hex": "#F0B22A",
+          "name": "Marigold Gold",
+          "stitches": 915,
+          "thread_m": 2.8
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 2240,
+          "thread_m": 5.56
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 288,
+          "thread_m": 0.65
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 37,
+          "thread_m": 0.06
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 288,
+          "thread_m": 0.65
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 37,
+          "thread_m": 0.06
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 194,
+          "thread_m": 0.62
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 408,
+          "thread_m": 1.19
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1000",
+          "hex": "#181A1F",
+          "name": "Obsidian Black",
+          "stitches": 157,
+          "thread_m": 0.37
+        }
+      ],
+      "estimated_minutes": 10.11,
+      "estimated_time": "10m 06s",
+      "fabric": "cream_felt",
+      "fabric_name": "Wool Felt",
+      "files": {
+        "dst": "honeybee-patch.dst",
+        "exp": "honeybee-patch.exp",
+        "jef": "honeybee-patch.jef",
+        "pdf": "honeybee-patch.pdf",
+        "pes": "honeybee-patch.pes",
+        "png": "honeybee-patch.png",
+        "tmb": "honeybee-patch.tmb",
+        "vp3": "honeybee-patch.vp3"
+      },
+      "free_tier": true,
+      "height_mm": 69.9,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 36,
+      "milestone": "M1",
+      "slug": "honeybee-patch",
+      "stitches": 4564,
+      "summary": "Seven interlocking golden honeycomb cells topped with a detailed satin honeybee and delicate veined wings.",
+      "thread_m": 11.97,
+      "title": "Honeybee & Honeycomb Patch",
+      "trim_count": 36,
+      "width_mm": 67.6
+    },
+    {
+      "category": "Fine Art",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1043",
+          "hex": "#1B2A4A",
+          "name": "Midnight Navy",
+          "stitches": 8176,
+          "thread_m": 22.71
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 1742,
+          "thread_m": 6.49
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 478,
+          "thread_m": 1.42
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 10,
+          "thread_m": 0.01
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 486,
+          "thread_m": 1.42
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 10,
+          "thread_m": 0.01
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 1174,
+          "thread_m": 5.79
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 383,
+          "thread_m": 2.24
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 128,
+          "thread_m": 0.35
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 39,
+          "thread_m": 0.08
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1000",
+          "hex": "#181A1F",
+          "name": "Obsidian Black",
+          "stitches": 36,
+          "thread_m": 0.06
+        }
+      ],
+      "estimated_minutes": 20.19,
+      "estimated_time": "20m 12s",
+      "fabric": "raw_linen",
+      "fabric_name": "Raw Linen",
+      "files": {
+        "dst": "koi-medallion.dst",
+        "exp": "koi-medallion.exp",
+        "jef": "koi-medallion.jef",
+        "pdf": "koi-medallion.pdf",
+        "pes": "koi-medallion.pes",
+        "png": "koi-medallion.png",
+        "tmb": "koi-medallion.tmb",
+        "vp3": "koi-medallion.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 122.5,
+      "hoop_id": "150_round",
+      "hoop_name": "150 mm Round Tambour",
+      "jump_count": 28,
+      "milestone": "M1",
+      "slug": "koi-medallion",
+      "stitches": 12662,
+      "summary": "An S-curved calico koi swimming through ripple-stitched indigo pond water inside a 150 mm round hoop.",
+      "thread_m": 40.6,
+      "title": "Koi Pond Medallion",
+      "trim_count": 28,
+      "width_mm": 122.6
+    },
+    {
+      "category": "Monogram",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 349,
+          "thread_m": 1.28
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 293,
+          "thread_m": 0.73
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 349,
+          "thread_m": 1.28
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 293,
+          "thread_m": 0.73
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 349,
+          "thread_m": 1.28
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 293,
+          "thread_m": 0.73
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 349,
+          "thread_m": 1.28
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 507,
+          "thread_m": 1.26
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 2194,
+          "thread_m": 5.0
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 611,
+          "thread_m": 1.48
+        }
+      ],
+      "estimated_minutes": 13.57,
+      "estimated_time": "13m 34s",
       "fabric": "dark_velvet",
       "fabric_name": "Midnight Velvet",
-      "trim_count": 7,
-      "jump_count": 9,
-      "thread_m": 36.8,
-      "estimated_minutes": 9.4,
-      "estimated_time": "9m 24s",
-      "color_stops": [
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 4610, "thread_m": 24.7 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 2280, "thread_m": 12.1 }
-      ],
-      "files": { "tmb": "art-deco-monogram.tmb", "png": "art-deco-monogram.png" }
+      "files": {
+        "dst": "art-deco-monogram.dst",
+        "exp": "art-deco-monogram.exp",
+        "jef": "art-deco-monogram.jef",
+        "pdf": "art-deco-monogram.pdf",
+        "pes": "art-deco-monogram.pes",
+        "png": "art-deco-monogram.png",
+        "tmb": "art-deco-monogram.tmb",
+        "vp3": "art-deco-monogram.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 150.0,
+      "hoop_id": "130x180",
+      "hoop_name": "130 × 180 mm (5×7\")",
+      "jump_count": 65,
+      "milestone": "M1",
+      "slug": "art-deco-monogram",
+      "stitches": 5587,
+      "summary": "Luminous gold Crest Monogram (E·M·H) framed in stepped Art Deco satin diamonds and corner fan filigree.",
+      "thread_m": 15.06,
+      "title": "Art Deco Heirloom Monogram",
+      "trim_count": 65,
+      "width_mm": 116.5
     },
     {
-      "slug": "wildflower-wreath",
-      "title": "Meadow Wildflower Wreath",
       "category": "Botanical",
-      "milestone": "M1",
-      "summary": "A circular wreath of scarlet poppies, chamomile daisies, and script lettering centered on linen.",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 462,
+          "thread_m": 1.2
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 462,
+          "thread_m": 1.16
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 432,
+          "thread_m": 0.9
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 432,
+          "thread_m": 0.9
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 880,
+          "thread_m": 2.66
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 440,
+          "thread_m": 1.33
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1000",
+          "hex": "#181A1F",
+          "name": "Obsidian Black",
+          "stitches": 480,
+          "thread_m": 0.91
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 1632,
+          "thread_m": 2.71
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 444,
+          "thread_m": 0.86
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1112",
+          "hex": "#8466A8",
+          "name": "Provençal Lavender",
+          "stitches": 804,
+          "thread_m": 1.39
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 996,
+          "thread_m": 2.3
+        }
+      ],
+      "estimated_minutes": 21.36,
+      "estimated_time": "21m 22s",
+      "fabric": "raw_linen",
+      "fabric_name": "Raw Linen",
+      "files": {
+        "dst": "wildflower-wreath.dst",
+        "exp": "wildflower-wreath.exp",
+        "jef": "wildflower-wreath.jef",
+        "pdf": "wildflower-wreath.pdf",
+        "pes": "wildflower-wreath.pes",
+        "png": "wildflower-wreath.png",
+        "tmb": "wildflower-wreath.tmb",
+        "vp3": "wildflower-wreath.vp3"
+      },
       "free_tier": false,
-      "placeholder": true,
-      "stitches": 10940,
-      "width_mm": 126.0,
-      "height_mm": 126.0,
+      "height_mm": 112.3,
       "hoop_id": "150_round",
       "hoop_name": "150 mm Round Tambour",
-      "fabric": "raw_linen",
-      "fabric_name": "Raw Linen",
-      "trim_count": 14,
-      "jump_count": 18,
-      "thread_m": 58.2,
-      "estimated_minutes": 15.1,
-      "estimated_time": "15m 06s",
-      "color_stops": [
-        { "code": "1370", "brand": "Madeira Rayon 40", "name": "Pine Forest", "hex": "#2E6F4E", "stitches": 3940, "thread_m": 21.0 },
-        { "code": "1147", "brand": "Madeira Rayon 40", "name": "Atelier Crimson", "hex": "#B03227", "stitches": 3180, "thread_m": 16.8 },
-        { "code": "1137", "brand": "Madeira Rayon 40", "name": "Honey Ochre", "hex": "#DB952B", "stitches": 2120, "thread_m": 11.3 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 1700, "thread_m": 9.1 }
-      ],
-      "files": { "tmb": "wildflower-wreath.tmb", "png": "wildflower-wreath.png" }
+      "jump_count": 143,
+      "milestone": "M1",
+      "slug": "wildflower-wreath",
+      "stitches": 7464,
+      "summary": "Circular sage vine wreath with crimson poppies, chamomile daisies, lavender sprigs, and Tambour Script center.",
+      "thread_m": 16.32,
+      "title": "Meadow Wildflower Wreath",
+      "trim_count": 143,
+      "width_mm": 112.3
     },
     {
-      "slug": "sashiko-asanoha",
-      "title": "Sashiko Asanoha Block",
-      "category": "Quilting & Sashiko",
-      "milestone": "M1",
-      "summary": "A traditional Japanese Asanoha hemp-leaf quilt block stitched in triple-bean Sashiko running stitch.",
-      "free_tier": true,
-      "placeholder": true,
-      "stitches": 4120,
-      "width_mm": 94.0,
-      "height_mm": 94.0,
-      "hoop_id": "100x100",
-      "hoop_name": "100 × 100 mm (4×4\")",
+      "category": "Sashiko & Quilt",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 4812,
+          "thread_m": 14.71
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 160,
+          "thread_m": 0.58
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 288,
+          "thread_m": 0.58
+        }
+      ],
+      "estimated_minutes": 20.08,
+      "estimated_time": "20m 05s",
       "fabric": "indigo_denim",
       "fabric_name": "Indigo Denim",
-      "trim_count": 2,
-      "jump_count": 3,
-      "thread_m": 23.4,
-      "estimated_minutes": 5.4,
-      "estimated_time": "5m 24s",
-      "color_stops": [
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 4120, "thread_m": 23.4 }
-      ],
-      "files": { "tmb": "sashiko-asanoha.tmb", "png": "sashiko-asanoha.png" }
-    },
-    {
-      "slug": "autumn-maple",
-      "title": "Autumn Maple Leaf",
-      "category": "Botanical",
-      "milestone": "M1",
-      "summary": "A crimson and amber maple leaf with directional tatami grain angles and espresso satin veining.",
+      "files": {
+        "dst": "sashiko-asanoha.dst",
+        "exp": "sashiko-asanoha.exp",
+        "jef": "sashiko-asanoha.jef",
+        "pdf": "sashiko-asanoha.pdf",
+        "pes": "sashiko-asanoha.pes",
+        "png": "sashiko-asanoha.png",
+        "tmb": "sashiko-asanoha.tmb",
+        "vp3": "sashiko-asanoha.vp3"
+      },
       "free_tier": false,
-      "placeholder": true,
-      "stitches": 8760,
-      "width_mm": 102.0,
-      "height_mm": 108.0,
+      "height_mm": 149.0,
       "hoop_id": "130x180",
       "hoop_name": "130 × 180 mm (5×7\")",
+      "jump_count": 195,
+      "milestone": "M1",
+      "slug": "sashiko-asanoha",
+      "stitches": 5260,
+      "summary": "Traditional Japanese Asanoha hemp-leaf lattice stitched purely in architectural warm-ivory triple-bean.",
+      "thread_m": 15.87,
+      "title": "Sashiko Asanoha Block",
+      "trim_count": 195,
+      "width_mm": 108.0
+    },
+    {
+      "category": "Botanical",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 699,
+          "thread_m": 1.98
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 1289,
+          "thread_m": 4.43
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 881,
+          "thread_m": 2.8
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 986,
+          "thread_m": 2.22
+        }
+      ],
+      "estimated_minutes": 7.3,
+      "estimated_time": "7m 18s",
+      "fabric": "raw_linen",
+      "fabric_name": "Raw Linen",
+      "files": {
+        "dst": "autumn-maple.dst",
+        "exp": "autumn-maple.exp",
+        "jef": "autumn-maple.jef",
+        "pdf": "autumn-maple.pdf",
+        "pes": "autumn-maple.pes",
+        "png": "autumn-maple.png",
+        "tmb": "autumn-maple.tmb",
+        "vp3": "autumn-maple.vp3"
+      },
+      "free_tier": true,
+      "height_mm": 78.9,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 26,
+      "milestone": "M1",
+      "slug": "autumn-maple",
+      "stitches": 3855,
+      "summary": "Five-lobed sculpted maple leaf with alternating tatami grain angles across crimson, vermilion, and ochre.",
+      "thread_m": 11.43,
+      "title": "Autumn Maple Leaf",
+      "trim_count": 26,
+      "width_mm": 72.9
+    },
+    {
+      "category": "Maritime",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 188,
+          "thread_m": 0.59
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 1026,
+          "thread_m": 3.87
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 238,
+          "thread_m": 0.82
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 75,
+          "thread_m": 0.19
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 76,
+          "thread_m": 0.14
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 284,
+          "thread_m": 0.41
+        }
+      ],
+      "estimated_minutes": 5.68,
+      "estimated_time": "5m 41s",
+      "fabric": "indigo_denim",
+      "fabric_name": "Indigo Denim",
+      "files": {
+        "dst": "nautical-anchor.dst",
+        "exp": "nautical-anchor.exp",
+        "jef": "nautical-anchor.jef",
+        "pdf": "nautical-anchor.pdf",
+        "pes": "nautical-anchor.pes",
+        "png": "nautical-anchor.png",
+        "tmb": "nautical-anchor.tmb",
+        "vp3": "nautical-anchor.vp3"
+      },
+      "free_tier": true,
+      "height_mm": 76.7,
+      "hoop_id": "100x100",
+      "hoop_name": "100 × 100 mm (4×4\")",
+      "jump_count": 31,
+      "milestone": "M1",
+      "slug": "nautical-anchor",
+      "stitches": 1887,
+      "summary": "Classic ivory maritime anchor wrapped in twisted gold-and-crimson rope satin with 5.5 mm Micro Run caption.",
+      "thread_m": 6.03,
+      "title": "North Sea Maritime Anchor",
+      "trim_count": 31,
+      "width_mm": 66.0
+    },
+    {
+      "category": "Trim & Border",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 2606,
+          "thread_m": 9.22
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 676,
+          "thread_m": 2.88
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 676,
+          "thread_m": 2.88
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 1616,
+          "thread_m": 7.07
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 940,
+          "thread_m": 4.19
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 940,
+          "thread_m": 4.19
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 252,
+          "thread_m": 0.5
+        }
+      ],
+      "estimated_minutes": 16.8,
+      "estimated_time": "16m 48s",
+      "fabric": "raw_linen",
+      "fabric_name": "Raw Linen",
+      "files": {
+        "dst": "celtic-knot-border.dst",
+        "exp": "celtic-knot-border.exp",
+        "jef": "celtic-knot-border.jef",
+        "pdf": "celtic-knot-border.pdf",
+        "pes": "celtic-knot-border.pes",
+        "png": "celtic-knot-border.png",
+        "tmb": "celtic-knot-border.tmb",
+        "vp3": "celtic-knot-border.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 211.4,
+      "hoop_id": "160x260",
+      "hoop_name": "160 × 260 mm (6×10\")",
+      "jump_count": 85,
+      "milestone": "M2",
+      "slug": "celtic-knot-border",
+      "stitches": 7706,
+      "summary": "Interwoven emerald and brass gold continuous 3-strand Celtic satin plait framed by running gold rails.",
+      "thread_m": 30.93,
+      "title": "Emerald Celtic Braid Border",
+      "trim_count": 85,
+      "width_mm": 71.4
+    },
+    {
+      "category": "Illustration",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 787,
+          "thread_m": 1.21
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 1158,
+          "thread_m": 1.56
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1181",
+          "hex": "#B24826",
+          "name": "Russet Fox",
+          "stitches": 2914,
+          "thread_m": 11.23
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 2398,
+          "thread_m": 8.71
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 533,
+          "thread_m": 1.71
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 1813,
+          "thread_m": 6.0
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 1050,
+          "thread_m": 2.99
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 88,
+          "thread_m": 0.22
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1000",
+          "hex": "#181A1F",
+          "name": "Obsidian Black",
+          "stitches": 128,
+          "thread_m": 0.3
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 94,
+          "thread_m": 0.27
+        }
+      ],
+      "estimated_minutes": 22.69,
+      "estimated_time": "22m 41s",
+      "fabric": "dark_velvet",
+      "fabric_name": "Midnight Velvet",
+      "files": {
+        "dst": "fox-woodcut.dst",
+        "exp": "fox-woodcut.exp",
+        "jef": "fox-woodcut.jef",
+        "pdf": "fox-woodcut.pdf",
+        "pes": "fox-woodcut.pes",
+        "png": "fox-woodcut.png",
+        "tmb": "fox-woodcut.tmb",
+        "vp3": "fox-woodcut.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 118.2,
+      "hoop_id": "130x180",
+      "hoop_name": "130 × 180 mm (5×7\")",
+      "jump_count": 101,
+      "milestone": "M2",
+      "slug": "fox-woodcut",
+      "stitches": 10963,
+      "summary": "Curled woodland red fox built from multi-directional fur tatami fills on dark velvet with night-sky stars.",
+      "thread_m": 34.2,
+      "title": "Woodland Red Fox",
+      "trim_count": 101,
+      "width_mm": 91.1
+    },
+    {
+      "category": "Fine Line Craft",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 410,
+          "thread_m": 0.81
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1000",
+          "hex": "#181A1F",
+          "name": "Obsidian Black",
+          "stitches": 1367,
+          "thread_m": 3.7
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 863,
+          "thread_m": 2.08
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 232,
+          "thread_m": 0.61
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 207,
+          "thread_m": 0.4
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 292,
+          "thread_m": 0.33
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1112",
+          "hex": "#8466A8",
+          "name": "Provençal Lavender",
+          "stitches": 261,
+          "thread_m": 0.26
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 271,
+          "thread_m": 0.28
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 132,
+          "thread_m": 0.37
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1129",
+          "hex": "#3A271F",
+          "name": "Dark Espresso",
+          "stitches": 1247,
+          "thread_m": 2.29
+        }
+      ],
+      "estimated_minutes": 15.32,
+      "estimated_time": "15m 19s",
       "fabric": "cream_felt",
       "fabric_name": "Wool Felt",
-      "trim_count": 6,
-      "jump_count": 9,
-      "thread_m": 46.9,
-      "estimated_minutes": 11.7,
-      "estimated_time": "11m 42s",
-      "color_stops": [
-        { "code": "1147", "brand": "Madeira Rayon 40", "name": "Atelier Crimson", "hex": "#B03227", "stitches": 4820, "thread_m": 25.8 },
-        { "code": "1137", "brand": "Madeira Rayon 40", "name": "Honey Ochre", "hex": "#DB952B", "stitches": 2640, "thread_m": 14.1 },
-        { "code": "1129", "brand": "Madeira Rayon 40", "name": "Dark Espresso", "hex": "#3A271F", "stitches": 1300, "thread_m": 7.0 }
-      ],
-      "files": { "tmb": "autumn-maple.tmb", "png": "autumn-maple.png" }
-    },
-    {
-      "slug": "nautical-anchor",
-      "title": "Maritime Rope Anchor",
-      "category": "Badge & Patch",
-      "milestone": "M1",
-      "summary": "A navy maritime anchor wrapped in twisted satin rope paired with crisp 5 mm micro-run lettering.",
+      "files": {
+        "dst": "vintage-bicycle.dst",
+        "exp": "vintage-bicycle.exp",
+        "jef": "vintage-bicycle.jef",
+        "pdf": "vintage-bicycle.pdf",
+        "pes": "vintage-bicycle.pes",
+        "png": "vintage-bicycle.png",
+        "tmb": "vintage-bicycle.tmb",
+        "vp3": "vintage-bicycle.vp3"
+      },
       "free_tier": false,
-      "placeholder": true,
-      "stitches": 7420,
-      "width_mm": 84.0,
-      "height_mm": 106.0,
+      "height_mm": 90.1,
       "hoop_id": "130x180",
       "hoop_name": "130 × 180 mm (5×7\")",
+      "jump_count": 97,
+      "milestone": "M2",
+      "slug": "vintage-bicycle",
+      "stitches": 5282,
+      "summary": "Fine-line French town bicycle with spoked wheels, slim brass satin frame, and flower-filled wicker basket.",
+      "thread_m": 11.14,
+      "title": "French Town Bicycle",
+      "trim_count": 97,
+      "width_mm": 104.6
+    },
+    {
+      "category": "Lace & Heirloom",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 1027,
+          "thread_m": 2.86
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1250",
+          "hex": "#769470",
+          "name": "Botanical Sage",
+          "stitches": 180,
+          "thread_m": 1.13
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1370",
+          "hex": "#2E6F4E",
+          "name": "Pine Forest",
+          "stitches": 1074,
+          "thread_m": 1.31
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 484,
+          "thread_m": 1.0
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 91,
+          "thread_m": 0.2
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 478,
+          "thread_m": 0.96
+        }
+      ],
+      "estimated_minutes": 10.15,
+      "estimated_time": "10m 09s",
+      "fabric": "raw_linen",
+      "fabric_name": "Raw Linen",
+      "files": {
+        "dst": "botanical-bookmark.dst",
+        "exp": "botanical-bookmark.exp",
+        "jef": "botanical-bookmark.jef",
+        "pdf": "botanical-bookmark.pdf",
+        "pes": "botanical-bookmark.pes",
+        "png": "botanical-bookmark.png",
+        "tmb": "botanical-bookmark.tmb",
+        "vp3": "botanical-bookmark.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 140.8,
+      "hoop_id": "130x180",
+      "hoop_name": "130 × 180 mm (5×7\")",
+      "jump_count": 71,
+      "milestone": "M2",
+      "slug": "botanical-bookmark",
+      "stitches": 3334,
+      "summary": "Slender 46×148 mm scalloped brass filigree bookmark with cross-stitch lattice panels and centered daisy.",
+      "thread_m": 7.47,
+      "title": "Heirloom Botanical Bookmark",
+      "trim_count": 71,
+      "width_mm": 45.2
+    },
+    {
+      "category": "Auto-Digitize Showcase",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1039",
+          "hex": "#D64D32",
+          "name": "Koi Vermilion",
+          "stitches": 1220,
+          "thread_m": 4.65
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 850,
+          "thread_m": 2.88
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1025",
+          "hex": "#F0B22A",
+          "name": "Marigold Gold",
+          "stitches": 570,
+          "thread_m": 1.72
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1043",
+          "hex": "#1B2A4A",
+          "name": "Midnight Navy",
+          "stitches": 2908,
+          "thread_m": 8.37
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 292,
+          "thread_m": 0.63
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1011",
+          "hex": "#5E7286",
+          "name": "Storm Slate",
+          "stitches": 72,
+          "thread_m": 0.17
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1000",
+          "hex": "#181A1F",
+          "name": "Obsidian Black",
+          "stitches": 753,
+          "thread_m": 1.39
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 972,
+          "thread_m": 4.01
+        }
+      ],
+      "estimated_minutes": 14.1,
+      "estimated_time": "14m 06s",
       "fabric": "duck_canvas",
       "fabric_name": "Duck Canvas",
-      "trim_count": 7,
-      "jump_count": 10,
-      "thread_m": 38.6,
-      "estimated_minutes": 10.0,
-      "estimated_time": "10m 00s",
-      "color_stops": [
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 4380, "thread_m": 22.8 },
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 2140, "thread_m": 11.2 },
-        { "code": "1147", "brand": "Madeira Rayon 40", "name": "Atelier Crimson", "hex": "#B03227", "stitches": 900, "thread_m": 4.6 }
-      ],
-      "files": { "tmb": "nautical-anchor.tmb", "png": "nautical-anchor.png" }
-    },
-    {
-      "slug": "celtic-knot-border",
-      "title": "Celtic Braid Trim",
-      "category": "Heirloom",
-      "milestone": "M2",
-      "summary": "An interwoven emerald and brass Celtic braid border sized for table linen or jacket cuffs.",
+      "files": {
+        "dst": "sunset-autodigitize.dst",
+        "exp": "sunset-autodigitize.exp",
+        "jef": "sunset-autodigitize.jef",
+        "pdf": "sunset-autodigitize.pdf",
+        "pes": "sunset-autodigitize.pes",
+        "png": "sunset-autodigitize.png",
+        "tmb": "sunset-autodigitize.tmb",
+        "vp3": "sunset-autodigitize.vp3"
+      },
       "free_tier": false,
-      "placeholder": true,
-      "stitches": 8340,
-      "width_mm": 168.0,
-      "height_mm": 46.0,
-      "hoop_id": "130x180",
-      "hoop_name": "130 × 180 mm (5×7\")",
-      "fabric": "raw_linen",
-      "fabric_name": "Raw Linen",
-      "trim_count": 5,
-      "jump_count": 7,
-      "thread_m": 43.1,
-      "estimated_minutes": 11.0,
-      "estimated_time": "11m 00s",
-      "color_stops": [
-        { "code": "1370", "brand": "Madeira Rayon 40", "name": "Pine Forest", "hex": "#2E6F4E", "stitches": 5120, "thread_m": 26.5 },
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 3220, "thread_m": 16.6 }
-      ],
-      "files": { "tmb": "celtic-knot-border.tmb", "png": "celtic-knot-border.png" }
-    },
-    {
-      "slug": "fox-woodcut",
-      "title": "Woodland Red Fox",
-      "category": "Nature",
-      "milestone": "M2",
-      "summary": "A woodland red fox patch built with layered fur-angle tatami fills over dark charcoal wool felt.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 11420,
-      "width_mm": 108.0,
-      "height_mm": 98.0,
-      "hoop_id": "130x180",
-      "hoop_name": "130 × 180 mm (5×7\")",
-      "fabric": "black_pique",
-      "fabric_name": "Black Pique Polo",
-      "trim_count": 9,
-      "jump_count": 13,
-      "thread_m": 61.4,
-      "estimated_minutes": 15.3,
-      "estimated_time": "15m 18s",
-      "color_stops": [
-        { "code": "1039", "brand": "Madeira Rayon 40", "name": "Koi Vermilion", "hex": "#D64D32", "stitches": 6240, "thread_m": 33.8 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 2740, "thread_m": 14.6 },
-        { "code": "1000", "brand": "Madeira Rayon 40", "name": "Obsidian Black", "hex": "#181A1F", "stitches": 2440, "thread_m": 13.0 }
-      ],
-      "files": { "tmb": "fox-woodcut.tmb", "png": "fox-woodcut.png" }
-    },
-    {
-      "slug": "vintage-bicycle",
-      "title": "French Market Bicycle",
-      "category": "Fine Line",
-      "milestone": "M2",
-      "summary": "A delicate French bicycle with basket flowers digitized in crisp bean stitch and fine satin petals.",
-      "free_tier": true,
-      "placeholder": true,
-      "stitches": 4380,
-      "width_mm": 92.0,
-      "height_mm": 64.0,
+      "height_mm": 82.2,
       "hoop_id": "100x100",
       "hoop_name": "100 × 100 mm (4×4\")",
-      "fabric": "raw_linen",
-      "fabric_name": "Raw Linen",
-      "trim_count": 6,
-      "jump_count": 10,
-      "thread_m": 22.1,
-      "estimated_minutes": 6.2,
-      "estimated_time": "6m 12s",
-      "color_stops": [
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 2560, "thread_m": 13.0 },
-        { "code": "1147", "brand": "Madeira Rayon 40", "name": "Atelier Crimson", "hex": "#B03227", "stitches": 980, "thread_m": 4.9 },
-        { "code": "1250", "brand": "Madeira Rayon 40", "name": "Botanical Sage", "hex": "#769470", "stitches": 840, "thread_m": 4.2 }
-      ],
-      "files": { "tmb": "vintage-bicycle.tmb", "png": "vintage-bicycle.png" }
-    },
-    {
-      "slug": "botanical-bookmark",
-      "title": "Heirloom Lace Bookmark",
-      "category": "Heirloom",
+      "jump_count": 42,
       "milestone": "M2",
-      "summary": "A tall narrow filigree bookmark combining satin scalloped edges with open cross-stitch infill.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 6520,
-      "width_mm": 46.0,
-      "height_mm": 162.0,
-      "hoop_id": "130x180",
-      "hoop_name": "130 × 180 mm (5×7\")",
-      "fabric": "cream_felt",
-      "fabric_name": "Wool Felt",
-      "trim_count": 4,
-      "jump_count": 6,
-      "thread_m": 34.0,
-      "estimated_minutes": 8.8,
-      "estimated_time": "8m 48s",
-      "color_stops": [
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 3820, "thread_m": 19.9 },
-        { "code": "1250", "brand": "Madeira Rayon 40", "name": "Botanical Sage", "hex": "#769470", "stitches": 2700, "thread_m": 14.1 }
-      ],
-      "files": { "tmb": "botanical-bookmark.tmb", "png": "botanical-bookmark.png" }
-    },
-    {
       "slug": "sunset-autodigitize",
-      "title": "Coastal Sunset Auto-Digitized",
-      "category": "Auto-Digitized",
-      "milestone": "M2",
-      "summary": "A coastal sunset badge quantized directly from raster PNG artwork into Madeira Rayon 40 thread stops.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 9120,
-      "width_mm": 85.0,
-      "height_mm": 85.0,
-      "hoop_id": "100x100",
-      "hoop_name": "100 × 100 mm (4×4\")",
-      "fabric": "cotton_twill",
-      "fabric_name": "Patch Twill",
-      "trim_count": 5,
-      "jump_count": 7,
-      "thread_m": 48.8,
-      "estimated_minutes": 12.2,
-      "estimated_time": "12m 12s",
-      "color_stops": [
-        { "code": "1039", "brand": "Madeira Rayon 40", "name": "Koi Vermilion", "hex": "#D64D32", "stitches": 3680, "thread_m": 19.6 },
-        { "code": "1137", "brand": "Madeira Rayon 40", "name": "Honey Ochre", "hex": "#DB952B", "stitches": 2340, "thread_m": 12.5 },
-        { "code": "1043", "brand": "Madeira Rayon 40", "name": "Midnight Navy", "hex": "#1B2A4A", "stitches": 3100, "thread_m": 16.7 }
-      ],
-      "files": { "tmb": "sunset-autodigitize.tmb", "png": "sunset-autodigitize.png" }
+      "stitches": 7637,
+      "summary": "Layered coastal sunset medallion in Madeira thread colors with sun disc, wave ocean, and pine headland.",
+      "thread_m": 23.82,
+      "title": "Coastal Sunset Badge",
+      "trim_count": 42,
+      "width_mm": 82.2
     },
     {
-      "slug": "jacket-back-banner",
-      "title": "Oversized Jacket-Back Banner",
-      "category": "Multi-Hoop",
-      "milestone": "M2",
-      "summary": "A 280 × 180 mm studio crest automatically split across two 130 × 180 mm hoops with alignment crosses.",
-      "free_tier": false,
-      "placeholder": true,
-      "stitches": 24800,
-      "width_mm": 280.0,
-      "height_mm": 180.0,
-      "hoop_id": "360x260",
-      "hoop_name": "360 × 260 mm (Jacket Back)",
+      "category": "Commercial / Multi-Hoop",
+      "color_stops": [
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1043",
+          "hex": "#1B2A4A",
+          "name": "Midnight Navy",
+          "stitches": 3452,
+          "thread_m": 13.38
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 3954,
+          "thread_m": 17.98
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 324,
+          "thread_m": 1.46
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 288,
+          "thread_m": 1.22
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 236,
+          "thread_m": 0.93
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 200,
+          "thread_m": 0.73
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 151,
+          "thread_m": 0.5
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 464,
+          "thread_m": 2.03
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 324,
+          "thread_m": 1.46
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 288,
+          "thread_m": 1.22
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 236,
+          "thread_m": 0.93
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 200,
+          "thread_m": 0.73
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 151,
+          "thread_m": 0.5
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 1000,
+          "thread_m": 4.55
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1137",
+          "hex": "#DB952B",
+          "name": "Honey Ochre",
+          "stitches": 968,
+          "thread_m": 3.08
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1070",
+          "hex": "#D49B42",
+          "name": "Raw Brass Gold",
+          "stitches": 1033,
+          "thread_m": 3.68
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1147",
+          "hex": "#B03227",
+          "name": "Atelier Crimson",
+          "stitches": 771,
+          "thread_m": 2.41
+        },
+        {
+          "brand": "Madeira Rayon 40",
+          "code": "1002",
+          "hex": "#F3EEE0",
+          "name": "Warm Ivory",
+          "stitches": 4589,
+          "thread_m": 11.97
+        }
+      ],
+      "estimated_minutes": 37.14,
+      "estimated_time": "37m 08s",
       "fabric": "indigo_denim",
       "fabric_name": "Indigo Denim",
-      "trim_count": 18,
-      "jump_count": 24,
-      "thread_m": 138.4,
-      "estimated_minutes": 32.5,
-      "estimated_time": "32m 30s",
-      "color_stops": [
-        { "code": "1070", "brand": "Madeira Rayon 40", "name": "Raw Brass Gold", "hex": "#D49B42", "stitches": 11200, "thread_m": 62.5 },
-        { "code": "1002", "brand": "Madeira Rayon 40", "name": "Warm Ivory", "hex": "#F3EEE0", "stitches": 8400, "thread_m": 46.8 },
-        { "code": "1147", "brand": "Madeira Rayon 40", "name": "Atelier Crimson", "hex": "#B03227", "stitches": 5200, "thread_m": 29.1 }
-      ],
-      "files": { "tmb": "jacket-back-banner.tmb", "png": "jacket-back-banner.png" }
+      "files": {
+        "dst": "jacket-back-banner.dst",
+        "exp": "jacket-back-banner.exp",
+        "jef": "jacket-back-banner.jef",
+        "pdf": "jacket-back-banner.pdf",
+        "pes": "jacket-back-banner.pes",
+        "png": "jacket-back-banner.png",
+        "tmb": "jacket-back-banner.tmb",
+        "vp3": "jacket-back-banner.vp3"
+      },
+      "free_tier": false,
+      "height_mm": 175.5,
+      "hoop_id": "360x260",
+      "hoop_name": "360 × 260 mm (Jacket Back)",
+      "jump_count": 144,
+      "milestone": "M2",
+      "slug": "jacket-back-banner",
+      "stitches": 18629,
+      "summary": "Oversized 260×170 mm winged jacket-back banner built to exercise automatic multi-hoop splitting.",
+      "thread_m": 68.74,
+      "title": "Atelier Jacket-Back Crest",
+      "trim_count": 144,
+      "width_mm": 256.0
     }
   ]
 }
