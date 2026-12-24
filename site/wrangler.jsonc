@@ -2,6 +2,8 @@
   "name": "tambour-site",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
+  "account_id": "e94a36090777d8eea8968737e7c9ffe8",
+  "workers_dev": true,
   "assets": {
     "directory": "public",
     "binding": "ASSETS",
@@ -14,16 +16,16 @@
   "vars": {
     // Stay in Stripe test/sandbox mode until live ALGD payment links are approved and wired.
     "LIVEMODE": "false",
-    "SITE_ORIGIN": "https://tambourstitch.com",
+    "SITE_ORIGIN": "https://tambour-site.adam-p-gibbons.workers.dev",
     // Default Stripe host; override locally with http://127.0.0.1:12111 for stripe-sandbox proxy.
     "STRIPE_API": "https://api.stripe.com",
     // Keep empty in sandbox mode; set to ALGD Stripe account id (acct_...) when going live with org key.
     "STRIPE_ACCOUNT": "",
-    // Payment links for Studio (£149, 1 seat) and Shop (£399, 5 seats).
-    "PAYMENT_LINK_STUDIO_ID": "",
-    "PAYMENT_LINK_STUDIO_URL": "",
-    "PAYMENT_LINK_SHOP_ID": "",
-    "PAYMENT_LINK_SHOP_URL": "",
+    // ALGD Tests sandbox payment links for Studio (£149, 1 seat) and Shop (£399, 5 seats).
+    "PAYMENT_LINK_STUDIO_ID": "plink_1Uq1mWRCupACf0ZEeLS4XGMw",
+    "PAYMENT_LINK_STUDIO_URL": "https://buy.stripe.com/test_eVqbJ30LD2IQbtg7ew9Zm1U",
+    "PAYMENT_LINK_SHOP_ID": "plink_1Uq1mZRCupACf0ZEdiSF2s0D",
+    "PAYMENT_LINK_SHOP_URL": "https://buy.stripe.com/test_00wdRb9i92IQ2WK42k9Zm1V",
     // Built-in Ed25519 verifying key embedded in crates/tambour-licence and apps/studio.
     "LICENCE_PUBLIC_KEY": "PHfWP4jj7Uee0Uz5v5kb2uYT7FXhp3wmBbTFUFQ8xL0"
   }
