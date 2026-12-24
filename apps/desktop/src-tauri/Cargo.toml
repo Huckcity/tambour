@@ -1,0 +1,23 @@
+[workspace]
+
+[package]
+name = "tambour-desktop"
+version = "0.1.0"
+edition = "2024"
+authors = ["ALGD LTD <support@tambourstitch.com>"]
+description = "Native Tauri v2 desktop wrapper for Tambour Studio."
+license-file = "../../../LICENSE"
+
+[lib]
+name = "tambour_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2", features = [] }
+tambour-model = { path = "../../../crates/tambour-model" }
+tambour-licence = { path = "../../../crates/tambour-licence" }

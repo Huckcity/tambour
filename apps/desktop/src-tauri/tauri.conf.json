@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tambour Studio",
+  "version": "0.1.0",
+  "identifier": "com.tambourstitch.studio",
+  "build": {
+    "beforeDevCommand": "npm --prefix ../../studio run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm --prefix ../../studio run build",
+    "frontendDist": "../../studio/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tambour Studio — Machine Embroidery Digitizing",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "backgroundColor": "#1B1E23"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' 'unsafe-inline' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://tambourstitch.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "ALGD LTD",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "Machine embroidery digitizing studio with live 3D thread preview.",
+    "longDescription": "Cross-platform machine embroidery digitizing studio with live physical thread rendering, stitch-out simulation, auto-digitizing, multi-hoop splitting, and native .PES/.DST/.JEF/.EXP/.VP3 export."
+  }
+}
