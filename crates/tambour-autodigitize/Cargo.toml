@@ -1,0 +1,16 @@
+[package]
+name = "tambour-autodigitize"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Perceptual CIELAB raster and vector auto-digitizing pipeline for Tambour."
+
+[dependencies]
+tambour-model = { workspace = true }
+tambour-lettering = { workspace = true }
+image = { workspace = true }
+
+[lints]
+workspace = true

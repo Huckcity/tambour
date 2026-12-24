@@ -1,0 +1,15 @@
+[package]
+name = "tambour-engine"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Computational embroidery stitch compiler, underlay, pull compensation, density analyzer, and multi-hoop splitter."
+
+[dependencies]
+tambour-model = { workspace = true }
+tambour-lettering = { workspace = true }
+
+[lints]
+workspace = true

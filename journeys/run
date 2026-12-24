@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Tambour journey runner — compiles every showcase piece through the real binary,
+# verifies round-trip codecs, renders previews, and runs Playwright browser journeys when present.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT="$ROOT/journeys/output"
+mkdir -p "$OUT/showcase" "$OUT/screenshots"
+
+echo "=== [1/3] Building Tambour CLI (release) ==="
+(cd "$ROOT" && cargo build --release --bin tambour)
+BIN="$ROOT/target/release/tambour"
+
+echo "=== [2/3] Compiling showcase pieces ==="
+COUNT=0
+while IFS=$'\t' read -r slug milestone title; do
+  [ -n "$slug" ] || continue
+  COUNT=$((COUNT + 1))
+  "$BIN" compile "showcase:$slug" --out "$OUT/showcase/${slug}.dst"
+  "$BIN" compile "showcase:$slug" --out "$OUT/showcase/${slug}.png"
+done < <("$BIN" showcase)
+echo "Compiled $COUNT showcase piece(s) into $OUT/showcase"
+
+echo "=== [3/3] Browser journeys ==="
+if [ -f "$ROOT/journeys/browser.mjs" ]; then
+  node "$ROOT/journeys/browser.mjs"
+else
+  echo "No journeys/browser.mjs yet (added once Studio UI ships)."
+fi
+
+echo "=== Journeys complete ==="

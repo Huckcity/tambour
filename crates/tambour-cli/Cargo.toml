@@ -1,0 +1,25 @@
+[package]
+name = "tambour-cli"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Native command-line embroidery compiler, converter, renderer, auto-digitizer, and production sheet generator for Tambour."
+
+[[bin]]
+name = "tambour"
+path = "src/main.rs"
+
+[dependencies]
+tambour-model = { workspace = true }
+tambour-lettering = { workspace = true }
+tambour-engine = { workspace = true }
+tambour-formats = { workspace = true }
+tambour-autodigitize = { workspace = true }
+tambour-licence = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

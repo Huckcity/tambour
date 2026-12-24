@@ -1,0 +1,24 @@
+[package]
+name = "tambour-wasm"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "WebAssembly bindings exposing Tambour's Rust stitch engine, binary codecs, auto-digitizer, lettering, and licence verifier to the browser Studio."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tambour-model = { workspace = true }
+tambour-lettering = { workspace = true }
+tambour-engine = { workspace = true }
+tambour-formats = { workspace = true }
+tambour-autodigitize = { workspace = true }
+tambour-licence = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+
+[lints]
+workspace = true

@@ -2,6 +2,13 @@
 resolver = "2"
 members = [
     "crates/tambour-model",
+    "crates/tambour-lettering",
+    "crates/tambour-engine",
+    "crates/tambour-formats",
+    "crates/tambour-autodigitize",
+    "crates/tambour-licence",
+    "crates/tambour-wasm",
+    "crates/tambour-cli",
 ]
 
 [workspace.package]
@@ -21,3 +28,15 @@ all = { level = "warn", priority = -1 }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"
+base64 = "0.22"
+ed25519-dalek = { version = "2.1", default-features = false, features = ["fast", "std"] }
+png = "0.17"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+clap = { version = "4.5", features = ["derive"] }
+wasm-bindgen = "0.2"
+tambour-model = { path = "crates/tambour-model" }
+tambour-lettering = { path = "crates/tambour-lettering" }
+tambour-engine = { path = "crates/tambour-engine" }
+tambour-formats = { path = "crates/tambour-formats" }
+tambour-autodigitize = { path = "crates/tambour-autodigitize" }
+tambour-licence = { path = "crates/tambour-licence" }
