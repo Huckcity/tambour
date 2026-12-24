@@ -1,0 +1,38 @@
+{
+  "name": "tambour-site",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  "tail_consumers": [{ "service": "lookout-tail" }],
+  "vars": {
+    // Stay in Stripe test/sandbox mode until live ALGD payment links are approved and wired.
+    "LIVEMODE": "false",
+    "SITE_ORIGIN": "https://tambourstitch.com",
+    // Default Stripe host; override locally with http://127.0.0.1:12111 for stripe-sandbox proxy.
+    "STRIPE_API": "https://api.stripe.com",
+    // Keep empty in sandbox mode; set to ALGD Stripe account id (acct_...) when going live with org key.
+    "STRIPE_ACCOUNT": "",
+    // Payment links for Studio (£149, 1 seat) and Shop (£399, 5 seats).
+    "PAYMENT_LINK_STUDIO_ID": "",
+    "PAYMENT_LINK_STUDIO_URL": "",
+    "PAYMENT_LINK_SHOP_ID": "",
+    "PAYMENT_LINK_SHOP_URL": "",
+    // Built-in Ed25519 verifying key embedded in crates/tambour-licence and apps/studio.
+    "LICENCE_PUBLIC_KEY": "PHfWP4jj7Uee0Uz5v5kb2uYT7FXhp3wmBbTFUFQ8xL0"
+  }
+  // Bind at deploy time once provisioned on Cloudflare:
+  // "kv_namespaces": [{ "binding": "LICENCES", "id": "<kv-namespace-id>" }],
+  // "secrets_store_secrets": [
+  //   { "binding": "STRIPE_KEY_STORE", "store_id": "326ef1c3d83948b19fab8818143b0e38", "secret_name": "ALGD_STRIPE_RESTRICTED" },
+  //   { "binding": "LICENCE_SIGNING_KEY_STORE", "store_id": "326ef1c3d83948b19fab8818143b0e38", "secret_name": "TAMBOUR_LICENCE_SIGNING_KEY" },
+  //   { "binding": "STRIPE_WEBHOOK_SECRET_STORE", "store_id": "326ef1c3d83948b19fab8818143b0e38", "secret_name": "TAMBOUR_STRIPE_WEBHOOK_SECRET" }
+  // ],
+  // "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["licence@tambourstitch.com"] }]
+}
