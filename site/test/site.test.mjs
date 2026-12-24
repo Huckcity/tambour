@@ -590,3 +590,17 @@ test('/studio SPA fallback and ASSETS-backed gallery manifest loading work clean
   assert.match(galHtml, /18 Compiled Embroidery Projects/);
   assert.match(galHtml, /jacket-back-banner/);
 });
+
+test('www.tambourstitch.com redirects GET and HEAD to apex with 301, never redirects POST', async () => {
+  const env = makeEnv();
+  const getRes = await handleRequest(new Request('https://www.tambourstitch.com/gallery?q=1', { method: 'GET' }), env);
+  assert.equal(getRes.status, 301);
+  assert.equal(getRes.headers.get('location'), 'https://tambourstitch.com/gallery?q=1');
+
+  const headRes = await handleRequest(new Request('https://www.tambourstitch.com/gallery', { method: 'HEAD' }), env);
+  assert.equal(headRes.status, 301);
+  assert.equal(headRes.headers.get('location'), 'https://tambourstitch.com/gallery');
+
+  const postRes = await handleRequest(new Request('https://www.tambourstitch.com/api/stripe', { method: 'POST', body: '{}' }), env);
+  assert.notEqual(postRes.status, 301);
+});

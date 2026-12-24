@@ -81,6 +81,11 @@ async function serveStudio(request, url, env) {
 
 export async function handleRequest(request, env = {}, fetchFn = fetch) {
   const url = new URL(request.url);
+  if (url.hostname === 'www.tambourstitch.com' && (request.method === 'GET' || request.method === 'HEAD')) {
+    const apex = new URL(url.toString());
+    apex.hostname = 'tambourstitch.com';
+    return new Response(null, { status: 301, headers: { location: apex.toString(), 'cache-control': 'public, max-age=3600' } });
+  }
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const origin = String(env?.SITE_ORIGIN || url.origin).replace(/\/+$/, '');
 

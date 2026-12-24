@@ -1,20 +1,21 @@
 # Tambour — Build Status & Resume Point
 
-- **Current Milestone:** M1 + M2 Complete (`v0.1.0` shipped 2026-12-24)
-- **Codebase Size:** 57,801 lines across 8 Rust crates, WASM Studio (TypeScript/Canvas2D), Tauri v2 Desktop shell, and Cloudflare Worker storefront/gallery
-- **Showcase State:** **18 / 18 good** (all compiled, exported in 8 formats, rendered to 3D thread PNG, and visually inspected)
-- **Verification State:**
-  - Rust workspace: 87 tests passing, 0 clippy warnings (`-D warnings`), `unsafe_code = "forbid"`
-  - Hostile fuzzing: 550,000 executions across DST/PES/JEF/EXP/VP3/SVG/TMB in 2.45 s — 0 panics
-  - Cloudflare Worker: 8/8 unit tests green, `copy-lint.sh` 0 hits across all pages
-  - Playwright Chromium journeys (`./journeys/run`): 55/55 checks green (Desktop 1440×900 & Mobile 380×844, cold WASM boot 375 ms, zero JS errors, XSS inert)
-  - Stripe ALGD Tests sandbox E2E: 4242 checkout → `/claim` deterministic `TMB1.` Ed25519 key → verified offline in Rust CLI & Web Studio Pro export → `[200]` webhook delivery
-  - Cold-user blind test pass: completed end-to-end; all top layout/z-order/monogram/honesty findings fixed and re-verified
-- **Approvals Owed by Adam (filed as `needs-adam` GitHub issue on Estate board):**
-  1. Domain purchase (`tambourstitch.com`, checked available via WHOIS) + DNS cutover.
-  2. Live Stripe products & payment links on ALGD shared account (`acct_1UKO7rISCz7PyaP9`) for Studio (£149) and Shop 5-Seat (£399) + Cloudflare Secrets Store upload of `TAMBOUR_LICENCE_SIGNING_KEY` and `TAMBOUR_STRIPE_WEBHOOK_SECRET`.
-  3. Optional signed Tauri v2 desktop build release (`MAC_CSC_*` + Azure Trusted Signing secrets copied to `Huckcity/tambour`).
-- **Next Milestone (M3 — tracked via GitHub issues on Estate board):**
-  - Cutover live domain & live Stripe payment links once approved.
-  - Direct on-canvas drag-to-resize handles, visual SVG thumbnails inside the Motif picker, and native `#PES0060` v6 object-block writer.
-  - Community launch posts (Show HN, r/MachineEmbroidery, r/Embroidery, Indie Hackers — drafts included in `docs/LAUNCH.md`).
+- **Current Milestone:** M1 + M2 LIVE (`v0.1.0` shipped & live on `tambourstitch.com`, 2026-12-24)
+- **Live URL:** https://tambourstitch.com (Studio: `/studio/`, Gallery: `/gallery`, Health: `/health`; `www.tambourstitch.com` 301s to apex)
+- **Domain & Hosting:**
+  - Domain: `tambourstitch.com` (Cloudflare Registrar $11.17 USD, auto-renew on, renews 2027-12-24, Zone `064e6d4ff2f4e74d698ad1d023a03f9c`, strict SSL + HSTS + Email Routing `support@tambourstitch.com` & `hello@tambourstitch.com` → `adam.p.gibbons@gmail.com`)
+  - Worker: `tambour-site` (`LIVEMODE="true"`, `lookout-tail`, Web Analytics `06995c55049c44a690db2415803dc9a5`, KV `TAMBOUR_LICENCES` `9672f0a92b2845d8a7a7182635bf577b`, Secrets Store bindings `ALGD_STRIPE_RESTRICTED`, `TAMBOUR_LICENCE_SIGNING_KEY`, `TAMBOUR_STRIPE_WEBHOOK_SECRET`)
+- **Live Stripe Objects (ALGD Signals `acct_1UMSZOI9ym0eRrS2`, Lookout key `woodshed`):**
+  - Studio Perpetual (£149 one-time, 1 seat): `prod_VrsSCGvhp6idbC` / `price_1Uq8hmI9ym0eRrS2XUdoVsP4` / `plink_1Uq8hnI9ym0eRrS2Ny7AONJG` (`https://buy.stripe.com/7sYeVd24kdOY7E241c3Ru0n`)
+  - Shop 5-Seat (£399 one-time, 5 seats): `prod_VrsSS9opobg7sa` / `price_1Uq8hnI9ym0eRrS2BemkQvGr` / `plink_1Uq8hoI9ym0eRrS2e8ahb316` (`https://buy.stripe.com/9B6aEXfVacKU7E2apA3Ru0o`)
+  - Live Webhook: `we_1Uq8hoI9ym0eRrS2fi5BNdKU` (`https://tambourstitch.com/api/stripe`, enabled)
+  - Built-in Ed25519 verifying key: `PHfWP4jj7Uee0Uz5v5kb2uYT7FXhp3wmBbTFUFQ8xL0`
+- **Codebase & Verification:**
+  - 57,801 lines across 8 Rust crates, WASM Studio, Tauri v2 Desktop shell, and Cloudflare Worker storefront/gallery
+  - 18 / 18 Showcase pieces compiled, exported in 8 formats, visually inspected, and live in Gallery
+  - 87 Rust tests + 8 Worker tests + 55/55 Playwright Chromium journeys green across Ubuntu/macOS/Windows CI
+  - 550,000 hostile fuzz executions across DST/PES/JEF/EXP/VP3/SVG/TMB (0 panics)
+  - Full ALGD Tests Stripe sandbox checkout → `TMB1.` key → CLI + Web Studio Pro export + `[200]` webhook verified; live Stripe objects read back cleanly
+  - All 8 macOS/Windows code-signing secrets + 4 Azure Trusted Signing repo variables wired on `Huckcity/tambour`
+- **Estate & Monitoring:** Registered in `Huckcity/factory/estate/estate.json`, `Huckcity/lookout/src/config.js`, `~/dev/homelab/desktop/board/owners_map.py` (owner `tamsin`), and Estate board (`Huckcity/tambour#2` M3 backlog).
+- **Next Milestone (M3):** Direct on-canvas corner resize handles, visual SVG thumbnails inside Motif/Font pickers, native `#PES0060` v6 writer, signed Tauri v2 desktop builds, GSC verification, and posting launch drafts in `docs/LAUNCH.md`.

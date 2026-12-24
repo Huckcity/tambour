@@ -4,7 +4,7 @@
 
 Draw satin columns, shape directional tatami fills, compose true stitch-path typography, or auto-digitize raster/SVG artwork on woven fabric with live animated needle simulation. Export machine-ready Tajima `.DST`, Brother `.PES`, Janome `.JEF`, Melco `.EXP`, and Husqvarna `.VP3` files alongside printable PDF operator run sheets across macOS, Linux, Windows, and the browser.
 
-- **Web Studio & Showcase Gallery:** Live preview on Cloudflare Workers (custom domain `tambourstitch.com` pending DNS cutover)
+- **Web Studio & Showcase Gallery:** https://tambourstitch.com (Studio at https://tambourstitch.com/studio/, 18-piece Showcase Gallery at https://tambourstitch.com/gallery)
 - **Free Tier:** Full interactive browser studio, all 18 built-in showcase templates, live 3D thread rendering, stitch simulator, density heatmap, 5-format binary viewer, and free machine export up to **5,000 stitches** inside a **100 × 100 mm (4×4")** hoop.
 - **Tambour Studio Perpetual (£149 one-time):** Offline Ed25519 `TMB1.` licence key unlocking unlimited stitches and hoop sizes, all 5 binary machine export formats, Raster/SVG Auto-Digitizer export, Multi-Hoop Splitting with alignment crosses, Printable PDF Operator Run Sheets, Desktop app, and batch CLI.
 - **Tambour Shop 5-Seat (£399 one-time):** Five-seat commercial licence for embroidery shops, merch studios, and classrooms.
