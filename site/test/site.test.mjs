@@ -326,7 +326,8 @@ test('/claim renders Studio and Shop keys, respects STRIPE_API override, and han
   assert.match(htmlStudio, /TMB1\./);
   assert.match(htmlStudio, /Tambour Studio/);
   assert.match(htmlStudio, /\/studio\?key=TMB1/);
-  assert.match(htmlStudio, /tambour licence install/);
+  assert.match(htmlStudio, /Unlock the Studio/);
+  assert.doesNotMatch(htmlStudio, /tambour licence install/);
   assert.ok(recorded[0].url.startsWith('http://127.0.0.1:12111/v1/checkout/sessions/'));
   assert.equal(recorded[0].headers['Stripe-Context'], undefined);
 

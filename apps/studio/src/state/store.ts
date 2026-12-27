@@ -46,7 +46,7 @@ export type ToolId =
 
 export type InspectorTab = 'stitch' | 'sequence' | 'checks' | 'multihoop';
 
-export type ModalId = 'showcase' | 'autodigitize' | 'export' | 'licence' | 'thread-picker';
+export type ModalId = 'showcase' | 'autodigitize' | 'export' | 'licence' | 'thread-picker' | 'batch';
 
 export type SatinDrawMode = 'paired' | 'centerline';
 
@@ -293,6 +293,8 @@ export class StudioStore {
       }
     } else if (requestedTool === 'autodigitize') {
       this.activeModal = 'autodigitize';
+    } else if (requestedTool === 'names') {
+      this.activeModal = 'batch';
     }
 
     // Kick off non-blocking revocation list refresh and Tauri desktop licence check

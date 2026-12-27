@@ -8,6 +8,7 @@ import {
   embrillianceAlternativePage as renderEmbrillianceAlternativePage,
   peDesignAlternativePage as renderPeDesignAlternativePage,
   shopSoftwarePage as renderShopSoftwarePage,
+  namesPage as renderNamesPage,
 } from './seo-pages.js';
 
 const CF_BEACON_TOKEN = '06995c55049c44a690db2415803dc9a5';
@@ -159,7 +160,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+${[jsonLd].flat().filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body>
 <header class="site-header">
@@ -193,17 +194,18 @@ ${body}
     <div class="footer-grid">
       <div class="footer-col">
         <a class="brand" href="/"><span class="brand-hoop" aria-hidden="true"></span>Tambour</a>
-        <p style="margin-top:0.75rem">Machine embroidery digitizing with live 3-ply physical thread preview across macOS, Linux, Windows, and the browser.</p>
+        <p style="margin-top:0.75rem">Machine embroidery software for makers and small shops, on Mac, Windows, and Linux.</p>
       </div>
       <div class="footer-col">
         <h3>Studio &amp; Tools</h3>
         <ul>
-          <li><a href="/studio">Open Web Studio</a></li>
+          <li><a href="/studio">Open the Studio</a></li>
           <li><a href="/png-to-pes">PNG &amp; SVG to PES Converter</a></li>
           <li><a href="/pes-dst-viewer">Free PES &amp; DST Viewer</a></li>
           <li><a href="/gallery">Showcase Gallery</a></li>
           <li><a href="/docs/getting-started">5-Minute Starter Patch</a></li>
-          <li><a href="/docs">Digitizing Manual &amp; CLI</a></li>
+          <li><a href="/personalized-name-embroidery">Names &amp; Personalized Orders</a></li>
+          <li><a href="/docs">Digitizing Manual</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -214,7 +216,7 @@ ${body}
           <li><a href="/pe-design-alternative">Brother PE-Design Alternative</a></li>
           <li><a href="/ink-stitch-alternative">Ink/Stitch Alternative</a></li>
           <li><a href="/mac-embroidery-software">Mac &amp; Linux Embroidery</a></li>
-          <li><a href="/embroidery-shop-software">Commercial Shop (5 Seats)</a></li>
+          <li><a href="/embroidery-shop-software">For Embroidery Shops</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -249,6 +251,7 @@ export const pngToPesPage = (env = {}) => renderPngToPesPage(env, renderSeoPage)
 export const pesDstViewerPage = (env = {}) => renderPesDstViewerPage(env, renderSeoPage);
 export const embrillianceAlternativePage = (env = {}) => renderEmbrillianceAlternativePage(env, renderSeoPage);
 export const peDesignAlternativePage = (env = {}) => renderPeDesignAlternativePage(env, renderSeoPage);
+export const namesPage = (env = {}) => renderNamesPage(env, renderSeoPage);
 export const shopSoftwarePage = (env = {}) => renderShopSoftwarePage(env, renderSeoPage);
 
 export function landingPage(items, env = {}) {
@@ -270,23 +273,31 @@ export function landingPage(items, env = {}) {
   const homeFaqs = [
     [
       'Can I sew a real test file on my embroidery machine before paying?',
-      'Yes. Open Tambour Web Studio or download the free Espresso Cup .PES, .DST, or .JEF sample right from this page. Any design up to 5,000 stitches inside a 100×100 mm (4×4") hoop exports free so you can stitch it on your own fabric before buying.',
+      'Yes. Any design up to 5,000 stitches that fits a 4×4" (100×100 mm) hoop saves free, so you can sew it on your own fabric first. There is also a free Espresso Cup patch on this page if you want a file right away.',
     ],
     [
-      'Does Tambour run natively on macOS and Linux without Parallels or a USB dongle?',
-      'Yes. Web Studio runs locally in Safari, Chrome, and Firefox via WebAssembly on macOS, Linux, and Windows, and the native command-line binary downloads directly for macOS Apple Silicon, macOS Intel, Linux, and Windows.',
+      'Does it work on a Mac?',
+      'Yes. Tambour runs in Safari, Chrome, Firefox, or Edge, so a Mac, a Windows PC, and a Linux computer all get the same studio. You do not need Parallels or a USB dongle.',
     ],
     [
-      'Do my client logos or stitch files ever get uploaded to a cloud server?',
-      'No. Importing, auto-digitizing, stitch simulation, and format conversion run locally on your own computer. Your artwork and customer logos stay private on your device.',
+      'Which embroidery machines does it work with?',
+      'Any machine that reads .PES (Brother, Baby Lock), .JEF (Janome, Elna), .EXP (Bernina, Melco), .VP3 (Husqvarna Viking, Pfaff), or .DST (Tajima, Ricoma, Barudan, and most multi-needle machines). Save the file to a USB stick and load it the way you load any other design.',
     ],
     [
-      'Is £149 really a one-time payment, and can I get a company invoice or refund?',
-      'Yes. Tambour Studio (£149, approx. $190 USD) and Tambour Shop (£399, 5 seats) are one-time perpetual offline licences with zero recurring subscription fees. Stripe sends an automatic receipt/invoice from ALGD LTD (UK #NI744090), and every purchase carries a 14-day full refund on request.',
+      'I have never digitized anything. Can I use this?',
+      'Yes. Start with a clear logo or simple drawing and Tambour turns it into stitches for you, or open one of the 18 ready-made designs and change the colors or lettering. Simple artwork with a few solid colors gives the best results. Photographs do not stitch well.',
     ],
     [
-      'Can I use Tambour Studio commercially on Etsy or in a small embroidery shop?',
-      'Yes. Both Tambour Studio (1 user) and Tambour Shop (5 commercial seats) include full commercial rights to sell embroidered garments, patches, and digitized stitch files.',
+      'Do my designs get uploaded anywhere?',
+      'No. Your artwork and stitch files stay on your computer. Nothing is sent to us when you import, digitize, or save.',
+    ],
+    [
+      'Is £149 really a one-time payment?',
+      'Yes. You pay £149 (about $190) once and keep it, with no subscription. You get a receipt from ALGD LTD by email, and a full refund if you ask within 14 days.',
+    ],
+    [
+      'Can I sell what I make on Etsy or at markets?',
+      'Yes. You can sell the patches, garments, gifts, and stitch files you make with your own artwork, on the free version or a paid one. Studio covers one person and Shop covers five.',
     ],
   ];
 
@@ -300,7 +311,7 @@ export function landingPage(items, env = {}) {
       applicationCategory: 'DesignApplication',
       operatingSystem: 'macOS, Linux, Windows, Web Browser',
       description:
-        'Cross-platform machine embroidery digitizing studio with live 3-ply thread preview, stitch-path lettering, PNG/SVG auto-digitizing, and direct DST, PES, JEF, EXP, and VP3 export.',
+        'Machine embroidery software that turns artwork and names into PES, DST, JEF, EXP, and VP3 files on Mac, Windows, and Linux.',
       offers: [
         {
           '@type': 'Offer',
@@ -341,17 +352,17 @@ export function landingPage(items, env = {}) {
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker">Machine Embroidery Digitizing · macOS · Linux · Windows · Browser</p>
-      <h1>Digitize machine-ready embroidery on Mac, Linux, or Windows for £149 once</h1>
-      <p class="lede">Draw satin columns, directional tatami fills, stitch lettering, or auto-digitize PNG and SVG logos with live 3-ply thread preview. Export a free 4×4" test patch for Brother .PES, Tajima .DST, Janome .JEF, Melco .EXP, or Husqvarna .VP3 before paying £149 once, compared with $1,199+ Windows-only suites.</p>
+      <p class="kicker">Machine embroidery software for Mac, Windows, and Linux</p>
+      <h1>Turn your own artwork into machine embroidery</h1>
+      <p class="lede">Drop in a logo or drawing, add a name, and save a file your Brother, Baby Lock, Janome, Bernina, Pfaff, or Husqvarna Viking machine can stitch. See it in thread on your fabric before you sew. It opens in your browser, and designs that fit a 4×4" hoop are free.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/studio">Open Web Studio Free</a>
-        <a class="btn" href="/hatch-alternative">Compare £149 vs Hatch ($1,199)</a>
+        <a class="btn btn-primary" href="/studio">Start a Design Free</a>
+        <a class="btn" href="/png-to-pes">Turn a Picture into Stitches</a>
       </div>
       <div class="spec-bar">
-        <span><strong>Free test export:</strong> up to 5,000 stitches in 100×100 mm</span>
-        <span><strong>Studio:</strong> £149 (~$190) one-time</span>
-        <span><strong>Shop (5 seats):</strong> £399 one-time</span>
+        <span><strong>Free:</strong> up to 5,000 stitches in a 4×4" hoop</span>
+        <span><strong>Studio:</strong> £149 (~$190) once, every hoop size</span>
+        <span><strong>Shop:</strong> £399 once for 5 people</span>
       </div>
     </div>
     <div class="atelier-frame">
@@ -376,12 +387,12 @@ export function landingPage(items, env = {}) {
   <div class="wrap">
     <div class="seam-head">
       <div>
-        <span class="stop-num">01 · Showcase Specimens</span>
-        <h2>Editable embroidery designs simulated in real hoop sizes</h2>
+        <span class="stop-num">01 · Ready to stitch</span>
+        <h2>Start from one of 18 designs and make it yours</h2>
       </div>
-      <a class="btn btn-small" href="/gallery">View all ${items.length} showcase pieces</a>
+      <a class="btn btn-small" href="/gallery">See all ${items.length} designs</a>
     </div>
-    <p class="lede">Every showcase piece opens directly inside the browser Studio with editable satin rails, tatami stitch angles, underlay settings, and downloadable .TMB project files. Five 4×4" starter designs include direct machine stitch exports so you can test a sew-out before buying.</p>
+    <p class="lede">Change the colors, the lettering, or the fabric, then save it for your machine. Five of them fit a 4×4" hoop and are free to stitch today.</p>
     <div class="grid-3" style="margin-top:1.4rem">
       ${previewList
         .map(
@@ -401,8 +412,8 @@ export function landingPage(items, env = {}) {
           </div>
           ${renderSwatchStrip(item.color_stops, 3)}
           <div class="gallery-actions">
-            <a class="btn btn-primary btn-small" href="/studio?showcase=${esc(item.slug)}">Open in Studio</a>
-            <a class="btn btn-small" href="/gallery/${esc(item.slug)}">Spec Sheet</a>
+            <a class="btn btn-primary btn-small" href="/studio?showcase=${esc(item.slug)}">Open Design</a>
+            <a class="btn btn-small" href="/gallery/${esc(item.slug)}">Details</a>
           </div>
         </div>
       </article>`,
@@ -416,8 +427,8 @@ export function landingPage(items, env = {}) {
   <div class="wrap">
     <div class="seam-head">
       <div>
-        <span class="stop-num">02 · Stitchcraft Engine</span>
-        <h2>Built for clean stitch-outs on linen, denim, twill, and knits</h2>
+        <span class="stop-num">02 · What you can do</span>
+        <h2>From a picture or a list of names to a file your machine reads</h2>
       </div>
       <div class="spool-strip" aria-label="Madeira thread palette">
         <span class="spool"><span class="swatch" style="background:#1B2A4A"></span>1043 Navy</span>
@@ -428,30 +439,34 @@ export function landingPage(items, env = {}) {
     </div>
     <div class="grid-3">
       <div class="card">
-        <h3>Satin rails with corner thinning</h3>
-        <p class="muted">Draw two rails and drop directional rungs across curves. Tambour adds center-run or zigzag underlay, applies pull compensation, shortens inner-bend needles, and auto-splits wide satin columns past 7.5 mm.</p>
+        <h3>Turn a logo or drawing into stitches</h3>
+        <p class="muted">Drop in a PNG, JPEG, or SVG and Tambour chooses the stitches and matches the colors to Madeira, Brother, Sulky, Isacord, DMC, or Gutermann thread. You can change anything afterwards.</p>
       </div>
       <div class="card">
-        <h3>Tatami, wave, ripple, and Sashiko fills</h3>
-        <p class="muted">Fill shapes with cutout holes using staggered tatami grain, wave rows, concentric ripples, cross-stitch, or triple-bean Sashiko runs. Switch fabric from raw linen to black pique polo to update pull compensation and stabilizer notes.</p>
+        <h3>Do a whole order of names at once</h3>
+        <p class="muted">Paste the names from your orders and download a separate file for each one. Long names shrink to fit, and accents such as Siobhán and Zoë stitch properly.</p>
       </div>
       <div class="card">
-        <h3>Six true stitch-path typefaces</h3>
-        <p class="muted">Set lettering in digitized satin and micro-run fonts (Block, Serif, Script, Monogram Crest, Micro Run, and Sashiko) along straight baselines, upper and lower arcs, full badge circles, waves, or pennants.</p>
+        <h3>Add lettering and monograms</h3>
+        <p class="muted">Six fonts made for stitching, from varsity block to script. Set them straight, curved over a badge, or around a circle.</p>
       </div>
       <div class="card">
-        <h3>PNG, JPEG, and SVG auto-digitizing</h3>
-        <p class="muted">Drop a logo or SVG badge to match colors automatically into Madeira, Brother, Sulky, Isacord, DMC, or Gutermann thread cones, turning narrow strokes into satin columns and wide areas into tatami fills.</p>
+        <h3>See it before you sew it</h3>
+        <p class="muted">Watch the design stitch out on denim, linen, towel, or a polo shirt. Tambour marks spots where the thread is too thick, before they break a needle.</p>
       </div>
       <div class="card">
-        <h3>Catch dense buildup before it snaps a needle</h3>
-        <p class="muted">Spot thread buildup above 7 needle penetrations per mm² on the density heatmap before hooping your garment, scrub the stitch-out simulator at 800 SPM, and optimize stitch order to cut extra trims and jumps.</p>
+        <h3>Match your fabric</h3>
+        <p class="muted">Choose the fabric and Tambour adjusts the stitches for it, and tells you which stabilizer and needle to reach for.</p>
       </div>
       <div class="card">
-        <h3>Multi-hoop splitting and PDF run sheets</h3>
-        <p class="muted">Split oversized 280×180 mm jacket backs across 130×180 mm hoops with stitched alignment crosses, and print PDF operator run sheets listing stop order, thread codes, estimated sew time, and stabilizer notes.</p>
+        <h3>Stitch designs bigger than your hoop</h3>
+        <p class="muted">Split a jacket back into sections with alignment crosses to line them up, and print a sheet with the thread colors in order.</p>
       </div>
     </div>
+    <figure class="names-figure">
+      <img src="/names-list.png" width="1720" height="1540" loading="lazy" alt="The names list in Tambour Studio: three names pasted in, each with its size and stitch count, ready to download as Brother PES files">
+      <figcaption>Making personalized gifts or team kits? <a href="/personalized-name-embroidery">See how the names list works</a>.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -459,8 +474,8 @@ export function landingPage(items, env = {}) {
   <div class="wrap">
     <div class="seam-head">
       <div>
-        <span class="stop-num">03 · Honest Comparison</span>
-        <h2>How Tambour compares with legacy desktop suites</h2>
+        <span class="stop-num">03 · Compare</span>
+        <h2>How Tambour compares with other embroidery software</h2>
       </div>
       <div class="cta-row" style="margin:0">
         <a class="btn btn-small" href="/hatch-alternative">vs Hatch</a>
@@ -485,51 +500,43 @@ export function landingPage(items, env = {}) {
         <tbody>
           <tr>
             <td><strong>Typical retail price</strong></td>
-            <td class="col-highlight">£149 one-time (Free 4×4 tier)</td>
+            <td class="col-highlight">£149 once (4×4 designs free)</td>
             <td>~$1,199 one-time</td>
             <td>$1,600–$2,000 retail</td>
             <td>~$850+ combined modules</td>
             <td>Free (open source)</td>
           </tr>
           <tr>
-            <td><strong>Operating systems</strong></td>
-            <td class="col-highlight">macOS, Linux, Windows, Browser</td>
+            <td><strong>Works on</strong></td>
+            <td class="col-highlight">Mac, Windows, Linux, in your browser</td>
             <td>Windows only</td>
             <td>Windows only</td>
             <td>macOS &amp; Windows</td>
             <td>macOS, Linux, Windows (via Inkscape)</td>
           </tr>
           <tr>
-            <td><strong>Hardware USB dongle</strong></td>
-            <td class="col-highlight">Offline software key</td>
+            <td><strong>How it unlocks</strong></td>
+            <td class="col-highlight">Licence key by email</td>
             <td>Online account check</td>
             <td>Requires physical USB dongle</td>
             <td>Per-module serial keys</td>
             <td>Software extension</td>
           </tr>
           <tr>
-            <td><strong>Live 3D thread while drawing</strong></td>
-            <td class="col-highlight">Real-time 3-ply thread on fabric</td>
+            <td><strong>Seeing it in thread</strong></td>
+            <td class="col-highlight">Always on while you work</td>
             <td>TrueView toggle</td>
             <td>Realistic preview pane</td>
             <td>3D preview mode</td>
             <td>Separate simulator window</td>
           </tr>
           <tr>
-            <td><strong>Machine export formats</strong></td>
+            <td><strong>Machine files</strong></td>
             <td class="col-highlight">DST, PES, JEF, EXP, VP3, SVG, PDF</td>
             <td>EMB, DST, PES, JEF, EXP, VP3</td>
             <td>PES, DST, EXP, JEF, VP3</td>
             <td>BE, PES, DST, JEF, EXP, VP3</td>
             <td>DST, PES, JEF, EXP, VP3</td>
-          </tr>
-          <tr>
-            <td><strong>Batch CLI &amp; automation</strong></td>
-            <td class="col-highlight">Included native CLI binary</td>
-            <td>Desktop GUI only</td>
-            <td>Desktop GUI only</td>
-            <td>Desktop GUI only</td>
-            <td>Inkscape CLI hooks</td>
           </tr>
         </tbody>
       </table>
@@ -541,57 +548,56 @@ export function landingPage(items, env = {}) {
   <div class="wrap">
     <div class="seam-head">
       <div>
-        <span class="stop-num">04 · Transparent Pricing</span>
-        <h2>Test a real patch free, then pay once for a perpetual licence</h2>
+        <span class="stop-num">04 · Pricing</span>
+        <h2>Stitch a real patch free, then pay once</h2>
       </div>
       <span class="muted">No subscriptions · 14-day full refund on request</span>
     </div>
     <div class="grid-3">
       <div class="pricing-card">
-        <span class="stop-num">Starter</span>
-        <h3>Free Browser Studio</h3>
+        <span class="stop-num">To try it properly</span>
+        <h3>Free</h3>
         <div class="price-figure">£0</div>
-        <div class="price-term">Run locally in your browser</div>
+
+        <div class="price-term">No sign-up and no card</div>
         <ul class="check-list">
-          <li>Full interactive studio with all 18 editable showcase patterns</li>
-          <li>Live 3-ply physical thread rendering and 800 SPM needle simulator</li>
-          <li>Density heatmap and stitch file viewer for DST, PES, JEF, EXP, VP3</li>
-          <li>Free machine export up to 5,000 stitches inside a 100×100 mm hoop</li>
+          <li>The full studio and all 18 designs</li>
+          <li>Save files for your machine, up to 5,000 stitches in a 4×4" hoop</li>
+          <li>Open and check any PES, DST, JEF, EXP, or VP3 file</li>
+          <li>Try the names list with 3 names at a time</li>
         </ul>
         <div style="margin-top:auto;padding-top:0.75rem">
-          <a class="btn" href="/studio" style="width:100%">Start Stitching Free</a>
+          <a class="btn" href="/studio" style="width:100%">Start a Design Free</a>
         </div>
       </div>
-
       <div class="pricing-card pricing-featured">
-        <span class="stop-num">1 User · Solo &amp; Commercial</span>
+        <span class="stop-num">For makers and Etsy sellers</span>
         <h3>Tambour Studio</h3>
         <div class="price-figure">£149</div>
-        <p class="price-anchor">Approx. $190 USD · 85% less than Hatch 3 ($1,199) · 6 outsourced logos</p>
-        <div class="price-term">One-time payment · Perpetual offline licence (Mac, Linux, Windows, Web)</div>
+        <p class="price-anchor">About $190. Hatch 3 Digitizer is about $1,199.</p>
+        <div class="price-term">Paid once, for one person</div>
         <ul class="check-list">
-          <li>Unlimited stitch counts and every hoop size up to 360×260 mm</li>
-          <li>Unrestricted DST, PES, JEF, EXP, and VP3 machine export with commercial rights</li>
-          <li>PNG, JPEG, and SVG Auto-Digitizer export for any logo size</li>
-          <li>Multi-hoop splitting with alignment crosses and printable PDF run sheets</li>
-          <li>All 6 digitized stitch fonts, Web Studio, and native Mac/Linux/Windows CLI</li>
+          <li>Every hoop size, up to 360×260 mm, with no stitch limit</li>
+          <li>Logos and drawings turned into stitches at any size</li>
+          <li>Names lists of up to 500, one file per name</li>
+          <li>Convert a folder of bought designs to your machine's format</li>
+          <li>Split big designs across hoops, and print thread color sheets</li>
         </ul>
         <div style="margin-top:auto;padding-top:0.75rem">
           <a class="btn btn-primary" href="/buy/studio" style="width:100%">Buy Tambour Studio — £149</a>
         </div>
       </div>
-
       <div class="pricing-card">
-        <span class="stop-num">5 Seats · Commercial Workshop</span>
+        <span class="stop-num">For embroidery shops</span>
         <h3>Tambour Shop</h3>
         <div class="price-figure">£399</div>
-        <p class="price-anchor">Approx. $500 USD · £80 per seat once for 5 shop workstations</p>
-        <div class="price-term">One-time payment · 5-seat offline commercial licence</div>
+        <p class="price-anchor">About $500, or £80 a person</p>
+        <div class="price-term">Paid once, for up to 5 people</div>
         <ul class="check-list">
-          <li>Everything in Tambour Studio licensed for up to 5 workshop seats</li>
-          <li>Built for embroidery shops, workwear decorators, merch studios, and classrooms</li>
-          <li>Batch CLI folder conversion, stitch quoting JSON, and automated PDF run sheets</li>
-          <li>Offline activation on air-gapped shop-floor Macs and PCs without dongles</li>
+          <li>Everything in Studio for five people</li>
+          <li>Team names and staff uniforms from one pasted list</li>
+          <li>A printed sheet for whoever runs the machine: thread colors in order, stitch count, sewing time</li>
+          <li>Works on the Macs and PCs you already have</li>
         </ul>
         <div style="margin-top:auto;padding-top:0.75rem">
           <a class="btn btn-dark" href="/buy/shop" style="width:100%">Buy Tambour Shop — £399</a>
@@ -599,44 +605,30 @@ export function landingPage(items, env = {}) {
       </div>
     </div>
     <div class="trust-strip">
-      Export a free 4×4" file in the browser and sew it on your own machine before buying. Purchases are billed once in GBP via Stripe (your bank or Stripe converts local currencies at checkout) with an automatic company invoice, permanent offline activation without subscriptions or USB dongles, and a 14-day full refund from ALGD LTD (UK #NI744090) via <a href="mailto:support@tambourstitch.com">support@tambourstitch.com</a>.
+      Sew a free 4×4" design on your own machine before you buy. You pay once in pounds and your bank converts it. If Tambour does not suit you, email <a href="mailto:support@tambourstitch.com">support@tambourstitch.com</a> within 14 days for a full refund. Sold by ALGD LTD (UK company NI744090).
     </div>
-    <p class="muted" style="margin-top:0.9rem;font-size:0.92rem">Already bought a licence? <a href="/resend">Recover your key by email</a> or enter it directly inside <a href="/studio">Web Studio</a>. Running an embroidery shop? Read the <a href="/embroidery-shop-software">5-Seat Commercial Shop guide</a>.</p>
+    <p class="muted" style="margin-top:0.9rem;font-size:0.92rem">Already bought a licence? <a href="/resend">Recover your key by email</a> or paste it into <a href="/studio">the studio</a>. Running a shop? Read <a href="/embroidery-shop-software">Tambour for embroidery shops</a>.</p>
   </div>
 </section>
 
-<section class="seam-section" id="desktop-cli">
+<section class="seam-section" id="install">
   <div class="wrap">
     <div class="seam-head">
       <div>
-        <span class="stop-num">05 · Downloads &amp; Native CLI</span>
-        <h2>Work offline in Web Studio or download native CLI binaries</h2>
+        <span class="stop-num">05 · On your computer</span>
+        <h2>Keep it on your desktop and use it without internet</h2>
       </div>
-      <a class="btn btn-small" href="/docs#cli">Full CLI Reference</a>
+      <a class="btn btn-small" href="/studio">Open the Studio</a>
     </div>
+    <p class="lede">There is nothing to download. Open the studio once while you are online, and after that it opens without internet too. To give it its own icon:</p>
     <div class="grid-2">
       <div class="card">
-        <h3>Native CLI Binaries &amp; Web Studio</h3>
-        <p class="muted">Use Web Studio right in Safari, Chrome, or Firefox with zero install, or download the native command-line binary for macOS, Linux, or Windows below. Projects saved as <code>.TMB</code> produce identical stitches across browser and CLI.</p>
-        <ul class="download-list">
-          <li><span><strong>macOS Apple Silicon</strong> (arm64)</span><a href="${RELEASE_BASE}/tambour-macos-arm64.tar.gz">Download .tar.gz</a></li>
-          <li><span><strong>macOS Intel</strong> (x86_64)</span><a href="${RELEASE_BASE}/tambour-macos-x86_64.tar.gz">Download .tar.gz</a></li>
-          <li><span><strong>Windows 10 / 11</strong> (x86_64)</span><a href="${RELEASE_BASE}/tambour-windows-x86_64.zip">Download .zip</a></li>
-          <li><span><strong>Linux</strong> (x86_64 / arm64)</span><span><a href="${RELEASE_BASE}/tambour-linux-x86_64.tar.gz">x86_64</a> · <a href="${RELEASE_BASE}/tambour-linux-aarch64.tar.gz">arm64</a></span></li>
-          <li><span><strong>Checksums &amp; Source</strong></span><span><a href="${RELEASE_BASE}/SHA256SUMS.txt">SHA256SUMS</a> · <a href="https://github.com/Huckcity/tambour/releases/latest">GitHub Releases</a></span></li>
-        </ul>
+        <h3>Mac with Safari</h3>
+        <p class="muted">Open the studio, then choose File and Add to Dock. If you have a licence key, paste it in once more in the new window.</p>
       </div>
       <div class="card">
-        <h3>Production Command Line</h3>
-        <p class="muted">Inspect stitch counts as JSON, convert between DST/PES/JEF/EXP/VP3, render client approval PNGs, print PDF run sheets, and batch-convert order folders from any shell script.</p>
-        <pre id="cli-snippet"><code>tambour inspect koi-medallion.pes
-tambour compile showcase:espresso-cup --hoop 100x100 --fabric indigo_denim -o patch.pes
-tambour sheet koi-medallion.tmb -o runsheet.pdf
-tambour batch ./orders --out-dir ./ready --format dst</code></pre>
-        <div class="cta-row" style="margin-top:0.65rem">
-          <button type="button" class="btn btn-small" data-copy="cli-snippet">Copy commands</button>
-          <a class="btn btn-small" href="/studio">Open Web Studio</a>
-        </div>
+        <h3>Chrome or Edge on any computer</h3>
+        <p class="muted">Open the studio, then click the install icon at the right of the address bar.</p>
       </div>
     </div>
   </div>
@@ -646,7 +638,7 @@ tambour batch ./orders --out-dir ./ready --format dst</code></pre>
   <div class="wrap">
     <div class="seam-head">
       <div>
-        <span class="stop-num">06 · Buyer Questions</span>
+        <span class="stop-num">06 · Questions</span>
         <h2>Before you buy</h2>
       </div>
       <a class="btn btn-small" href="/docs/getting-started">5-Minute Starter Guide</a>
@@ -668,7 +660,7 @@ tambour batch ./orders --out-dir ./ready --format dst</code></pre>
     pageShell({
       title: 'Embroidery Digitizing Software for Mac, Win & Web | Tambour',
       description:
-        'Digitize logos, satin, tatami & PNG/SVG to PES, DST, JEF, EXP & VP3 on Mac, Linux, Windows & web. Live 3D thread preview. Free 4x4 export; £149 once.',
+        'Turn logos, drawings, and names into PES, DST, JEF, EXP, or VP3 files for your embroidery machine. Works on Mac and Windows. 4x4 designs free, £149 once.',
       canonicalPath: '/',
       activeNav: 'home',
       env,
@@ -745,7 +737,6 @@ export function galleryPage(items, env = {}) {
 export function galleryDetailPage(item, allItems, env = {}) {
   const idx = allItems.findIndex((x) => x.slug === item.slug);
   const next = allItems[(idx + 1) % allItems.length];
-  const cliCmd = `tambour compile showcase:${item.slug} --hoop ${item.hoop_id} --fabric ${item.fabric} --out ${item.slug}.pes`;
 
   const body = `
 <section class="prose-page">
@@ -810,10 +801,7 @@ export function galleryDetailPage(item, allItems, env = {}) {
           </table>
         </div>
 
-        <h2 style="margin-top:1.5rem;font-size:1.3rem">Compile from CLI</h2>
-        <pre id="detail-cli"><code>${esc(cliCmd)}</code></pre>
-        <div class="cta-row" style="margin-top:0.65rem">
-          <button type="button" class="btn btn-small" data-copy="detail-cli">Copy command</button>
+        <div class="cta-row" style="margin-top:0.9rem">
           ${next ? `<a class="btn btn-small" href="/gallery/${esc(next.slug)}">Next: ${esc(next.title)}</a>` : ''}
         </div>
       </div>
@@ -841,7 +829,7 @@ export function hatchAlternativePage(env = {}) {
     <div>
       <p class="kicker">Buyer Guide · Wilcom Hatch Embroidery 3 Alternative</p>
       <h1>Switching from Wilcom Hatch Embroidery 3 to Tambour</h1>
-      <p class="lede">Wilcom Hatch Embroidery 3 Digitizer retails around $1,199 and runs exclusively on Windows. Tambour gives home studios, monogram makers, and small embroidery shops a native cross-platform digitizing studio for £149 one-time across macOS, Linux, Windows, and the browser.</p>
+      <p class="lede">Wilcom Hatch Embroidery 3 Digitizer retails around $1,199 and runs exclusively on Windows. Tambour gives home embroiderers, monogram makers, and small shops their own studio for £149 once, on Mac, Windows, and Linux.</p>
 
       <h2 id="comparison" style="margin-top:2rem">Side-by-side feature and pricing comparison</h2>
       <div class="table-scroll">
@@ -851,10 +839,10 @@ export function hatchAlternativePage(env = {}) {
           </thead>
           <tbody>
             <tr><td><strong>Platforms</strong></td><td class="col-highlight">macOS, Linux, Windows, Web Studio</td><td>Windows only (requires VM on Mac)</td></tr>
-            <tr><td><strong>Licence model</strong></td><td class="col-highlight">Perpetual offline Ed25519 key</td><td>Account login with seat tracking</td></tr>
+            <tr><td><strong>Licence model</strong></td><td class="col-highlight">Licence key, no account</td><td>Account login with seat tracking</td></tr>
             <tr><td><strong>Core digitizing</strong></td><td class="col-highlight">Satin rails, rungs, tatami with holes, wave, ripple, Sashiko</td><td>Full satin, tatami, motif, contour, and specialty fills</td></tr>
             <tr><td><strong>Lettering</strong></td><td class="col-highlight">6 true stitch-path fonts + arc, circle, wave, pennant envelopes</td><td>Large bundled ESA keyboard font catalog</td></tr>
-            <tr><td><strong>Auto-digitizing</strong></td><td class="col-highlight">CIELAB raster PNG/JPEG and SVG vectorizer to thread catalogs</td><td>Click-to-Stitch and PhotoStitch wizards</td></tr>
+            <tr><td><strong>Auto-digitizing</strong></td><td class="col-highlight">PNG, JPEG, and SVG artwork, matched to real thread colors</td><td>Click-to-Stitch and PhotoStitch wizards</td></tr>
             <tr><td><strong>Machine formats</strong></td><td class="col-highlight">DST, PES, JEF, EXP, VP3 read &amp; write</td><td>EMB native plus DST, PES, JEF, EXP, VP3</td></tr>
             <tr><td><strong>Multi-hooping &amp; sheets</strong></td><td class="col-highlight">Automatic hoop tiling with alignment crosses &amp; PDF run sheets</td><td>Multi-Hooping layout &amp; approval worksheet</td></tr>
           </tbody>
@@ -894,7 +882,7 @@ export function hatchAlternativePage(env = {}) {
     pageShell({
       title: 'Wilcom Hatch Alternative for Mac, Linux & Windows · Tambour',
       description:
-        'Compare Tambour Studio (£149 one-time) with Wilcom Hatch Embroidery 3 (~$1,199, Windows only). Native Mac, Linux, Windows, and browser digitizing with DST, PES, JEF, EXP, and VP3 export.',
+        'Compare Tambour Studio (£149 one-time) with Wilcom Hatch Embroidery 3 (~$1,199, Windows only). Works on Mac, Windows, and Linux, with DST, PES, JEF, EXP, and VP3 export.',
       canonicalPath: '/hatch-alternative',
       activeNav: 'compare',
       env,
@@ -939,10 +927,10 @@ export function inkStitchAlternativePage(env = {}) {
             <tr><th>Task</th><th class="col-highlight">Tambour</th><th>Ink/Stitch (Inkscape Extension)</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Installation</strong></td><td class="col-highlight">Zero-install Web Studio plus native desktop app and CLI</td><td>Requires Inkscape plus matching extension package</td></tr>
+            <tr><td><strong>Installation</strong></td><td class="col-highlight">Opens in your browser, nothing to install</td><td>Requires Inkscape plus matching extension package</td></tr>
             <tr><td><strong>Satin columns &amp; rungs</strong></td><td class="col-highlight">Dedicated Satin Rail tool with visual angle rungs</td><td>Manual Combine path plus rung stroke ordering</td></tr>
             <tr><td><strong>Realistic preview</strong></td><td class="col-highlight">Live 60 fps physical thread on woven fabric</td><td>External simulator render window per change</td></tr>
-            <tr><td><strong>Raster photo &amp; badge art</strong></td><td class="col-highlight">Built-in CIELAB thread quantizer and contour fitter</td><td>Requires manual Trace Bitmap steps before digitizing</td></tr>
+            <tr><td><strong>Raster photo &amp; badge art</strong></td><td class="col-highlight">Built in, matched to real thread colors</td><td>Requires manual Trace Bitmap steps before digitizing</td></tr>
             <tr><td><strong>Multi-hoop splitting</strong></td><td class="col-highlight">Automatic tile splitting with registration crosses</td><td>Manual path slicing and alignment marks</td></tr>
             <tr><td><strong>Pricing</strong></td><td class="col-highlight">Free up to 5,000 stitches (4×4"); £149 Studio perpetual</td><td>Free (open source)</td></tr>
           </tbody>
@@ -957,9 +945,9 @@ export function inkStitchAlternativePage(env = {}) {
     <aside class="side-box">
       <h3>Bring Your SVGs</h3>
       <ul>
-        <li>Direct <code>.SVG</code> import in Studio and CLI</li>
+        <li>Direct <code>.SVG</code> import</li>
         <li>Free machine export up to 5,000 stitches (100×100 mm)</li>
-        <li>Native Linux, macOS, and Windows binaries</li>
+        <li>Works on Mac, Windows, and Linux</li>
         <li><a href="/gallery">Explore 18 example patterns</a></li>
       </ul>
     </aside>
@@ -985,8 +973,8 @@ export function macEmbroideryPage(env = {}) {
   <div class="wrap prose-grid">
     <div>
       <p class="kicker">Platform Guide · macOS &amp; Linux Machine Embroidery</p>
-      <h1>Machine embroidery digitizing built natively for macOS and Linux</h1>
-      <p class="lede">Most commercial embroidery suites — including Wilcom Hatch, Wilcom EmbroideryStudio, Brother PE-Design 11, and Embird — require Windows, virtual machines, or physical USB security dongles. Tambour runs natively on Apple Silicon Macs, Intel Macs, Linux workstations, Windows PCs, and directly inside Safari, Chrome, or Firefox.</p>
+      <h1>Machine embroidery software that works on a Mac</h1>
+      <p class="lede">Most commercial embroidery suites — including Wilcom Hatch, Wilcom EmbroideryStudio, Brother PE-Design 11, and Embird — require Windows, virtual machines, or physical USB security dongles. Tambour opens in Safari, Chrome, or Firefox, so it runs on any recent Mac, Linux computer, or Windows PC.</p>
 
       <h2 style="margin-top:2rem">Designed for real machines on your desk</h2>
       <div class="grid-2" style="margin-top:1rem">
@@ -1008,13 +996,13 @@ export function macEmbroideryPage(env = {}) {
         </div>
       </div>
 
-      <h2 style="margin-top:2.2rem">One project file across every operating system</h2>
-      <p>Tambour's computational stitch engine compiles from one Rust core to WebAssembly in your browser, native macOS and Linux desktop binaries, and the command-line tool. A patch digitized in Safari on a MacBook Air produces the exact same needle coordinates as the desktop app or a Linux workshop workstation.</p>
+      <h2 style="margin-top:2.2rem">The same design on every computer you own</h2>
+      <p>Start a patch on your MacBook, save the project file, and open it on another computer with every stitch in the same place. After the first visit the studio also opens without internet, and you can add it to your Dock from Safari's File menu.</p>
 
       <ol class="step-list">
         <li><strong>Start immediately in your browser</strong><br>Open <a href="/studio/">Tambour Web Studio</a> on macOS or Linux with zero installer or virtual machine setup.</li>
         <li><strong>Test a free 4×4" stitch-out on your machine</strong><br>Customize the Espresso Cup or Sashiko Asanoha starter pattern and export .PES, .JEF, .DST, .EXP, or .VP3 free up to 5,000 stitches.</li>
-        <li><strong>Unlock unlimited hoops and desktop tools once</strong><br>Activate a single £149 perpetual offline key across your Mac, Linux, Windows, and browser sessions.</li>
+        <li><strong>Unlock every hoop size once</strong><br>One £149 licence key works on your Mac, Windows, and Linux computers.</li>
       </ol>
 
       <div class="cta-row">
@@ -1025,10 +1013,10 @@ export function macEmbroideryPage(env = {}) {
     <aside class="side-box">
       <h3>Supported Targets</h3>
       <ul>
-        <li>macOS Apple Silicon (M1–M4) &amp; Intel</li>
-        <li>Linux x86_64 desktop &amp; CLI</li>
-        <li>Windows 10 / 11 desktop &amp; CLI</li>
-        <li>Safari, Chrome, Firefox, Edge (WASM)</li>
+        <li>Any recent Mac, Apple or Intel chip</li>
+        <li>Linux</li>
+        <li>Windows 10 and 11</li>
+        <li>Safari, Chrome, Firefox, and Edge</li>
         <li><a href="/docs">Read the Studio Manual</a></li>
       </ul>
     </aside>
@@ -1039,7 +1027,7 @@ export function macEmbroideryPage(env = {}) {
     pageShell({
       title: 'Machine Embroidery Software for Mac & Linux · Tambour',
       description:
-        'Native machine embroidery digitizing for macOS and Linux without Windows virtual machines or USB dongles. Export Brother PES, Tajima DST, Janome JEF, Melco EXP, and VP3.',
+        'Machine embroidery software for Mac and Linux without Windows virtual machines or USB dongles. Export Brother PES, Tajima DST, Janome JEF, Melco EXP, and VP3.',
       canonicalPath: '/mac-embroidery-software',
       activeNav: 'compare',
       env,
@@ -1053,9 +1041,9 @@ export function docsPage(env = {}) {
 <section class="prose-page">
   <div class="wrap prose-grid">
     <div>
-      <p class="kicker">Documentation · Studio Manual &amp; CLI Guide</p>
+      <p class="kicker">Digitizing manual</p>
       <h1>Tambour Digitizing Manual</h1>
-      <p class="lede">Reference for Tambour's drawing tools, stitch parameters, fabric presets, machine formats, offline licence keys, and native command-line utility. Looking for a guided first sew-out? Follow the <a href="/docs/getting-started">5-minute Espresso Cup walkthrough</a>.</p>
+      <p class="lede">Reference for Tambour's drawing tools, stitch parameters, fabric presets, machine formats, and licence keys. Looking for a guided first sew-out? Follow the <a href="/docs/getting-started">5-minute Espresso Cup walkthrough</a>.</p>
 
       <h2 id="tools" style="margin-top:2rem">1. Drawing tools and stitch types</h2>
       <div class="table-scroll">
@@ -1066,7 +1054,7 @@ export function docsPage(env = {}) {
             <tr><td><strong>Fill Shape (F)</strong></td><td>Solid patch bodies, leaves, sky &amp; terrain layers</td><td>Tatami Standard, Tatami Brick, Wave, Contour, Ripple, Cross-Stitch, Stipple, polygon cutout holes, stitch angle</td></tr>
             <tr><td><strong>Running Stitch (R)</strong></td><td>Fine sketches, Sashiko quilting, tie-in outlines</td><td>Single run, Triple Bean, Backstitch, Stem Stitch, Satin Border, Motif Run, stitch length (2.0–3.5 mm)</td></tr>
             <tr><td><strong>Lettering (T)</strong></td><td>Monograms, arched crests, micro captions</td><td>6 digitized stitch-path fonts + Straight, Arc Up/Down, Circle, Wave, and Pennant envelopes</td></tr>
-            <tr><td><strong>Auto-Digitizer</strong></td><td>Converting raster PNG/JPEG logos or SVG art</td><td>CIELAB color quantization into real thread catalogs, background removal, satin/tatami region classification</td></tr>
+            <tr><td><strong>Auto-Digitizer</strong></td><td>Converting raster PNG/JPEG logos or SVG art</td><td>Color matching to real thread catalogs, background removal, satin/tatami region classification</td></tr>
           </tbody>
         </table>
       </div>
@@ -1089,8 +1077,10 @@ export function docsPage(env = {}) {
       <h2 id="formats" style="margin-top:2.2rem">3. Machine formats and hoop safety</h2>
       <p>Tambour reads and writes five industrial and home embroidery formats directly from the compiled needle plan: Tajima <code>.DST</code>, Brother/Babylock <code>.PES</code> (versions 1 and 6), Janome <code>.JEF</code>, Melco/Bernina <code>.EXP</code>, and Husqvarna Viking/Pfaff <code>.VP3</code>. Before writing to USB, check the inspector panel for two safeguards: hoop fit (confirming coordinates remain inside your physical frame) and density hotspots (flagging zones exceeding 7 needle penetrations per mm²).</p>
 
-      <h2 id="cli" style="margin-top:2.2rem">4. Native CLI reference</h2>
-      <p>Every stitch operation available in the Studio runs identically from the <code>tambour</code> command-line binary:</p>
+      <h2 id="licensing" style="margin-top:2.2rem">4. Your licence key</h2>
+      <p>Your key starts with <code>TMB1.</code> and arrives by email. Click the key button in the studio and paste it in. It is checked on your own computer, so it keeps working without internet. Lost your email receipt? <a href="/resend">Request your key again</a>.</p>
+      <h2 id="cli" style="margin-top:2.2rem">5. Command line, for scripts</h2>
+      <p>Most people never need this: the studio does the same work. If you write scripts, both paid licences also cover a <code>tambour</code> command for <a href="${RELEASE_BASE}/tambour-macos-arm64.tar.gz">Mac (Apple chip)</a>, <a href="${RELEASE_BASE}/tambour-macos-x86_64.tar.gz">Mac (Intel)</a>, <a href="${RELEASE_BASE}/tambour-windows-x86_64.zip">Windows</a>, <a href="${RELEASE_BASE}/tambour-linux-x86_64.tar.gz">Linux x64</a>, and <a href="${RELEASE_BASE}/tambour-linux-aarch64.tar.gz">Linux arm64</a> (<a href="${RELEASE_BASE}/SHA256SUMS.txt">checksums</a>):</p>
       <pre id="docs-cli"><code># Compile a .tmb project or built-in showcase into a machine format
 tambour compile patch.tmb --out patch.pes --hoop 100x100 --fabric indigo_denim --optimize
 
@@ -1116,15 +1106,12 @@ tambour split-hoop jacket-back.tmb --hoop 130x180 --overlap 15 --out-dir ./tiles
 # Batch convert a folder of designs (Studio / Shop licence)
 tambour batch ./incoming --out-dir ./machine-ready --format dst
 
-# Install or verify an offline Ed25519 TMB1 licence key
+# Install or verify a licence key
 tambour licence install "TMB1...."
 tambour licence status</code></pre>
       <div class="cta-row" style="margin-top:0.75rem">
-        <button type="button" class="btn btn-small" data-copy="docs-cli">Copy CLI commands</button>
+        <button type="button" class="btn btn-small" data-copy="docs-cli">Copy commands</button>
       </div>
-
-      <h2 id="licensing" style="margin-top:2.2rem">5. Offline TMB1 licence keys</h2>
-      <p>Paid licences are signed Ed25519 keys beginning with <code>TMB1.</code>. Both Web Studio and the CLI verify signatures locally against the embedded public key, working cleanly on offline shop-floor computers. Paste your key inside Web Studio or run <code>tambour licence install "&lt;key&gt;"</code>. Lost your email receipt? <a href="/resend">Request your key again</a>.</p>
     </div>
     <aside class="side-box">
       <h3>Contents</h3>
@@ -1132,8 +1119,8 @@ tambour licence status</code></pre>
         <li><a href="#tools">1. Drawing tools &amp; stitches</a></li>
         <li><a href="#fabrics">2. Underlay &amp; fabrics</a></li>
         <li><a href="#formats">3. Machine formats</a></li>
-        <li><a href="#cli">4. Native CLI reference</a></li>
-        <li><a href="#licensing">5. Offline TMB1 keys</a></li>
+        <li><a href="#licensing">4. Your licence key</a></li>
+        <li><a href="#cli">5. Command line, for scripts</a></li>
         <li><a href="/docs/getting-started">5-minute starter patch</a></li>
       </ul>
     </aside>
@@ -1142,9 +1129,9 @@ tambour licence status</code></pre>
 
   return htmlResponse(
     pageShell({
-      title: 'Documentation & CLI Manual · Tambour',
+      title: 'Digitizing Manual · Tambour',
       description:
-        'Complete reference for Tambour stitch types, underlay, fabric presets, DST/PES/JEF/EXP/VP3 machine export, offline TMB1 licensing, and native CLI commands.',
+        'Complete reference for Tambour stitch types, underlay, fabric presets, DST/PES/JEF/EXP/VP3 machine export, names lists, and licence keys.',
       canonicalPath: '/docs',
       activeNav: 'docs',
       env,
@@ -1206,7 +1193,6 @@ export function claimPage({ key, payload, tier }, env = {}) {
   const tierInfo = tier || TIERS[payload.k] || TIERS.studio;
   const issued = formatIsoDate(payload.iat);
   const studioDeepLink = `/studio?key=${encodeURIComponent(key)}`;
-  const cliInstall = `tambour licence install "${key}"`;
   const downloadText = [
     `Tambour Perpetual Licence Key (${tierInfo.label})`,
     '',
@@ -1215,17 +1201,16 @@ export function claimPage({ key, payload, tier }, env = {}) {
     `Licence ID: ${payload.id}`,
     `Seats: ${payload.seats}`,
     `Issued: ${issued}`,
-    `Activate in Web Studio: ${originFrom(env)}${studioDeepLink}`,
-    `CLI install: ${cliInstall}`,
+    `Unlock the studio: ${originFrom(env)}${studioDeepLink}`,
     `Recover lost key: ${originFrom(env)}/resend`,
   ].join('\n');
 
   const body = `
 <section class="prose-page">
   <div class="wrap">
-    <p class="kicker">Payment Confirmed · Offline Perpetual Licence</p>
+    <p class="kicker">Payment confirmed</p>
     <h1>Here is your ${esc(tierInfo.label)} licence key</h1>
-    <p class="lede">Thank you for supporting Tambour. Activate your key in Web Studio with one click below, or install it in the native CLI and desktop app. This claim link stays deterministic if you revisit it later.</p>
+    <p class="lede">Thank you for supporting Tambour. Click Unlock the Studio below and you are ready to stitch. You can come back to this page any time to see your key again.</p>
 
     <section class="ticket" aria-labelledby="key-label">
       <div class="ticket-head">
@@ -1236,26 +1221,19 @@ export function claimPage({ key, payload, tier }, env = {}) {
         ${payload.e ? `<span>Licensed to <strong>${esc(payload.e)}</strong></span>` : ''}
       </div>
       <div class="ticket-body">
-        <label id="key-label" for="licence-key">Offline Ed25519 Licence Key (TMB1)</label>
+        <label id="key-label" for="licence-key">Your licence key</label>
         <textarea id="licence-key" class="key-box" readonly spellcheck="false">${esc(key)}</textarea>
         <div class="cta-row" style="margin-top:0.25rem">
           <button type="button" class="btn btn-primary" data-copy="licence-key">Copy key</button>
-          <a class="btn btn-dark" href="${esc(studioDeepLink)}">Activate in Web Studio</a>
+          <a class="btn btn-dark" href="${esc(studioDeepLink)}">Unlock the Studio</a>
           <a class="btn" download="tambour-licence.txt" href="data:text/plain;charset=utf-8,${encodeURIComponent(downloadText)}">Save as file</a>
-        </div>
-        <div style="margin-top:0.65rem">
-          <label for="cli-install-box" style="display:block;margin-bottom:0.4rem">Install in native CLI</label>
-          <pre id="cli-install-box"><code>${esc(cliInstall)}</code></pre>
-          <div style="margin-top:0.5rem">
-            <button type="button" class="btn btn-small" data-copy="cli-install-box">Copy CLI command</button>
-          </div>
         </div>
       </div>
     </section>
 
     <ol class="step-list">
-      <li><strong>Activate in Web Studio</strong><br>Click <strong>Activate in Web Studio</strong> above to store your key locally in your browser and unlock unlimited stitches, all hoop sizes, auto-digitizer export, multi-hoop splitting, and PDF run sheets.</li>
-      <li><strong>Activate on the Native CLI</strong><br>Download the native binary (<a href="${RELEASE_BASE}/tambour-macos-arm64.tar.gz">macOS ARM64</a> · <a href="${RELEASE_BASE}/tambour-macos-x86_64.tar.gz">macOS Intel</a> · <a href="${RELEASE_BASE}/tambour-windows-x86_64.zip">Windows</a> · <a href="${RELEASE_BASE}/tambour-linux-x86_64.tar.gz">Linux x64</a>) and run the CLI install command above to save your key locally for offline verification.</li>
+      <li><strong>Unlock the studio</strong><br>Click <strong>Unlock the Studio</strong> above. Your key is saved in that browser, and every hoop size opens up.</li>
+      <li><strong>Using another computer?</strong><br>Open the studio there, click the key button, and paste your key in.</li>
       <li><strong>Keep a backup</strong><br>Save <code>tambour-licence.txt</code> or recover the exact same key anytime from <a href="/resend">/resend</a> using your checkout email address.</li>
     </ol>
   </div>
@@ -1264,7 +1242,7 @@ export function claimPage({ key, payload, tier }, env = {}) {
   return htmlResponse(
     pageShell({
       title: 'Your Tambour Licence Key · Tambour',
-      description: 'Claim and activate your offline Tambour Studio or Shop Ed25519 licence key.',
+      description: 'Your Tambour licence key and how to unlock the studio.',
       canonicalPath: '/claim',
       env,
       noindex: true,
@@ -1394,8 +1372,8 @@ export function privacyPage(env = {}) {
     ${testModeBanner(env)}
     <div class="card">
       <p>Controller: ALGD LTD, 121 Glencam Road, Omagh, Tyrone, BT79 7HB, United Kingdom (company number NI744090). Data-protection contact: <a href="mailto:support@tambourstitch.com">support@tambourstitch.com</a>.</p>
-      <p>Tambour Web Studio compiles embroidery stitches locally in your browser using WebAssembly; your artwork and stitch files remain on your device unless you choose to share them. When you buy a licence, payments are handled by Stripe, Inc. We never see or store card numbers.</p>
-      <p>To issue and recover offline Ed25519 licence keys and honour refunds, we store only your licence identifier, masked email, cryptographic email hash, and Stripe payment reference on Cloudflare edge storage. Public marketing pages use privacy-preserving Cloudflare Web Analytics (no cookies, no advertising trackers, and no third-party ad embeds) and anonymous script error reporting.</p>
+      <p>Tambour Web Studio compiles embroidery stitches in your browser, on your own computer; your artwork and stitch files remain on your device unless you choose to share them. When you buy a licence, payments are handled by Stripe, Inc. We never see or store card numbers.</p>
+      <p>To issue and recover licence keys and honour refunds, we store only your licence identifier, masked email, cryptographic email hash, and Stripe payment reference on Cloudflare edge storage. Public marketing pages use privacy-preserving Cloudflare Web Analytics (no cookies, no advertising trackers, and no third-party ad embeds) and anonymous script error reporting.</p>
       <p>Purchase records are retained for licence recovery and statutory accounting; correction, export, and deletion requests go to <a href="mailto:support@tambourstitch.com">support@tambourstitch.com</a>. Governed by the laws of Northern Ireland. Last updated 2026-09-28.</p>
     </div>
   </div>
@@ -1472,10 +1450,10 @@ export function studioFallbackPage(env = {}) {
   <div class="wrap">
     <p class="kicker">Tambour Web Studio</p>
     <h1>Web Studio bundle is preparing for this host</h1>
-    <p class="lede">Build and copy the studio bundle into the public studio folder to run the full interactive hoop canvas here. Meanwhile, explore the showcase specifications and native CLI documentation.</p>
+    <p class="lede">Build and copy the studio bundle into the public studio folder to run the full interactive hoop canvas here. Meanwhile, explore the showcase specifications and the manual.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="/gallery">Browse Showcase Gallery</a>
-      <a class="btn" href="/docs">Read CLI &amp; Studio Docs</a>
+      <a class="btn" href="/docs">Read the Manual</a>
     </div>
   </div>
 </section>`;

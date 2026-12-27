@@ -128,7 +128,7 @@ async function run() {
     await sp.waitForFunction(
       () => {
         const text = document.body.innerText || '';
-        return /\b1,825\b|\b1825\b/.test(text) && !text.includes('Loading Tambour');
+        return /\b1,509\b|\b1509\b/.test(text) && !text.includes('Loading Tambour');
       },
       { timeout: 15000 },
     );

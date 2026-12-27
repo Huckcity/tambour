@@ -10,6 +10,7 @@
   - Shop 5-Seat (£399 one-time, 5 seats): `prod_VrsSS9opobg7sa` / `price_1Uq8hnI9ym0eRrS2BemkQvGr` / `plink_1Uq8hoI9ym0eRrS2e8ahb316` (`https://buy.stripe.com/9B6aEXfVacKU7E2apA3Ru0o`)
   - Live Webhook: `we_1Uq8hoI9ym0eRrS2fi5BNdKU` (`https://tambourstitch.com/api/stripe`, enabled)
   - Built-in Ed25519 verifying key: `PHfWP4jj7Uee0Uz5v5kb2uYT7FXhp3wmBbTFUFQ8xL0`
+- **Audience work (27 Dec 2026):** site copy written for embroiderers, `/personalized-name-embroidery`, Names & Bulk Files dialog (`apps/studio/src/ui/batchModal.ts`, free = 3 at a time), accented letters in all fonts (`fonts/accents.rs`), studio opens offline and installs from the browser (`site/public/studio-sw.js`). There is no desktop app download; do not advertise one. Browser check: `node journeys/batch.mjs`.
 - **Codebase & Verification:**
   - 57,801 lines across 8 Rust crates, WASM Studio, Tauri v2 Desktop shell, and Cloudflare Worker storefront/gallery
   - 18 / 18 Showcase pieces compiled, exported in 8 formats, visually inspected, and live in Gallery

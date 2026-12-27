@@ -1,0 +1,15 @@
+{
+  "name": "Tambour Studio",
+  "short_name": "Tambour",
+  "description": "Machine embroidery design and digitizing.",
+  "id": "/studio",
+  "start_url": "/studio",
+  "scope": "/studio",
+  "display": "standalone",
+  "background_color": "#1B1E23",
+  "theme_color": "#1B1E23",
+  "icons": [
+    { "src": "/icons/studio-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/studio-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

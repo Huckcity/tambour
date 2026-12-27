@@ -2,13 +2,13 @@
 
 ![Tambour — Machine Embroidery Digitizing Studio for Mac, Windows, Linux & Web](site/public/og.png)
 
-**Cross-platform machine embroidery digitizing and stitchcraft studio in Rust, WebAssembly, and TypeScript.**
+**Machine embroidery software for home makers, Etsy sellers, and small shops, on Mac, Windows, and Linux.**
 
-Draw satin columns, shape directional tatami fills, compose true stitch-path typography, or auto-digitize raster/SVG artwork on woven fabric with live animated needle simulation. Export machine-ready Tajima `.DST`, Brother `.PES`, Janome `.JEF`, Melco `.EXP`, and Husqvarna `.VP3` files alongside printable PDF operator run sheets across macOS, Linux, Windows, and the browser.
+Turn a logo or drawing into stitches, add lettering, or paste a list of names and get a file for each one. Save for Brother and Baby Lock (`.PES`), Janome (`.JEF`), Bernina and Melco (`.EXP`), Husqvarna Viking and Pfaff (`.VP3`), or Tajima and most multi-needle machines (`.DST`). It opens in the browser and keeps working without internet after the first visit.
 
 - **Web Studio & Showcase Gallery:** https://tambourstitch.com (Studio at https://tambourstitch.com/studio, 18-piece Showcase Gallery at https://tambourstitch.com/gallery, Commercial Shop guide at https://tambourstitch.com/embroidery-shop-software)
 - **Free Tier:** Full interactive browser studio, all 18 built-in showcase templates, live 3D thread rendering, stitch simulator, density heatmap, 5-format binary viewer, and free machine export up to **5,000 stitches** inside a **100 × 100 mm (4×4")** hoop.
-- **Tambour Studio Perpetual (£149 one-time):** Offline Ed25519 `TMB1.` licence key unlocking unlimited stitches and hoop sizes, all 5 binary machine export formats, PNG/SVG Auto-Digitizer export, Multi-Hoop Splitting with alignment crosses, Printable PDF Operator Run Sheets, and native macOS/Linux/Windows CLI.
+- **Tambour Studio Perpetual (£149 one-time):** Offline Ed25519 `TMB1.` licence key unlocking unlimited stitches and hoop sizes, all 5 binary machine export formats, PNG/SVG Auto-Digitizer export, Multi-Hoop Splitting with alignment crosses, names lists of up to 500, bulk file conversion, and printable PDF run sheets. A command-line tool is included for anyone who writes scripts.
 - **Tambour Shop 5-Seat (£399 one-time):** Five-seat commercial licence for embroidery shops, merch studios, and classrooms.
 - **Partner Programme (30% commission):** https://partners.algd.store/?p=tambour
 

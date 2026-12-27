@@ -1673,6 +1673,9 @@ a:focus-visible {
     display: none;
   }
 
+}
+
+@media (max-width: 1560px) {
   .nav-links {
     display: none;
   }
@@ -1813,5 +1816,85 @@ a:focus-visible {
 
   .form-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Names & bulk files */
+.batch-intro {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.batch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.batch-names {
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.batch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.batch-options--row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.batch-options .field-input,
+.batch-options .field-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.batch-table-wrap {
+  max-height: 240px;
+  flex-shrink: 0;
+  overflow: auto;
+  border: 1px solid var(--border-seam);
+  border-radius: var(--radius-md);
+}
+
+.batch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.batch-table th,
+.batch-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-seam);
+}
+
+.batch-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+}
+
+.batch-problem {
+  color: var(--crimson-soft);
+}
+
+.batch-status {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .batch-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

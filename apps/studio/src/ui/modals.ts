@@ -9,6 +9,7 @@ import {
   THREAD_BRAND_LABELS,
   uid,
 } from '../state/utils';
+import { createBatchModal } from './batchModal';
 import { ICONS } from './icons';
 
 export interface ModalsController {
@@ -72,6 +73,8 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
       if (e.target === e.currentTarget) close();
     });
   }
+
+  const batchModal = createBatchModal(hostEl, store, wrapDialog);
 
   function renderShowcaseModal(): void {
     const entries = store.showcaseList;
@@ -482,11 +485,12 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
     wrapDialog(
       'Export & Production Files',
       bodyHtml,
-      `<a class="nav-link" href="/#pricing" target="_blank" rel="noopener">Compare Studio (£149) &amp; Shop (£399) plans</a>
+      `<button type="button" class="btn btn-sm" id="exp-batch-btn">Make one for every name on a list</button>
        <button type="button" class="btn btn-sm" id="exp-close-btn">Close</button>`,
     );
 
     hostEl.querySelector('#exp-close-btn')?.addEventListener('click', close);
+    hostEl.querySelector('#exp-batch-btn')?.addEventListener('click', () => store.openModal('batch'));
 
     hostEl.querySelector('#export-activate-key')?.addEventListener('click', () => {
       const key = hostEl.querySelector<HTMLInputElement>('#export-inline-key')?.value ?? '';
@@ -549,7 +553,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
         </div>
         ${
           !st.licensed
-            ? `<p class="insp-empty-hint">Export designs up to 5,000 stitches in a 100×100 mm hoop free in your browser. Enter an offline TMB1 key below to unlock unlimited stitches, all hoop sizes, auto-digitize export, multi-hoop splitting, and PDF run sheets.</p>`
+            ? `<p class="insp-empty-hint">Export designs up to 5,000 stitches in a 100×100 mm hoop free in your browser. Paste your licence key below to unlock unlimited stitches, all hoop sizes, auto-digitize export, multi-hoop splitting, and PDF run sheets.</p>`
             : ''
         }
       </div>
@@ -586,7 +590,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
     wrapDialog(
       'Tambour Licence',
       bodyHtml,
-      `<span style="font-size:12px; color:var(--ink-muted);">Keys verify offline with cryptographic signatures.</span>
+      `<span style="font-size:12px; color:var(--ink-muted);">Your key is checked on this computer, with no account to log in to.</span>
        <button type="button" class="btn btn-sm" id="lic-close-btn">Close</button>`,
       true,
     );
@@ -777,6 +781,7 @@ export function mountModals(hostEl: HTMLElement, store: StudioStore): ModalsCont
     else if (nextModal === 'autodigitize') renderAutoDigitizeModal();
     else if (nextModal === 'export') renderExportModal();
     else if (nextModal === 'licence') renderLicenceModal();
+    else if (nextModal === 'batch') batchModal.open();
     else if (nextModal === 'thread-picker') renderThreadPickerModal();
   }
 

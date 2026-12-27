@@ -64,6 +64,10 @@ export function mountTopBar(
         ${ICONS.digitize}
         <span class="btn-label-sm-hide">Auto-Digitize</span>
       </button>
+      <button type="button" class="btn btn-sm" id="btn-batch" title="Make a stitch file for every name on a list, or convert many files at once">
+        ${ICONS.text}
+        <span class="btn-label-sm-hide">Names</span>
+      </button>
       <div class="btn-group" role="group" aria-label="History">
         <button type="button" class="btn btn-icon btn-sm" id="btn-undo" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo">
           ${ICONS.undo}
@@ -117,6 +121,7 @@ export function mountTopBar(
     }
   });
   headerEl.querySelector('#btn-autodigitize')!.addEventListener('click', () => store.openModal('autodigitize'));
+  headerEl.querySelector('#btn-batch')!.addEventListener('click', () => store.openModal('batch'));
   btnUndo.addEventListener('click', () => store.undo());
   btnRedo.addEventListener('click', () => store.redo());
   tierBadgeEl.addEventListener('click', () => {
