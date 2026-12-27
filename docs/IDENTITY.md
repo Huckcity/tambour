@@ -30,6 +30,14 @@ signature_detail: "Running-stitch dashed seam dividers (1px dashed brass/linen r
 voice: "Calm master digitizer at the worktable: exact stitch counts, hoop sizes in millimeters, fabric realities, zero hype or SaaS filler."
 ```
 
+## Who We Write For
+
+Home machine embroiderers, Etsy and craft-fair sellers, then small embroidery shops. They own a Brother, Baby Lock, Janome, Bernina, Pfaff, Husqvarna Viking, or a multi-needle machine, and most are not technical.
+
+- Say what they get: a picture turned into stitches, a file per name, any hoop size, works on a Mac.
+- Leave out how it is built: Rust, WebAssembly, Ed25519, CIELAB, binaries, JSON.
+- The command line belongs in `/docs#cli` only. Bulk work is sold through the names list and file conversion in the studio.
+
 ## Design Grounding
 
 Machine embroidery lives at the intersection of tactile textile craft and industrial precision: unbleached linen stretched tight in a beechwood tambour hoop, glossy spools of 40-weight rayon thread, millimeter rulers, color-stop order sheets, and the steady rhythm of an 800 SPM needle bar.

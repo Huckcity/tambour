@@ -159,6 +159,7 @@ async function bootstrap(): Promise<void> {
   renderer.resize();
   renderer.fitToHoop(store.doc.hoop, 44);
   stageHud.update();
+  modals.update(); // opens the dialog named in the link, e.g. ?tool=names
   updateToast();
   scheduleRender();
 
@@ -171,4 +172,25 @@ async function bootstrap(): Promise<void> {
   });
 }
 
-void bootstrap();
+/** Keep the studio opening without internet: hand the loaded files to the service worker. */
+function enableOffline(): void {
+  if (!('serviceWorker' in navigator) || !import.meta.url.includes('/assets/') || '__TAURI_INTERNALS__' in window) return;
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data?.type === 'kept') document.documentElement.dataset.offline = 'ready';
+  });
+  void navigator.serviceWorker
+    .register('/studio-sw.js', { scope: '/studio' })
+    .then(() => navigator.serviceWorker.ready)
+    .then((reg) => {
+      const urls = performance
+        .getEntriesByType('resource')
+        .map((e) => e.name)
+        .filter((u) => /\/assets\/|fonts\.(googleapis|gstatic)\.com/.test(u));
+      reg.active?.postMessage({ type: 'keep', urls: [...new Set(urls)] });
+    })
+    .catch(() => {
+      // Private windows can refuse service workers; the studio still works online.
+    });
+}
+
+void bootstrap().then(enableOffline);

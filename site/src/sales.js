@@ -116,12 +116,11 @@ export function keyEmail(keys, origin = 'https://tambourstitch.com') {
         `${tierInfo.label} (${item.payload.seats} seat${item.payload.seats === 1 ? '' : 's'})`,
         item.key,
         `Licence ${item.payload.id}, issued ${formatIsoDate(item.payload.iat)}`,
-        `Activate in Web Studio: ${base}/studio?key=${encodeURIComponent(item.key)}`,
-        `CLI install: tambour licence install "${item.key}"`,
+        `Unlock the studio: ${base}/studio?key=${encodeURIComponent(item.key)}`,
         '',
       ];
     }),
-    'The key is checked offline on your machine. It covers macOS, Linux, Windows, the native CLI, and the Web Studio.',
+    'Open the link above on the computer you design on. For another computer, open the studio there, click the key button, and paste the key in.',
     `Lost this email? Request your key again at ${base}/resend`,
     'Support: support@tambourstitch.com',
     '',
@@ -135,10 +134,10 @@ ${keys
     const tierInfo = TIERS[item.payload.k] || TIERS.studio;
     return `<p style="margin-bottom:6px"><strong>${esc(tierInfo.label)}</strong> &middot; ${item.payload.seats} seat${item.payload.seats === 1 ? '' : 's'}</p>
 <pre style="white-space:pre-wrap;word-break:break-all;background:#1B1E23;color:#F5F0E6;padding:14px 16px;border-radius:6px;font-size:13px;border-left:4px solid #D49B42">${esc(item.key)}</pre>
-<p style="color:#554F45;font-size:13px;margin-top:4px">Licence ${esc(item.payload.id)}, issued ${esc(formatIsoDate(item.payload.iat))} &middot; <a href="${esc(base)}/studio?key=${encodeURIComponent(item.key)}">Activate in Web Studio</a></p>`;
+<p style="color:#554F45;font-size:13px;margin-top:4px">Licence ${esc(item.payload.id)}, issued ${esc(formatIsoDate(item.payload.iat))} &middot; <a href="${esc(base)}/studio?key=${encodeURIComponent(item.key)}">Unlock the studio</a></p>`;
   })
   .join('')}
-<p>The key is verified offline on your own machine and works across macOS, Linux, Windows, the CLI, and Web Studio.</p>
+<p>Open the link above on the computer you design on. For another computer, open the studio there, click the key button, and paste the key in.</p>
 <p>Lost this email? <a href="${esc(base)}/resend">Request your key again</a>. Questions: <a href="mailto:support@tambourstitch.com">support@tambourstitch.com</a>.</p>
 <p style="color:#554F45;font-size:13px">ALGD LTD (NI744090), 121 Glencam Road, Omagh, Tyrone, BT79 7HB, United Kingdom.</p>
 </div>`;

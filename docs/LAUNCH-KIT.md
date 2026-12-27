@@ -14,25 +14,6 @@
 
 ## 2. Ready-to-Post Community Launches (Hold for Adam's Click)
 
-### A. Show HN (Best posted Tue–Thu 13:30–15:30 UTC)
-- **URL:** `https://tambourstitch.com/studio?showcase=koi-medallion` (or `https://tambourstitch.com`)
-- **Title:** `Show HN: Tambour – Machine embroidery digitizing studio in Rust and WebAssembly`
-- **First comment:**
-  > I built Tambour, a cross-platform machine embroidery digitizing studio that runs locally in the browser (Rust compiled to WebAssembly) and as a native macOS/Linux/Windows CLI.
-  >
-  > Commercial embroidery digitizers like Wilcom Hatch ($1,199) and Brother PE-Design ($1,600+) are Windows-only (or dongle-locked), while Ink/Stitch lives inside a general vector editor. I wanted a dedicated stitch compiler you can open on a MacBook or Linux desktop with live 3-ply physical thread rendering while drawing.
-  >
-  > Technical bits under the hood:
-  > - 2-rail Bézier satin column compiler with directional angle rungs, short-stitch inner-corner thinning, and staggered auto-split past 7.5 mm.
-  > - 7 fill patterns (Tatami, Brick, Wave, Contour, Ripple, Cross-Stitch, Stipple) with exact polygon hole clipping and interior travel routing.
-  > - Pure-Rust read/write binary codecs for Tajima `.DST`, Brother `.PES`, Janome `.JEF`, Melco `.EXP`, and Husqvarna `.VP3` (fuzz-tested across 550k hostile inputs with zero panics).
-  > - Perceptual CIELAB (CIEDE2000) PNG/SVG auto-digitizer snapped to 288 thread codes across Madeira, Brother, Sulky, Isacord, DMC, and Gütermann.
-  > - 1 mm² needle-break density heatmap, 800 SPM stitch simulator, automatic multi-hoop splitting with registration crosses, and PDF 1.4 operator run sheets.
-  >
-  > Web Studio is free to use with free machine export up to 5,000 stitches inside a 4×4" hoop so anyone with a Brother, Janome, or Tajima machine can test a real stitch-out before paying £149 once for unlimited hoops/CLI.
-  >
-  > Site & Gallery: https://tambourstitch.com · Source (BUSL-1.1): https://github.com/Huckcity/tambour
-
 ### B. `r/MachineEmbroidery` & Mac Embroidery Facebook Groups
 - **Title:** `Made a Mac/Linux/Browser embroidery digitizing app (PES/DST/JEF/EXP/VP3) — 5 free 4×4" test designs included`
 - **Body:**
@@ -52,4 +33,4 @@
 ### D. Directory & Registry Listings (5 Minutes Each)
 1. **AlternativeTo.net:** Submit Tambour as an alternative to *Wilcom Hatch Embroidery*, *Embrilliance*, *Brother PE-Design*, *Embird*, and *Ink/Stitch* (drives steady high-intent comparison clicks forever).
 2. **Product Hunt:** Schedule a Tuesday/Wednesday launch using `https://tambourstitch.com/og.png` and a 30-second GIF of live 3-ply satin rail dragging + 800 SPM stitch playback.
-3. **Awesome lists:** Submit clean PRs to `awesome-rust` (Graphics/CAD) and `awesome-wasm` (Applications).
+3. **Awesome lists:** Not a route to embroiderers; no more effort here.

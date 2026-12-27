@@ -4,6 +4,7 @@
 //! stitch columns (`GlyphStroke`) with explicit width modulation and junction overlaps
 //! so satin columns lock together cleanly without fabric gaps.
 
+mod accents;
 mod atelier_block;
 mod belfast_serif;
 mod crest_monogram;
@@ -321,6 +322,11 @@ fn kern_pair(kind: FontKind, left: char, right: char) -> f64 {
 }
 
 fn glyph_for(kind: FontKind, ch: char) -> GlyphDef {
+    accents::composed_glyph(kind, ch).unwrap_or_else(|| base_glyph(kind, ch))
+}
+
+/// Glyph drawn directly by the font, without accent composition.
+fn base_glyph(kind: FontKind, ch: char) -> GlyphDef {
     match kind {
         FontKind::AtelierBlock => atelier_block::glyph(ch),
         FontKind::BelfastSerif => belfast_serif::glyph(ch),

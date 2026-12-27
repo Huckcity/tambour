@@ -19,6 +19,7 @@ import {
   embrillianceAlternativePage,
   peDesignAlternativePage,
   shopSoftwarePage,
+  namesPage,
   docsPage,
   gettingStartedPage,
   claimPage,
@@ -135,6 +136,7 @@ export async function handleRequest(request, env = {}, fetchFn = fetch) {
       '/ink-stitch-alternative',
       '/mac-embroidery-software',
       '/embroidery-shop-software',
+      '/personalized-name-embroidery',
       '/docs',
       '/docs/getting-started',
     ];
@@ -193,6 +195,7 @@ export async function handleRequest(request, env = {}, fetchFn = fetch) {
   if (path === '/png-to-pes') return pngToPesPage(env);
   if (path === '/pes-dst-viewer') return pesDstViewerPage(env);
   if (path === '/embroidery-shop-software') return shopSoftwarePage(env);
+  if (path === '/personalized-name-embroidery') return namesPage(env);
 
   // Pricing lives on the landing page; people and crawlers still try /pricing.
   if (path === '/pricing') {
