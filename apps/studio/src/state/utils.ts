@@ -460,6 +460,57 @@ export function douglasPeucker(points: Point[], toleranceMm: number): Point[] {
   return [first, last];
 }
 
+/**
+ * A hand-drawn stroke as a smooth curve. Hand wobble under `toleranceMm` goes, the points that are left are joined
+ * with curves, and a turn sharper than `cornerDeg` stays a corner.
+ */
+export function freehandToBezier(raw: Point[], toleranceMm = 0.12, cornerDeg = 55): BezierPath {
+  const eased = raw.map((p, i) => {
+    if (i === 0 || i === raw.length - 1) return p;
+    const a = raw[i - 1];
+    const b = raw[i + 1];
+    const turn = Math.abs(Math.atan2(
+      (p.x - a.x) * (b.y - p.y) - (p.y - a.y) * (b.x - p.x),
+      (p.x - a.x) * (b.x - p.x) + (p.y - a.y) * (b.y - p.y),
+    ));
+    if (turn > (cornerDeg * Math.PI) / 180) return p;
+    return { x: (a.x + 2 * p.x + b.x) / 4, y: (a.y + 2 * p.y + b.y) / 4 };
+  });
+  const pts = douglasPeucker(eased, toleranceMm);
+  if (pts.length < 3) return polylineToBezier(pts, false);
+  const dir = (a: Point, b: Point): Point => {
+    const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    return { x: (b.x - a.x) / d, y: (b.y - a.y) / d };
+  };
+  // The direction of travel at each point; null at the ends and at corners, where the curve is not rounded off.
+  const cosCorner = Math.cos((cornerDeg * Math.PI) / 180);
+  const tangents = pts.map((p, i): Point | null => {
+    if (i === 0 || i === pts.length - 1) return null;
+    const u = dir(pts[i - 1], p);
+    const v = dir(p, pts[i + 1]);
+    if (u.x * v.x + u.y * v.y < cosCorner) return null;
+    // The shorter side says more about the direction here.
+    const lu = Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+    const lv = Math.hypot(pts[i + 1].x - p.x, pts[i + 1].y - p.y);
+    return dir({ x: 0, y: 0 }, { x: u.x * lv + v.x * lu, y: u.y * lv + v.y * lu });
+  });
+  const segments: PathSegment[] = [{ type: 'move_to', to: { ...pts[0] } }];
+  for (let i = 1; i < pts.length; i += 1) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const h = Math.hypot(b.x - a.x, b.y - a.y) / 3;
+    const ta = tangents[i - 1] ?? dir(a, b);
+    const tb = tangents[i] ?? dir(a, b);
+    segments.push({
+      type: 'cubic_to',
+      ctrl1: { x: a.x + ta.x * h, y: a.y + ta.y * h },
+      ctrl2: { x: b.x - tb.x * h, y: b.y - tb.y * h },
+      to: { ...b },
+    });
+  }
+  return { segments, closed: false };
+}
+
 export function satinCenterlineRails(
   points: Point[],
   widthMm: number,
