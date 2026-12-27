@@ -5,7 +5,7 @@ import {
   buildShapePath,
   cloneDoc,
   defaultStitchParams,
-  douglasPeucker,
+  freehandToBezier,
   polylineToBezier,
   RUN_STYLE_LABELS,
   satinCenterlineRails,
@@ -549,9 +549,16 @@ export class CanvasController {
 
     // Dragging freehand running stitch
     if (this.freehandPoints.length > 0) {
-      const last = this.freehandPoints[this.freehandPoints.length - 1];
-      if (Math.hypot(worldPt.x - last.x, worldPt.y - last.y) >= 0.8) {
-        this.freehandPoints.push(worldPt);
+      // A pen reports more points than the browser sends move events, so take the ones in between too.
+      const between = e.getCoalescedEvents?.() ?? [];
+      const box = this.canvas.getBoundingClientRect();
+      const before = this.freehandPoints.length;
+      for (const ev of between.length > 0 ? between : [e]) {
+        const pt = this.renderer.screenToWorld(ev.clientX - box.left, ev.clientY - box.top);
+        const last = this.freehandPoints[this.freehandPoints.length - 1];
+        if (Math.hypot(pt.x - last.x, pt.y - last.y) >= 0.25) this.freehandPoints.push(pt);
+      }
+      if (this.freehandPoints.length > before) {
         this.store.overlay.draftPolyline = this.freehandPoints.slice();
         this.store.emit({
           docChanged: false,
@@ -675,9 +682,8 @@ export class CanvasController {
       this.freehandPoints = [];
       this.store.overlay.draftPolyline = [];
       if (raw.length >= 2) {
-        const simplified = douglasPeucker(raw, 0.55);
-        if (simplified.length >= 2) {
-          const path = polylineToBezier(simplified, false);
+        const path = freehandToBezier(raw);
+        if (path.segments.length >= 2) {
           const style = this.store.toolOptions.runStyle;
           const obj: StitchObject = {
             id: uid('run'),
